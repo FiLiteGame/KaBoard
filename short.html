@@ -1,0 +1,1918 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KABOARD — Du học & Chương trình ngắn hạn 2027</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-cream: #fdfaf5;
+        --surface: rgba(255, 253, 249, 0.88);
+        --text-main: #5a4a42;
+        --text-muted: #7c6b62;
+        --accent-brown: #9e7b56;
+        --accent-brown-hover: #876644;
+        --border-soft: rgba(158, 123, 86, 0.2);
+        --badge-full: #e6f2ea;
+        --badge-full-text: #2d6a4f;
+        --badge-aid: #fef3e2;
+        --badge-aid-text: #9c5b19;
+        --badge-free: #e8f1fa;
+        --badge-free-text: #2b5984;
+        --badge-info: #f5ebe6;
+        --badge-info-text: #6e5245;
+        --shadow-soft: 0 10px 30px rgba(90, 74, 66, 0.06);
+        --radius-lg: 18px;
+        --radius-md: 12px;
+        --radius-sm: 6px;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background-color: var(--bg-cream);
+        color: var(--text-main);
+        line-height: 1.65;
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      /* Watercolor Background Blobs matching screenshot */
+      .wc-layer {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+
+      .blob {
+        position: absolute;
+        filter: blur(28px);
+        opacity: 0.6;
+        border-radius: 52% 48% 60% 40% / 44% 58% 42% 56%;
+      }
+
+      .blob-peach-tl {
+        width: 420px;
+        height: 360px;
+        top: -120px;
+        left: -100px;
+        background: radial-gradient(
+          circle at 40% 40%,
+          #f7cb8b,
+          #e8a57a 65%,
+          transparent 100%
+        );
+      }
+
+      .blob-pink-l {
+        width: 440px;
+        height: 520px;
+        top: 120px;
+        left: -170px;
+        background: radial-gradient(
+          circle at 50% 50%,
+          #f6c9e1,
+          #f3d6e6 65%,
+          transparent 100%
+        );
+        opacity: 0.68;
+      }
+
+      .blob-sage-top {
+        width: 240px;
+        height: 320px;
+        top: -100px;
+        left: 42%;
+        background: radial-gradient(
+          circle at 50% 60%,
+          #c8ccc0,
+          #dde0d7 70%,
+          transparent 100%
+        );
+        border-radius: 30% 70% 50% 50% / 20% 40% 60% 80%;
+        transform: rotate(18deg);
+        opacity: 0.72;
+      }
+
+      .blob-pink-tr {
+        width: 520px;
+        height: 360px;
+        top: -140px;
+        right: 4%;
+        background: radial-gradient(
+          circle at 50% 60%,
+          #f4bed9,
+          #f7d9e8 70%,
+          transparent 100%
+        );
+        opacity: 0.68;
+      }
+
+      .blob-peach-r {
+        width: 420px;
+        height: 460px;
+        top: 40px;
+        right: -130px;
+        background: radial-gradient(
+          circle at 40% 40%,
+          #eab085,
+          #f5cf93 70%,
+          transparent 100%
+        );
+      }
+
+      .blob-bottom-pink {
+        width: 460px;
+        height: 340px;
+        bottom: -140px;
+        right: -100px;
+        background: radial-gradient(circle, #f6cde0, transparent 70%);
+        opacity: 0.45;
+      }
+
+      /* Fixed VI/EN Button top-right */
+      .top-bar {
+        position: fixed;
+        top: 24px;
+        right: 28px;
+        z-index: 100;
+      }
+
+      .lang-btn {
+        background-color: var(--accent-brown);
+        color: #fff;
+        border: none;
+        padding: 10px 26px;
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.05rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        cursor: pointer;
+        box-shadow: 0 4px 14px rgba(90, 74, 66, 0.16);
+        transition:
+          background-color 0.2s ease,
+          transform 0.2s ease;
+      }
+
+      .lang-btn:hover {
+        background-color: var(--accent-brown-hover);
+        transform: translateY(-1px);
+      }
+
+      /* Hero Section matching screenshot */
+      .hero {
+        position: relative;
+        z-index: 1;
+        min-height: 78vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 80px 24px 50px;
+      }
+
+      .hero h1 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(3.2rem, 8.2vw, 6.4rem);
+        font-weight: 500;
+        line-height: 0.96;
+        letter-spacing: 0.02em;
+        color: var(--text-main);
+        margin-bottom: 26px;
+        text-transform: uppercase;
+      }
+
+      .hero-cta {
+        display: inline-block;
+        background-color: var(--accent-brown);
+        color: #fff;
+        text-decoration: none;
+        padding: 14px 36px;
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.35rem;
+        font-weight: 600;
+        line-height: 1.25;
+        letter-spacing: 0.03em;
+        box-shadow: 0 6px 18px rgba(90, 74, 66, 0.16);
+        transition:
+          background-color 0.2s ease,
+          transform 0.2s ease;
+        max-width: 300px;
+      }
+
+      .hero-cta:hover {
+        background-color: var(--accent-brown-hover);
+        transform: translateY(-2px);
+      }
+
+      .container {
+        position: relative;
+        z-index: 1;
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 0 22px 80px;
+      }
+
+      /* Section Titles */
+      .section-header {
+        text-align: center;
+        margin: 56px 0 28px;
+      }
+
+      .section-header h2 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(2rem, 4vw, 2.8rem);
+        font-weight: 600;
+        color: var(--text-main);
+        letter-spacing: 0.02em;
+      }
+
+      .section-header p {
+        color: var(--text-muted);
+        max-width: 680px;
+        margin: 8px auto 0;
+        font-size: 0.95rem;
+      }
+
+      /* Intro 3 Types Cards */
+      .types-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 18px;
+        margin-bottom: 24px;
+      }
+
+      .type-card {
+        background: var(--surface);
+        border: 1px solid var(--border-soft);
+        border-radius: var(--radius-md);
+        padding: 20px 22px;
+        box-shadow: var(--shadow-soft);
+        backdrop-filter: blur(8px);
+      }
+
+      .type-card h3 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.45rem;
+        font-weight: 700;
+        color: var(--accent-brown);
+        margin-bottom: 6px;
+      }
+
+      .type-card p {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+      }
+
+      .note-box {
+        background: rgba(158, 123, 86, 0.08);
+        border-left: 4px solid var(--accent-brown);
+        padding: 14px 18px;
+        border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+        font-size: 0.9rem;
+        color: var(--text-main);
+        margin-bottom: 36px;
+      }
+
+      /* Interactive Recommendation Filter */
+      .filter-panel {
+        background: var(--surface);
+        border: 1px solid var(--border-soft);
+        border-radius: var(--radius-lg);
+        padding: 26px 28px;
+        box-shadow: var(--shadow-soft);
+        backdrop-filter: blur(10px);
+        margin-bottom: 30px;
+      }
+
+      .filter-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 18px;
+        align-items: end;
+      }
+
+      .filter-group label {
+        display: block;
+        font-size: 0.82rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--text-muted);
+        margin-bottom: 8px;
+      }
+
+      .filter-group select,
+      .filter-group input {
+        width: 100%;
+        padding: 11px 14px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-soft);
+        background: #fffdf9;
+        color: var(--text-main);
+        font-family: inherit;
+        font-size: 0.93rem;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+
+      .filter-group select:focus,
+      .filter-group input:focus {
+        border-color: var(--accent-brown);
+      }
+
+      .interest-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 16px;
+      }
+
+      .chip {
+        padding: 7px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--border-soft);
+        background: #fff;
+        color: var(--text-main);
+        font-size: 0.84rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .chip:hover {
+        border-color: var(--accent-brown);
+      }
+
+      .chip.active {
+        background: var(--accent-brown);
+        color: #fff;
+        border-color: var(--accent-brown);
+      }
+
+      .filter-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 18px;
+        padding-top: 14px;
+        border-top: 1px solid var(--border-soft);
+        font-size: 0.9rem;
+      }
+
+      .reset-btn {
+        background: transparent;
+        border: 1px solid var(--accent-brown);
+        color: var(--accent-brown);
+        padding: 6px 14px;
+        border-radius: var(--radius-sm);
+        font-size: 0.84rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .reset-btn:hover {
+        background: var(--accent-brown);
+        color: #fff;
+      }
+
+      /* Program Cards Grid */
+      .programs-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+        gap: 20px;
+      }
+
+      .program-card {
+        background: var(--surface);
+        border: 1px solid var(--border-soft);
+        border-radius: var(--radius-md);
+        padding: 22px;
+        box-shadow: var(--shadow-soft);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+        backdrop-filter: blur(8px);
+      }
+
+      .program-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 36px rgba(90, 74, 66, 0.11);
+      }
+
+      .card-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+
+      .badge {
+        font-size: 0.72rem;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 999px;
+        letter-spacing: 0.02em;
+      }
+
+      .badge-full {
+        background: var(--badge-full);
+        color: var(--badge-full-text);
+      }
+      .badge-aid {
+        background: var(--badge-aid);
+        color: var(--badge-aid-text);
+      }
+      .badge-free {
+        background: var(--badge-free);
+        color: var(--badge-free-text);
+      }
+      .badge-info {
+        background: var(--badge-info);
+        color: var(--badge-info-text);
+      }
+
+      .program-card h3 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.55rem;
+        font-weight: 700;
+        line-height: 1.2;
+        color: var(--text-main);
+        margin-bottom: 6px;
+      }
+
+      .card-org {
+        font-size: 0.85rem;
+        color: var(--accent-brown);
+        font-weight: 600;
+        margin-bottom: 12px;
+      }
+
+      .card-info-list {
+        list-style: none;
+        font-size: 0.88rem;
+        color: var(--text-muted);
+        margin-bottom: 14px;
+      }
+
+      .card-info-list li {
+        margin-bottom: 5px;
+      }
+
+      .card-info-list strong {
+        color: var(--text-main);
+      }
+
+      .card-desc {
+        font-size: 0.87rem;
+        color: var(--text-main);
+        margin-bottom: 14px;
+        background: rgba(253, 250, 245, 0.9);
+        padding: 10px 12px;
+        border-radius: var(--radius-sm);
+        border: 1px solid rgba(158, 123, 86, 0.12);
+      }
+
+      .card-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 12px;
+        border-top: 1px solid var(--border-soft);
+        font-size: 0.82rem;
+      }
+
+      .detail-btn {
+        background: var(--accent-brown);
+        color: #fff;
+        border: none;
+        padding: 7px 14px;
+        border-radius: var(--radius-sm);
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+
+      .detail-btn:hover {
+        background: var(--accent-brown-hover);
+      }
+
+      /* Empty state */
+      .empty-state {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 48px 20px;
+        background: var(--surface);
+        border-radius: var(--radius-md);
+        border: 1px dashed var(--accent-brown);
+        color: var(--text-muted);
+      }
+
+      /* Tables */
+      .table-wrap {
+        background: var(--surface);
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-soft);
+        box-shadow: var(--shadow-soft);
+        overflow-x: auto;
+        margin-bottom: 24px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 640px;
+        font-size: 0.9rem;
+      }
+
+      th,
+      td {
+        padding: 13px 16px;
+        text-align: left;
+        border-bottom: 1px solid var(--border-soft);
+      }
+
+      th {
+        background: rgba(158, 123, 86, 0.1);
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--text-main);
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      /* Timeline */
+      .timeline-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 18px;
+      }
+
+      .timeline-card {
+        background: var(--surface);
+        border: 1px solid var(--border-soft);
+        border-top: 4px solid var(--accent-brown);
+        border-radius: var(--radius-md);
+        padding: 20px;
+        box-shadow: var(--shadow-soft);
+      }
+
+      .timeline-card h3 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.4rem;
+        color: var(--accent-brown);
+        margin-bottom: 10px;
+      }
+
+      .timeline-card ul {
+        padding-left: 18px;
+        font-size: 0.88rem;
+        color: var(--text-main);
+      }
+
+      .timeline-card li {
+        margin-bottom: 6px;
+      }
+
+      /* Modal */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(64, 52, 46, 0.45);
+        backdrop-filter: blur(4px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 200;
+        padding: 20px;
+      }
+
+      .modal-backdrop.open {
+        display: flex;
+      }
+
+      .modal {
+        background: var(--bg-cream);
+        border: 1px solid var(--border-soft);
+        border-radius: var(--radius-lg);
+        max-width: 680px;
+        width: 100%;
+        max-height: 88vh;
+        overflow-y: auto;
+        padding: 30px;
+        box-shadow: 0 24px 60px rgba(64, 52, 46, 0.25);
+        position: relative;
+      }
+
+      .modal-close {
+        position: absolute;
+        top: 18px;
+        right: 20px;
+        background: none;
+        border: none;
+        font-size: 1.6rem;
+        color: var(--text-muted);
+        cursor: pointer;
+      }
+
+      .modal h3 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 2rem;
+        line-height: 1.15;
+        color: var(--text-main);
+        margin-bottom: 6px;
+        padding-right: 30px;
+      }
+
+      .modal-section {
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 1px solid var(--border-soft);
+        font-size: 0.92rem;
+      }
+
+      .modal-section h4 {
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--accent-brown);
+        margin-bottom: 6px;
+      }
+
+      footer {
+        text-align: center;
+        padding: 28px 20px;
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        border-top: 1px solid var(--border-soft);
+        position: relative;
+        z-index: 1;
+      }
+
+      @media (max-width: 640px) {
+        .top-bar {
+          top: 16px;
+          right: 16px;
+        }
+        .lang-btn {
+          padding: 8px 18px;
+          font-size: 0.92rem;
+        }
+        .hero {
+          min-height: 62vh;
+          padding-top: 90px;
+        }
+        .filter-panel {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Watercolor background -->
+    <div class="wc-layer" aria-hidden="true">
+      <div class="blob blob-peach-tl"></div>
+      <div class="blob blob-pink-l"></div>
+      <div class="blob blob-sage-top"></div>
+      <div class="blob blob-pink-tr"></div>
+      <div class="blob blob-peach-r"></div>
+      <div class="blob blob-bottom-pink"></div>
+    </div>
+
+    <!-- Top Right VI/EN Toggle -->
+    <div class="top-bar">
+      <button class="lang-btn" id="langToggle" onclick="toggleLang()">
+        VI / EN
+      </button>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="hero">
+      <h1>WELCOME TO<br />KABOARD</h1>
+      <a href="#explorer" class="hero-cta" data-i18n="heroCta"
+        >Chọn nơi bạn<br />muốn du học tới</a
+      >
+    </header>
+
+    <main class="container">
+      <!-- 3 Types Overview -->
+      <section id="overview">
+        <div class="section-header">
+          <h2 data-i18n="typesTitle">Phân biệt 3 loại cơ hội năm 2027</h2>
+        </div>
+
+        <div class="types-grid">
+          <div class="type-card">
+            <h3>Fully funded exchange</h3>
+            <p data-i18n="type1Desc">
+              Học bổng tài trợ gần như toàn bộ chi phí, có thể gồm vé máy bay,
+              ăn ở, học phí.
+            </p>
+          </div>
+          <div class="type-card">
+            <h3>Summer school / Pre-college</h3>
+            <p data-i18n="type2Desc">
+              Học ngắn hạn tại trường đại học, có lớp học, dự án, giảng viên và
+              đôi khi có certificate. Học bổng thường cạnh tranh.
+            </p>
+          </div>
+          <div class="type-card">
+            <h3>Academic / Research program</h3>
+            <p data-i18n="type3Desc">
+              Học tập, nghiên cứu hoặc làm dự án với mentor trong nhiều tuần
+              hoặc nhiều tháng; có thể online hoặc trực tiếp.
+            </p>
+          </div>
+        </div>
+
+        <div class="note-box" data-i18n="costNote">
+          <strong>Lưu ý về chi phí:</strong> Học phí, ăn ở và vé máy bay được
+          ghi riêng. Không coi học bổng miễn học phí là học bổng toàn phần. Các
+          chương trình chưa công bố phí 2027 được ghi rõ thay vì tự ước lượng.
+        </div>
+      </section>
+
+      <!-- Recommendation Filter -->
+      <section id="explorer">
+        <div class="section-header">
+          <h2 data-i18n="explorerTitle">Gợi ý chương trình phù hợp</h2>
+          <p data-i18n="explorerSubtitle">
+            Chọn độ tuổi, sở thích và khu vực để lọc nhanh các chương trình ngắn
+            hạn, học bổng và trao đổi quốc tế 2027.
+          </p>
+        </div>
+
+        <div class="filter-panel">
+          <div class="filter-grid">
+            <div class="filter-group">
+              <label for="ageSelect" data-i18n="labelAge"
+                >Độ tuổi của bạn</label
+              >
+              <select id="ageSelect" onchange="renderPrograms()">
+                <option value="all" data-i18n="ageAll">Tất cả độ tuổi</option>
+                <option value="14">14 tuổi</option>
+                <option value="15">15 tuổi</option>
+                <option value="16" selected>16 tuổi</option>
+                <option value="17">17 tuổi</option>
+                <option value="18">18 tuổi</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="durationSelect" data-i18n="labelDuration"
+                >Loại hình / Thời lượng</label
+              >
+              <select id="durationSelect" onchange="renderPrograms()">
+                <option value="all" data-i18n="durAll">Tất cả hình thức</option>
+                <option value="short" data-i18n="durShort">
+                  Ngắn hạn (1–6 tuần / Hè)
+                </option>
+                <option value="online" data-i18n="durOnline">
+                  Online / Cuộc thi
+                </option>
+                <option value="long" data-i18n="durLong">
+                  Dài hạn (4 tháng – 2 năm)
+                </option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="regionSelect" data-i18n="labelRegion">Khu vực</label>
+              <select id="regionSelect" onchange="renderPrograms()">
+                <option value="all" data-i18n="regAll">Tất cả quốc gia</option>
+                <option value="US" data-i18n="regUS">Hoa Kỳ (USA)</option>
+                <option value="JP" data-i18n="regJP">Nhật Bản (Japan)</option>
+                <option value="EU" data-i18n="regEU">Châu Âu (Europe)</option>
+                <option value="ASIA" data-i18n="regASIA">
+                  Châu Á khác (HK / TQ)
+                </option>
+                <option value="ONLINE" data-i18n="regONLINE">
+                  Online / Quốc tế
+                </option>
+              </select>
+            </div>
+          </div>
+
+          <div class="interest-chips" id="interestChips"></div>
+
+          <div class="filter-meta">
+            <span id="resultCount"></span>
+            <button
+              class="reset-btn"
+              onclick="resetFilters()"
+              data-i18n="resetBtn"
+            >
+              Đặt lại bộ lọc
+            </button>
+          </div>
+        </div>
+
+        <div class="programs-grid" id="programsGrid"></div>
+      </section>
+
+      <!-- Summary Table -->
+      <section id="summary">
+        <div class="section-header">
+          <h2 data-i18n="tableTitle">Bảng tổng hợp mức tài trợ 2027</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="thProg">Chương trình</th>
+                <th data-i18n="thDur">Thời lượng</th>
+                <th data-i18n="thFmt">Hình thức / Địa điểm</th>
+                <th data-i18n="thFund">Tài trợ</th>
+              </tr>
+            </thead>
+            <tbody id="summaryTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Timeline -->
+      <section id="timeline">
+        <div class="section-header">
+          <h2 data-i18n="timelineTitle">Kế hoạch chuẩn bị & Deadline</h2>
+          <p data-i18n="timelineSubtitle">
+            Cập nhật theo lịch tuyển sinh công bố ngày 21/12/2026.
+          </p>
+        </div>
+        <div class="timeline-grid" id="timelineGrid"></div>
+      </section>
+
+      <!-- Websites -->
+      <section id="websites">
+        <div class="section-header">
+          <h2 data-i18n="webTitle">Những website nên theo dõi</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="thPlatform">Nền tảng</th>
+                <th data-i18n="thFocus">Chuyên về</th>
+              </tr>
+            </thead>
+            <tbody id="websitesTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>KABOARD &copy; 2026 — Study Abroad, Exchanges & Summer Schools 2027</p>
+    </footer>
+
+    <!-- Detail Modal -->
+    <div class="modal-backdrop" id="modalBackdrop" onclick="closeModal(event)">
+      <div class="modal" role="dialog" aria-modal="true">
+        <button class="modal-close" onclick="closeModal()" aria-label="Close">
+          &times;
+        </button>
+        <div id="modalContent"></div>
+      </div>
+    </div>
+
+    <script>
+      let currentLang = "vi";
+      let selectedInterest = "all";
+
+      const i18n = {
+        vi: {
+          heroCta: "Chọn nơi bạn<br />muốn du học tới",
+          typesTitle: "Phân biệt 3 loại cơ hội năm 2027",
+          typesSubtitle:
+            "Đối tượng chính: học sinh Việt Nam 15–16 tuổi, đang học THPT, có IELTS 7.5, có thể học bằng tiếng Anh.",
+          type1Desc:
+            "Học bổng tài trợ gần như toàn bộ chi phí, có thể gồm vé máy bay, ăn ở, học phí.",
+          type2Desc:
+            "Học ngắn hạn tại trường đại học, có lớp học, dự án, giảng viên và đôi khi có certificate. Học bổng thường cạnh tranh.",
+          type3Desc:
+            "Học tập, nghiên cứu hoặc làm dự án với mentor trong nhiều tuần hoặc nhiều tháng; có thể online hoặc trực tiếp.",
+          costNote:
+            "<strong>Lưu ý về chi phí:</strong> Học phí, ăn ở và vé máy bay được ghi riêng. Không coi học bổng miễn học phí là học bổng toàn phần. Các chương trình chưa công bố phí 2027 được ghi rõ thay vì tự ước lượng.",
+          explorerTitle: "Gợi ý chương trình phù hợp",
+          explorerSubtitle:
+            "Chọn độ tuổi, sở thích và khu vực để lọc nhanh các chương trình ngắn hạn, học bổng và trao đổi quốc tế 2027.",
+          labelAge: "Độ tuổi của bạn",
+          ageAll: "Tất cả độ tuổi",
+          labelDuration: "Loại hình / Thời lượng",
+          durAll: "Tất cả hình thức",
+          durShort: "Ngắn hạn (1–6 tuần / Hè)",
+          durOnline: "Online / Cuộc thi",
+          durLong: "Dài hạn (4 tháng – 2 năm)",
+          labelRegion: "Khu vực",
+          regAll: "Tất cả quốc gia",
+          regUS: "Hoa Kỳ (USA)",
+          regJP: "Nhật Bản (Japan)",
+          regEU: "Châu Âu (Europe)",
+          regASIA: "Châu Á khác (HK / TQ)",
+          regONLINE: "Online / Quốc tế",
+          resetBtn: "Đặt lại bộ lọc",
+          tableTitle: "Bảng tổng hợp mức tài trợ 2027",
+          thProg: "Chương trình",
+          thDur: "Thời lượng",
+          thFmt: "Hình thức / Địa điểm",
+          thFund: "Tài trợ",
+          timelineTitle: "Kế hoạch chuẩn bị & Deadline",
+          timelineSubtitle:
+            "Cập nhật theo lịch tuyển sinh công bố ngày 21/12/2026.",
+          webTitle: "Những website nên theo dõi",
+          thPlatform: "Nền tảng",
+          thFocus: "Chuyên về",
+          lblLocation: "Địa điểm",
+          lblDuration: "Thời lượng",
+          lblAge: "Độ tuổi",
+          lblDeadline: "Hạn / Mở đơn",
+          viewDetail: "Xem chi tiết",
+          emptyText:
+            "Không tìm thấy chương trình phù hợp với bộ lọc hiện tại. Hãy thử đổi độ tuổi hoặc sở thích.",
+          showingCount: (n) =>
+            `Đang hiển thị <strong>${n}</strong> chương trình gợi ý phù hợp`,
+          modalCost: "Chi phí & Học bổng",
+          modalReq: "Điều kiện & Hồ sơ",
+          modalContent: "Nội dung & Hoạt động",
+          modalFlight: "Vé máy bay & Lưu ý",
+        },
+        en: {
+          heroCta: "Choose where you<br />want to study",
+          typesTitle: "3 Types of Opportunities in 2027",
+          typesSubtitle:
+            "Primary profile: Vietnamese high school students aged 15–16, IELTS 7.5, comfortable studying in English.",
+          type1Desc:
+            "Scholarships covering nearly all costs, potentially including flights, accommodation, and tuition.",
+          type2Desc:
+            "Short-term university programs with classes, projects, faculty, and sometimes a certificate. Aid is competitive.",
+          type3Desc:
+            "Structured learning, research, or mentored projects over weeks or months; online or in-person.",
+          costNote:
+            "<strong>Cost Note:</strong> Tuition, accommodation, and flights are listed separately. Tuition waivers are not treated as full scholarships. Unannounced 2027 fees are stated clearly instead of estimated.",
+          explorerTitle: "Find Your Best-Fit Program",
+          explorerSubtitle:
+            "Select your age, interests, and region to get instant recommendations for 2027 short-term programs and scholarships.",
+          labelAge: "Your Age",
+          ageAll: "All ages",
+          labelDuration: "Program Type / Duration",
+          durAll: "All formats",
+          durShort: "Short-term (1–6 weeks / Summer)",
+          durOnline: "Online / Competition",
+          durLong: "Long-term (4 months – 2 years)",
+          labelRegion: "Region",
+          regAll: "All countries",
+          regUS: "United States (USA)",
+          regJP: "Japan",
+          regEU: "Europe",
+          regASIA: "Other Asia (HK / China)",
+          regONLINE: "Online / Global",
+          resetBtn: "Reset filters",
+          tableTitle: "2027 Funding Summary Table",
+          thProg: "Program",
+          thDur: "Duration",
+          thFmt: "Format / Location",
+          thFund: "Funding",
+          timelineTitle: "Preparation Plan & Deadlines",
+          timelineSubtitle:
+            "Based on admission schedules announced as of December 21, 2026.",
+          webTitle: "Websites to Follow",
+          thPlatform: "Platform",
+          thFocus: "Focus",
+          lblLocation: "Location",
+          lblDuration: "Duration",
+          lblAge: "Age",
+          lblDeadline: "Deadline / Opens",
+          viewDetail: "View details",
+          emptyText:
+            "No programs match your current filters. Try adjusting the age or interest tags.",
+          showingCount: (n) =>
+            `Showing <strong>${n}</strong> recommended programs`,
+          modalCost: "Cost & Scholarship",
+          modalReq: "Eligibility & Application",
+          modalContent: "Curriculum & Activities",
+          modalFlight: "Flights & Key Notes",
+        },
+      };
+
+      const interests = [
+        { id: "all", vi: "Tất cả sở thích", en: "All interests" },
+        {
+          id: "econ",
+          vi: "Kinh tế – Tài chính – Kinh doanh",
+          en: "Economics & Business",
+        },
+        {
+          id: "tech",
+          vi: "AI – Công nghệ – Startup",
+          en: "AI, Tech & Startup",
+        },
+        {
+          id: "env",
+          vi: "Môi trường – Bền vững",
+          en: "Environment & Sustainability",
+        },
+        {
+          id: "social",
+          vi: "Xã hội – Chính sách – Toàn cầu",
+          en: "Social Impact & Global Affairs",
+        },
+        { id: "japan", vi: "Nhật Bản – Văn hóa", en: "Japan & Culture" },
+        {
+          id: "longterm",
+          vi: "Du học dài hạn / Exchange",
+          en: "Long-term / Exchange",
+        },
+      ];
+
+      const programs = [
+        {
+          id: 1,
+          name: "Yale Young Global Scholars (YYGS)",
+          org: "Yale University (USA)",
+          region: "US",
+          category: "econ",
+          durationType: "short",
+          minAge: 16,
+          maxAge: 18,
+          badgeClass: "badge-aid",
+          badgeVi: "Có financial aid",
+          badgeEn: "Financial Aid",
+          locationVi: "New Haven, Connecticut, Mỹ",
+          locationEn: "New Haven, Connecticut, USA",
+          durationVi: "2 tuần (Tháng 6–7/2027)",
+          durationEn: "2 weeks (June–July 2027)",
+          deadlineVi: "Đã mở đơn 2027",
+          deadlineEn: "2027 apps open",
+          summaryVi:
+            "Academic lectures, seminars, collaborative projects về Politics/Law/Economics, Science & Tech.",
+          summaryEn:
+            "Academic lectures, seminars, and collaborative projects in Politics/Law/Economics, Science & Tech.",
+          fundingVi:
+            "Need-based financial aid (mùa trước phân bổ 3 triệu USD). Kiểm tra phần phí chưa được hỗ trợ.",
+          fundingEn:
+            "Need-based financial aid ($3M allocated last cycle). Check remaining costs.",
+          reqVi:
+            "Học sinh THPT quốc tế 16–18 tuổi (Grade 10–11). Hồ sơ: transcript, essays, recommendation, ngoại khóa.",
+          reqEn:
+            "International high schoolers 16–18 (Grade 10–11). Transcript, essays, recommendations, activities.",
+          flightVi:
+            "Vé máy bay không mặc định được tài trợ. Có chứng nhận hoàn thành.",
+        },
+        {
+          id: 2,
+          name: "Wharton Global Youth Program",
+          org: "Wharton School, UPenn (USA)",
+          region: "US",
+          category: "econ",
+          durationType: "short",
+          minAge: 15,
+          maxAge: 18,
+          badgeClass: "badge-aid",
+          badgeVi: "Có financial aid",
+          badgeEn: "Financial Aid",
+          locationVi: "Philadelphia, Mỹ hoặc Online",
+          locationEn: "Philadelphia, USA or Online",
+          durationVi: "1–5,5 tuần tùy khóa",
+          durationEn: "1–5.5 weeks",
+          deadlineVi: "27/01/2027 (Priority) • 19/03/2027",
+          deadlineEn: "Jan 27, 2027 (Priority) • Mar 19, 2027",
+          summaryVi:
+            "Finance, Entrepreneurship, Leadership in the Business World, Data Science Academy, Financial Decision Making (online).",
+          summaryEn:
+            "Finance, Entrepreneurship, Leadership in the Business World, Data Science Academy, Financial Decision Making (online).",
+          fundingVi:
+            "Application fee 100 USD. Có financial aid & scholarships (tùy khóa). Khóa online không tốn chi phí lưu trú.",
+          fundingEn:
+            "$100 application fee. Financial aid & scholarships available. Online courses save travel/housing.",
+          reqVi:
+            "IELTS tối thiểu 7.0, GPA thường từ 3.3/4.0. Nộp bài luận, bảng điểm, chứng chỉ tiếng Anh qua portal.",
+          reqEn:
+            "Min IELTS 7.0, GPA typically 3.3/4.0. Essays, transcripts, English proof via portal.",
+          flightVi:
+            "Không mặc định tài trợ vé máy bay và ăn ở. Có certificate theo quy định từng khóa.",
+        },
+        {
+          id: 3,
+          name: "Cornell SC Johnson Summer Program",
+          org: "Cornell University (USA)",
+          region: "US",
+          category: "econ",
+          durationType: "short",
+          minAge: 15,
+          maxAge: 18,
+          badgeClass: "badge-info",
+          badgeVi: "Chưa xác nhận full",
+          badgeEn: "Unconfirmed full aid",
+          locationVi: "Ithaca, New York, Mỹ",
+          locationEn: "Ithaca, New York, USA",
+          durationVi: "2 tuần (12–24/07/2027)",
+          durationEn: "2 weeks (July 12–24, 2027)",
+          deadlineVi: "Theo dõi hồ sơ mùa hè",
+          deadlineEn: "Monitor summer portal",
+          summaryVi:
+            "Economics, Global Strategy, Sustainable Business, Big Data Analytics, Behavioral Economics, pitch competition.",
+          summaryEn:
+            "Economics, Global Strategy, Sustainable Business, Big Data Analytics, pitch competition.",
+          fundingVi:
+            "Chưa xác nhận suất full scholarship cho international students. Cần xem tuition & residential fee 2027.",
+          fundingEn:
+            "Full scholarship for international students unconfirmed. Check 2027 tuition & residential fee.",
+          reqVi:
+            "Học sinh THPT đang theo học. Đăng ký online qua website Cornell.",
+          reqEn: "Current high school students. Apply online via Cornell.",
+          flightVi: "Vé máy bay không mặc định được tài trợ. Có certificate.",
+        },
+        {
+          id: 4,
+          name: "SUFE BEST Summer School",
+          org: "Shanghai Univ. of Finance & Economics (China)",
+          region: "ASIA",
+          category: "econ",
+          durationType: "short",
+          minAge: 16,
+          maxAge: 18,
+          badgeClass: "badge-info",
+          badgeVi: "Cần xác nhận tuổi",
+          badgeEn: "Check age rule",
+          locationVi: "Thượng Hải, Trung Quốc",
+          locationEn: "Shanghai, China",
+          durationVi: "3 tuần (27/06–17/07/2027)",
+          durationEn: "3 weeks (June 27–July 17, 2027)",
+          deadlineVi: "15/03/2027",
+          deadlineEn: "Mar 15, 2027",
+          summaryVi:
+            "Business, Entrepreneurship, Smart Technology; 9 bài giảng, 8 corporate visits, 6 cultural sessions.",
+          summaryEn:
+            "Business, Entrepreneurship, Smart Tech; 9 lectures, 8 corporate visits, 6 cultural sessions.",
+          fundingVi:
+            "Application fee 415 CNY. Tuition & accommodation cần xác nhận với trường. Chưa xác nhận học bổng toàn phần.",
+          fundingEn:
+            "415 CNY application fee. Tuition & housing TBC. Full scholarship unconfirmed.",
+          reqVi: "Cần hỏi trường xác nhận điều kiện tuổi THPT trước khi apply.",
+          reqEn:
+            "Confirm high school age eligibility with SUFE before applying.",
+          flightVi: "Không có thông tin tài trợ vé máy bay mặc định.",
+        },
+        {
+          id: 5,
+          name: "ESSEC Youth Business Bootcamp",
+          org: "ESSEC Business School (France)",
+          region: "EU",
+          category: "econ",
+          durationType: "short",
+          minAge: 15,
+          maxAge: 18,
+          badgeClass: "badge-info",
+          badgeVi: "Tiếng Anh • 1 tuần",
+          badgeEn: "English • 1 week",
+          locationVi: "Cergy / Paris, Pháp",
+          locationEn: "Cergy / Paris, France",
+          durationVi: "1 tuần (05–09/07/2027)",
+          durationEn: "1 week (July 5–9, 2027)",
+          deadlineVi: "Theo brochure 2027",
+          deadlineEn: "Per 2027 brochure",
+          summaryVi:
+            "International Business, Negotiation, Neuromarketing, Data Science & AI, Financial Markets, company visit Paris.",
+          summaryEn:
+            "International Business, Negotiation, Neuromarketing, Data Science & AI, Financial Markets, Paris visit.",
+          fundingVi:
+            "Chưa xác nhận học bổng toàn phần. Cần yêu cầu brochure chính thức để biết mức phí 2027.",
+          fundingEn:
+            "Full scholarship unconfirmed. Request official brochure for 2027 fees.",
+          reqVi:
+            "Học sinh 15–18 tuổi, giao tiếp tiếng Anh. Đăng ký online qua ESSEC.",
+          reqEn: "Ages 15–18, English proficiency. Apply online via ESSEC.",
+          flightVi:
+            "Ăn ở và vé máy bay tính riêng. Có certificate of participation.",
+        },
+        {
+          id: 6,
+          name: "NYU Smart AI for Real Life",
+          org: "New York University – Steinhardt (USA)",
+          region: "US",
+          category: "tech",
+          durationType: "short",
+          minAge: 15,
+          maxAge: 18,
+          badgeClass: "badge-info",
+          badgeVi: "2.945 USD tuition",
+          badgeEn: "$2,945 tuition",
+          locationVi: "Downtown Brooklyn, New York, Mỹ",
+          locationEn: "Downtown Brooklyn, New York, USA",
+          durationVi: "2 tuần (26/07–06/08/2027)",
+          durationEn: "2 weeks (July 26–Aug 6, 2027)",
+          deadlineVi: "Mở đơn tháng 01/2027",
+          deadlineEn: "Opens Jan 2027",
+          summaryVi:
+            "Generative AI, LLMs, multimodal AI, prompt architecture, AI ethics, privacy. Không bắt buộc kinh nghiệm coding.",
+          summaryEn:
+            "Generative AI, LLMs, multimodal AI, prompt architecture, AI ethics. No coding prerequisite.",
+          fundingVi:
+            "Tuition: 2.945 USD + 300 USD phí dịch vụ/phần mềm + 50 USD app fee. Chưa thấy công bố học bổng.",
+          fundingEn:
+            "Tuition: $2,945 + $300 fees + $50 app fee. No scholarship announced yet.",
+          reqVi: "Học sinh chuẩn bị vào lớp 10–12 vào mùa thu 2027.",
+          reqEn: "Rising sophomores, juniors, and seniors for fall 2027.",
+          flightVi: "Ăn ở tính riêng, vé máy bay tự túc.",
+        },
+        {
+          id: 7,
+          name: "HKU Technopreneurship",
+          org: "University of Hong Kong (HKU)",
+          region: "ASIA",
+          category: "tech",
+          durationType: "short",
+          minAge: 15,
+          maxAge: 18,
+          badgeClass: "badge-aid",
+          badgeVi: "Early bird -10%",
+          badgeEn: "Early bird -10%",
+          locationVi: "Hong Kong",
+          locationEn: "Hong Kong",
+          durationVi: "2 tuần (05–16/07/2027)",
+          durationEn: "2 weeks (July 5–16, 2027)",
+          deadlineVi: "Early bird: 31/01/2027",
+          deadlineEn: "Early bird: Jan 31, 2027",
+          summaryVi:
+            "Technopreneurship, AI tools, design thinking, user research, rapid prototyping, lean business model & pitching.",
+          summaryEn:
+            "Technopreneurship, AI tools, design thinking, prototyping, lean business model & pitching.",
+          fundingVi:
+            "Học phí: 18.800 HKD (giảm 10% nếu nộp trước 31/01/2027). Chưa xác nhận suất học bổng toàn phần.",
+          fundingEn:
+            "Tuition: 18,800 HKD (10% off before Jan 31, 2027). Full scholarship unconfirmed.",
+          reqVi:
+            "Grade 11–12 quốc tế; residential hall dành cho học sinh từ 15 tuổi trở lên.",
+          reqEn: "International Grade 11–12; residential hall for ages 15+.",
+          flightVi: "Không bao gồm vé máy bay.",
+        },
+        {
+          id: 8,
+          name: "Babson Academy Summer Study",
+          org: "Babson College (USA)",
+          region: "US",
+          category: "tech",
+          durationType: "short",
+          minAge: 16,
+          maxAge: 18,
+          badgeClass: "badge-aid",
+          badgeVi: "4 college credits",
+          badgeEn: "4 college credits",
+          locationVi: "Mỹ (In-person) hoặc Online",
+          locationEn: "USA (In-person) or Online",
+          durationVi: "3 tuần (12–30/07/2027)",
+          durationEn: "3 weeks (July 12–30, 2027)",
+          deadlineVi: "Theo cổng Babson Academy",
+          deadlineEn: "Per Babson portal",
+          summaryVi:
+            "Entrepreneurship, innovation, changemaking, SDGs. Làm việc nhóm quốc tế giải quyết vấn đề thực tế.",
+          summaryEn:
+            "Entrepreneurship, innovation, changemaking, SDGs with global teams.",
+          fundingVi:
+            "Cần hỏi Babson về financial aid và học phí cụ thể năm 2027.",
+          fundingEn:
+            "Contact Babson for 2027 tuition and international financial aid.",
+          reqVi: "Rising high school juniors & seniors.",
+          reqEn: "Rising high school juniors & seniors.",
+          flightVi:
+            "Cần kiểm tra chi phí ăn ở/vé máy bay theo hình thức tham gia.",
+        },
+        {
+          id: 9,
+          name: "Indiana Univ. SESE",
+          org: "Indiana University (USA)",
+          region: "ONLINE",
+          category: "env",
+          durationType: "online",
+          minAge: 14,
+          maxAge: 18,
+          badgeClass: "badge-free",
+          badgeVi: "Miễn phí • Online",
+          badgeEn: "Free • Online",
+          locationVi: "Online (Học trực tuyến)",
+          locationEn: "Online",
+          durationVi: "Mùa hè 2027",
+          durationEn: "Summer 2027",
+          deadlineVi: "Dự kiến mở tháng 01/2027",
+          deadlineEn: "Expected Jan 2027",
+          summaryVi:
+            "Climate change, biodiversity, environmental justice, sustainable fashion. Có lectures, Q&A và hands-on activities.",
+          summaryEn:
+            "Climate change, biodiversity, environmental justice, sustainable fashion.",
+          fundingVi: "Học phí 0 USD. Không tốn chi phí ăn ở hay vé máy bay.",
+          fundingEn: "$0 tuition. No travel or accommodation costs.",
+          reqVi: "Học sinh THPT. Đăng ký online qua Indiana University.",
+          reqEn: "High school students. Apply online via Indiana University.",
+          flightVi: "Có certificate of completion.",
+        },
+        {
+          id: 10,
+          name: "The Earth Prize",
+          org: "The Earth Foundation (Switzerland)",
+          region: "ONLINE",
+          category: "env",
+          durationType: "online",
+          minAge: 13,
+          maxAge: 19,
+          badgeClass: "badge-free",
+          badgeVi: "Miễn phí • Giải thưởng lớn",
+          badgeEn: "Free • Cash Prize",
+          locationVi: "Online / Quốc tế",
+          locationEn: "Online / Global",
+          durationVi: "Nhiều tháng",
+          durationEn: "Several months",
+          deadlineVi: "Theo từng mùa thi",
+          deadlineEn: "Per annual cycle",
+          summaryVi:
+            "Phát triển giải pháp môi trường, kinh tế tuần hoàn, công nghệ xanh (nộp theo cá nhân hoặc đội).",
+          summaryEn:
+            "Develop environmental, circular economy, or green tech solutions (solo or team).",
+          fundingVi:
+            "Không thu phí tham gia. Có giải thưởng tài chính cho dự án thắng cuộc.",
+          fundingEn: "No entry fee. Cash prizes for winning projects.",
+          reqVi:
+            "Học sinh 13–19 tuổi. Hồ sơ gồm mô tả dự án, giải pháp, kế hoạch triển khai và tác động.",
+          reqEn:
+            "Ages 13–19. Submit project description, solution, plan, and impact.",
+          flightVi:
+            "Không phải học bổng du học; vé máy bay không mặc định tài trợ.",
+        },
+        {
+          id: 11,
+          name: "GENIUS Olympiad",
+          org: "Terra Science and Education (USA)",
+          region: "US",
+          category: "env",
+          durationType: "online",
+          minAge: 13,
+          maxAge: 18,
+          badgeClass: "badge-info",
+          badgeVi: "Cuộc thi quốc tế",
+          badgeEn: "Intl Competition",
+          locationVi: "Hoa Kỳ (Các vòng thi)",
+          locationEn: "USA (Competition rounds)",
+          durationVi: "Nhiều tháng chuẩn bị",
+          durationEn: "Multi-month prep",
+          deadlineVi: "Theo từng mùa",
+          deadlineEn: "Per season",
+          summaryVi:
+            "Dự án gắn với môi trường ở các hạng mục Science, Business, Coding, Robotics, Art, Short Film, Writing.",
+          summaryEn:
+            "Environmental projects across Science, Business, Coding, Robotics, Art, Film, Writing.",
+          fundingVi:
+            "Cần kiểm tra phí đăng ký, vòng chung kết và đi lại. Có chứng nhận và giải thưởng.",
+          fundingEn:
+            "Check registration, finals, and travel fees. Certificates and awards given.",
+          reqVi: "Học sinh lớp 8–12.",
+          reqEn: "Grades 8–12.",
+          flightVi: "Vé máy bay không mặc định được tài trợ.",
+        },
+        {
+          id: 12,
+          name: "AFS Vietnam Study Abroad 2027",
+          org: "AFS Intercultural Programs Vietnam",
+          region: "EU",
+          category: "social",
+          durationType: "long",
+          minAge: 15,
+          maxAge: 17,
+          badgeClass: "badge-full",
+          badgeVi: "Học bổng lớn",
+          badgeEn: "Major Scholarship",
+          locationVi: "Pháp, Đức hoặc Ý",
+          locationEn: "France, Germany, or Italy",
+          durationVi: "Theo chương trình trao đổi",
+          durationEn: "Per exchange destination",
+          deadlineVi: "17/01/2027 (23:59 VN)",
+          deadlineEn: "Jan 17, 2027 (23:59 VN)",
+          summaryVi:
+            "Học tại THPT nước sở tại, sống cùng host family, bảo hiểm, orientation và hỗ trợ 24/7.",
+          summaryEn:
+            "Attend local high school, live with host family, insurance, orientation & 24/7 support.",
+          fundingVi:
+            "Bao gồm học phí, host family, ăn uống cơ bản, sách vở, đi lại nội địa. KHÔNG gồm vé máy bay quốc tế, visa, tiêu vặt.",
+          fundingEn:
+            "Covers school, host family, basic meals, books, local transit. Excludes flights, visa, pocket money.",
+          reqVi:
+            "Sinh từ 01/01/2010–01/03/2012. Lưu ý: yêu cầu đang học tại Hà Nội hoặc TP.HCM (cần hỏi AFS nếu ở tỉnh khác).",
+          reqEn:
+            "Born Jan 1, 2010–Mar 1, 2012. Note: published rule requires studying in Hanoi/HCMC.",
+          flightVi: "Có certificate of participation.",
+        },
+        {
+          id: 13,
+          name: "NATSU Project – Okinawa",
+          org: "NATSU Project (Japan)",
+          region: "JP",
+          category: "japan",
+          durationType: "short",
+          minAge: 16,
+          maxAge: 19,
+          badgeClass: "badge-info",
+          badgeVi: "Japan + Online",
+          badgeEn: "Japan + Online",
+          locationVi: "Onna, Okinawa, Nhật Bản (OIST)",
+          locationEn: "Onna, Okinawa, Japan (OIST)",
+          durationVi: "2 tuần (25/07–08/08/2027)",
+          durationEn: "2 weeks (July 25–Aug 8, 2027)",
+          deadlineVi: "Theo website NATSU Project",
+          deadlineEn: "Per NATSU website",
+          summaryVi:
+            "Học online trước chuyến đi (25–29/07) và trải nghiệm trực tiếp tại OIST & Okinawa (02–08/08).",
+          summaryEn:
+            "Pre-trip online sessions (July 25–29) and in-person camp at OIST & Okinawa (Aug 2–8).",
+          fundingVi:
+            "Chưa xác nhận học bổng toàn phần và tổng học phí/lưu trú 2027.",
+          fundingEn: "Full scholarship and 2027 total fees unconfirmed.",
+          reqVi: "16–19 tuổi vào ngày 02/08/2027, đang học THPT.",
+          reqEn: "Ages 16–19 by Aug 2, 2027, current high school student.",
+          flightVi: "Cần xác nhận chính sách tài trợ vé máy bay.",
+        },
+        {
+          id: 14,
+          name: "Goi Peace Essay Contest",
+          org: "Goi Peace Foundation (Japan)",
+          region: "ONLINE",
+          category: "social",
+          durationType: "online",
+          minAge: 10,
+          maxAge: 24,
+          badgeClass: "badge-free",
+          badgeVi: "Miễn phí • Online",
+          badgeEn: "Free • Online",
+          locationVi: "Online (Quốc tế)",
+          locationEn: "Online (Global)",
+          durationVi: "Vài tuần – vài tháng",
+          durationEn: "Weeks to months",
+          deadlineVi: "Theo thể lệ từng năm",
+          deadlineEn: "Annual schedule",
+          summaryVi:
+            "Cuộc thi viết luận về hòa bình, xã hội, giáo dục và phát triển bền vững.",
+          summaryEn:
+            "International essay contest on peace, society, education, and sustainability.",
+          fundingVi:
+            "Miễn phí tham gia. Có tiền thưởng và chứng nhận cho người đạt giải.",
+          fundingEn: "Free entry. Cash awards and certificates for winners.",
+          reqVi: "Thanh thiếu niên dưới 25 tuổi.",
+          reqEn: "Youth under age 25.",
+          flightVi: "Kiểm tra tài trợ dự lễ trao giải theo từng mùa.",
+        },
+        {
+          id: 15,
+          name: "Asia Kakehashi Project+",
+          org: "MEXT & AFS Japan",
+          region: "JP",
+          category: "japan",
+          durationType: "long",
+          minAge: 15,
+          maxAge: 18,
+          badgeClass: "badge-full",
+          badgeVi: "Full Scholarship",
+          badgeEn: "Full Scholarship",
+          locationVi: "Nhật Bản",
+          locationEn: "Japan",
+          durationVi: "4 tháng (mùa 2027)",
+          durationEn: "4 months (2027 cycle)",
+          deadlineVi: "Dự kiến mở đầu tháng 02/2027",
+          deadlineEn: "Expected early Feb 2027",
+          summaryVi:
+            "Học tại trường THPT Nhật Bản, giao lưu văn hóa, nâng cao tiếng Nhật, ở KTX hoặc host family.",
+          summaryEn:
+            "Study at a Japanese high school, cultural exchange, Japanese language, dorm or host family.",
+          fundingVi:
+            "FULL SCHOLARSHIP: vé máy bay khứ hồi, nơi ở, học phí, bảo hiểm y tế Nhật, chi phí chương trình.",
+          fundingEn:
+            "FULL SCHOLARSHIP: round-trip flights, housing, tuition, Japanese health insurance, program fees.",
+          reqVi:
+            "15–18 tuổi, quốc tịch Việt Nam, học lực tốt, biết nền tảng tiếng Nhật (Hiragana/Katakana hoặc N5).",
+          reqEn:
+            "Ages 15–18, Vietnamese citizens, strong academics, basic Japanese (Hiragana/Katakana or N5).",
+          flightVi:
+            "Có vé khứ hồi. Tự túc khám sức khỏe, tiền tiêu vặt, di chuyển tới lãnh sự quán.",
+        },
+        {
+          id: 16,
+          name: "Sakura Science Exchange Program",
+          org: "JST – Japan Science & Tech Agency",
+          region: "JP",
+          category: "japan",
+          durationType: "short",
+          minAge: 15,
+          maxAge: 18,
+          badgeClass: "badge-full",
+          badgeVi: "JST tài trợ đoàn",
+          badgeEn: "JST Funded",
+          locationVi: "Nhật Bản",
+          locationEn: "Japan",
+          durationVi: "7 ngày",
+          durationEn: "7 days",
+          deadlineVi: "Theo đề cử trường / đối tác",
+          deadlineEn: "School nomination",
+          summaryVi:
+            "Khoa học & công nghệ Nhật Bản, thăm phòng thí nghiệm, trường đại học và giao lưu học sinh Nhật.",
+          summaryEn:
+            "Japanese science & tech, lab visits, university tours, exchange with Japanese students.",
+          fundingVi:
+            "JST hỗ trợ các chi phí cần thiết của chương trình được duyệt.",
+          fundingEn: "JST covers approved essential program expenses.",
+          reqVi:
+            "Không tự đăng ký cá nhân; cần trường THPT phối hợp tổ chức phía Nhật đề xuất (thường ưu tiên lần đầu đến Nhật).",
+          reqEn:
+            "No direct individual application; requires school/partner nomination (usually first trip to Japan).",
+          flightVi: "Chủ động hỏi trường THPT về cơ hội hợp tác/đoàn đề cử.",
+        },
+        {
+          id: 17,
+          name: "YFU International Exchange",
+          org: "Youth For Understanding (YFU)",
+          region: "EU",
+          category: "longterm",
+          durationType: "long",
+          minAge: 15,
+          maxAge: 18,
+          badgeClass: "badge-aid",
+          badgeVi: "Full / Partial aid",
+          badgeEn: "Full / Partial aid",
+          locationVi: "Tùy quốc gia tiếp nhận",
+          locationEn: "By host country",
+          durationVi: "1 học kỳ – 1 năm học",
+          durationEn: "1 semester – 1 year",
+          deadlineVi: "Theo YFU Việt Nam",
+          deadlineEn: "Per YFU Vietnam",
+          summaryVi:
+            "Học tại trường phổ thông nước ngoài, sống cùng host family và hòa nhập văn hóa.",
+          summaryEn:
+            "Attend high school abroad, live with a host family, cultural immersion.",
+          fundingVi:
+            "Hơn 70% tổ chức thành viên có học bổng một phần/toàn phần; cần xác nhận suất cho Việt Nam.",
+          fundingEn:
+            "Over 70% of member offices offer partial/full aid; confirm Vietnam quota.",
+          reqVi: "15–18 tuổi, học bạ, sức khỏe, bài luận và phỏng vấn.",
+          reqEn: "Ages 15–18, transcripts, health form, essay, interview.",
+          flightVi: "Vé máy bay cần xác nhận trong từng gói học bổng.",
+        },
+        {
+          id: 18,
+          name: "UWC – United World Colleges",
+          org: "United World Colleges",
+          region: "ONLINE",
+          category: "longterm",
+          durationType: "long",
+          minAge: 16,
+          maxAge: 19,
+          badgeClass: "badge-full",
+          badgeVi: "Full / Partial / IBDP",
+          badgeEn: "Full / Partial / IBDP",
+          locationVi: "18+ trường UWC toàn cầu",
+          locationEn: "18+ UWC campuses globally",
+          durationVi: "2 năm (IB Diploma)",
+          durationEn: "2 years (IB Diploma)",
+          deadlineVi: "Qua UWC Vietnam / GSP",
+          deadlineEn: "Via UWC Vietnam / GSP",
+          summaryVi:
+            "Chương trình THPT quốc tế IBDP (Economics, Business, Math, Sciences, Community Service & Leadership).",
+          summaryEn:
+            "2-year IB Diploma Programme with Economics, Business, Sciences, Community Service & Leadership.",
+          fundingVi:
+            "Có học bổng toàn phần, bán phần và tự túc tùy mức hỗ trợ tài chính.",
+          fundingEn:
+            "Full, partial, and fee-paying places depending on financial need.",
+          reqVi:
+            "16–19 tuổi. Hồ sơ: học bạ, bài luận, hoạt động ngoại khóa (như FiLite Game, Hyvoria English), thư giới thiệu, phỏng vấn.",
+          reqEn:
+            "Ages 16–19. Transcripts, essays, impactful projects, recommendations, interview.",
+          flightVi: "Tùy chính sách từng suất học bổng.",
+        },
+        {
+          id: 19,
+          name: "ASSIST Scholars Program",
+          org: "ASSIST (USA)",
+          region: "US",
+          category: "longterm",
+          durationType: "long",
+          minAge: 15,
+          maxAge: 18,
+          badgeClass: "badge-aid",
+          badgeVi: "Có học bổng Mỹ",
+          badgeEn: "Scholarship available",
+          locationVi: "Các trường tư thục tại Mỹ",
+          locationEn: "Private high schools, USA",
+          durationVi: "1 năm học",
+          durationEn: "1 academic year",
+          deadlineVi: "Theo hệ thống ASSIST",
+          deadlineEn: "Per ASSIST portal",
+          summaryVi:
+            "Học chương trình phổ thông Mỹ, tham gia hoạt động ngoại khóa và cộng đồng.",
+          summaryEn:
+            "Study at American independent schools, join extracurriculars and community life.",
+          fundingVi:
+            "Có các mức hỗ trợ khác nhau tùy chương trình và trường; cần hỏi rõ phần phí còn lại.",
+          fundingEn: "Varies by school and program; clarify remaining fees.",
+          reqVi: "Học sinh quốc tế THPT có học lực và tiếng Anh tốt.",
+          reqEn:
+            "International high school students with strong academics and English.",
+          flightVi: "Không mặc định tài trợ vé máy bay.",
+        },
+      ];
+
+      const summaryRows = [
+        [
+          "Asia Kakehashi+",
+          "4 tháng",
+          "Nhật Bản",
+          "Full scholarship, có vé máy bay",
+        ],
+        [
+          "AFS Vietnam 2027",
+          "Theo destination",
+          "Châu Âu",
+          "Học bổng chương trình, không có vé máy bay",
+        ],
+        [
+          "Sakura Science",
+          "7 ngày",
+          "Nhật Bản",
+          "JST hỗ trợ chi phí chương trình",
+        ],
+        ["UWC", "2 năm", "Nội trú quốc tế", "Full / partial / không học bổng"],
+        ["YFU", "1 học kỳ–1 năm", "Exchange", "Có full / partial tùy quốc gia"],
+        ["ASSIST", "1 năm", "Mỹ", "Có học bổng, mức tùy trường"],
+        ["YYGS", "2 tuần", "Mỹ", "Need-based financial aid"],
+        ["Wharton", "2–5,5 tuần", "Mỹ / online", "Có financial aid"],
+        [
+          "Cornell SC Johnson",
+          "2 tuần",
+          "Mỹ",
+          "Chưa xác nhận full scholarship",
+        ],
+        ["SESE", "Chưa công bố", "Online", "Miễn phí"],
+        ["NYU Smart AI", "2 tuần", "Mỹ", "Chưa xác nhận scholarship"],
+        [
+          "HKU Technopreneurship",
+          "2 tuần",
+          "Hong Kong",
+          "Chưa xác nhận full scholarship",
+        ],
+        ["SUFE BEST", "3 tuần", "Trung Quốc", "Chưa xác nhận full scholarship"],
+        ["Babson", "3 tuần", "Mỹ / online", "Cần hỏi financial aid"],
+        ["ESSEC", "1 tuần", "Pháp", "Cần hỏi financial aid"],
+        ["NATSU Project", "2 tuần", "Nhật Bản + online", "Chưa xác nhận"],
+      ];
+
+      const timelineData = [
+        {
+          title: "12/2026 – 01/2027",
+          items: [
+            "AFS Vietnam: deadline 17/01",
+            "Wharton: priority deadline 27/01",
+            "HKU: early bird 31/01",
+            "Cornell: theo dõi hồ sơ mùa hè",
+            "NYU & SESE: dự kiến mở đơn tháng 01",
+          ],
+        },
+        {
+          title: "02/2027",
+          items: [
+            "Asia Kakehashi+: dự kiến mở đơn đầu tháng 02",
+            "Hoàn thiện hồ sơ học bổng Nhật",
+            "Theo dõi các chương trình exchange qua trường",
+          ],
+        },
+        {
+          title: "03 – 04/2027",
+          items: [
+            "SUFE BEST: deadline 15/03",
+            "Wharton: một số khóa deadline 19/03",
+            "Hoàn tất hồ sơ summer school",
+          ],
+        },
+        {
+          title: "06 – 08/2027",
+          items: [
+            "Tham gia YYGS, Wharton, Cornell, SUFE",
+            "Tham gia NYU, HKU, ESSEC",
+            "Các chương trình Nhật Bản (NATSU...)",
+          ],
+        },
+      ];
+
+      const websitesData = [
+        ["AFS Japan", "Exchange, scholarship"],
+        ["AFS International", "International exchange"],
+        ["UWC", "Du học THPT 2 năm"],
+        ["YFU", "Semester / year exchange"],
+        ["Study in Japan", "Học bổng và du học Nhật"],
+        ["JASSO", "Học bổng Nhật Bản"],
+        ["MEXT", "Học bổng chính phủ Nhật"],
+        ["YYGS", "Summer academic programs"],
+        ["Wharton", "Business summer programs"],
+        ["Opportunities for Youth", "Youth opportunities"],
+      ];
+
+      function toggleLang() {
+        currentLang = currentLang === "vi" ? "en" : "vi";
+        document.documentElement.lang = currentLang;
+        applyTranslations();
+        renderInterestChips();
+        renderPrograms();
+      }
+
+      function applyTranslations() {
+        const dict = i18n[currentLang];
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key]) {
+            el.innerHTML = dict[key];
+          }
+        });
+      }
+
+      function renderInterestChips() {
+        const wrap = document.getElementById("interestChips");
+        wrap.innerHTML = interests
+          .map(
+            (item) => `
+          <button
+            type="button"
+            class="chip ${selectedInterest === item.id ? "active" : ""}"
+            onclick="selectInterest('${item.id}')"
+          >
+            ${item[currentLang]}
+          </button>`,
+          )
+          .join("");
+      }
+
+      function selectInterest(id) {
+        selectedInterest = id;
+        renderInterestChips();
+        renderPrograms();
+      }
+
+      function resetFilters() {
+        document.getElementById("ageSelect").value = "all";
+        document.getElementById("durationSelect").value = "all";
+        document.getElementById("regionSelect").value = "all";
+        selectedInterest = "all";
+        renderInterestChips();
+        renderPrograms();
+      }
+
+      function renderPrograms() {
+        const ageVal = document.getElementById("ageSelect").value;
+        const durVal = document.getElementById("durationSelect").value;
+        const regVal = document.getElementById("regionSelect").value;
+        const dict = i18n[currentLang];
+
+        const filtered = programs.filter((p) => {
+          const matchAge =
+            ageVal === "all" ||
+            (Number(ageVal) >= p.minAge && Number(ageVal) <= p.maxAge);
+          const matchDur = durVal === "all" || p.durationType === durVal;
+          const matchReg = regVal === "all" || p.region === regVal;
+          const matchInt =
+            selectedInterest === "all" ||
+            p.category === selectedInterest ||
+            (selectedInterest === "longterm" && p.durationType === "long");
+          return matchAge && matchDur && matchReg && matchInt;
+        });
+
+        document.getElementById("resultCount").innerHTML = dict.showingCount(
+          filtered.length,
+        );
+
+        const grid = document.getElementById("programsGrid");
+        if (filtered.length === 0) {
+          grid.innerHTML = `<div class="empty-state">${dict.emptyText}</div>`;
+          return;
+        }
+
+        grid.innerHTML = filtered
+          .map(
+            (p) => `
+          <article class="program-card">
+            <div>
+              <div class="card-badges">
+                <span class="badge ${p.badgeClass}">${currentLang === "vi" ? p.badgeVi : p.badgeEn}</span>
+                <span class="badge badge-info">${p.minAge}–${p.maxAge}</span>
+              </div>
+              <h3>${p.name}</h3>
+              <div class="card-org">${p.org}</div>
+              <ul class="card-info-list">
+                <li><strong>${dict.lblLocation}:</strong> ${currentLang === "vi" ? p.locationVi : p.locationEn}</li>
+                <li><strong>${dict.lblDuration}:</strong> ${currentLang === "vi" ? p.durationVi : p.durationEn}</li>
+                <li><strong>${dict.lblDeadline}:</strong> ${currentLang === "vi" ? p.deadlineVi : p.deadlineEn}</li>
+              </ul>
+              <div class="card-desc">${currentLang === "vi" ? p.summaryVi : p.summaryEn}</div>
+            </div>
+            <div class="card-footer">
+              <span><strong>${dict.lblAge}:</strong> ${p.minAge}–${p.maxAge}</span>
+              <button class="detail-btn" onclick="openModal(${p.id})">${dict.viewDetail}</button>
+            </div>
+          </article>
+        `,
+          )
+          .join("");
+      }
+
+      function openModal(id) {
+        const p = programs.find((item) => item.id === id);
+        if (!p) return;
+        const dict = i18n[currentLang];
+        const content = document.getElementById("modalContent");
+        content.innerHTML = `
+        <div class="card-badges">
+          <span class="badge ${p.badgeClass}">${currentLang === "vi" ? p.badgeVi : p.badgeEn}</span>
+          <span class="badge badge-info">${dict.lblAge}: ${p.minAge}–${p.maxAge}</span>
+        </div>
+        <h3>${p.name}</h3>
+        <div class="card-org">${p.org} • ${currentLang === "vi" ? p.locationVi : p.locationEn}</div>
+        <div class="modal-section">
+          <h4>${dict.modalContent}</h4>
+          <p>${currentLang === "vi" ? p.summaryVi : p.summaryEn}</p>
+        </div>
+        <div class="modal-section">
+          <h4>${dict.modalCost}</h4>
+          <p>${currentLang === "vi" ? p.fundingVi : p.fundingEn}</p>
+        </div>
+        <div class="modal-section">
+          <h4>${dict.modalReq}</h4>
+          <p>${currentLang === "vi" ? p.reqVi : p.reqEn}</p>
+        </div>
+        <div class="modal-section">
+          <h4>${dict.modalFlight}</h4>
+          <p>${p.flightVi}</p>
+        </div>
+      `;
+        document.getElementById("modalBackdrop").classList.add("open");
+      }
+
+      function closeModal(event) {
+        if (
+          !event ||
+          event.target === document.getElementById("modalBackdrop")
+        ) {
+          document.getElementById("modalBackdrop").classList.remove("open");
+        }
+      }
+
+      function renderStaticSections() {
+        document.getElementById("summaryTableBody").innerHTML = summaryRows
+          .map(
+            (r) =>
+              `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`,
+          )
+          .join("");
+
+        document.getElementById("timelineGrid").innerHTML = timelineData
+          .map(
+            (t) => `
+          <div class="timeline-card">
+            <h3>${t.title}</h3>
+            <ul>${t.items.map((i) => `<li>${i}</li>`).join("")}</ul>
+          </div>`,
+          )
+          .join("");
+
+        document.getElementById("websitesTableBody").innerHTML = websitesData
+          .map(
+            (w) => `<tr><td><strong>${w[0]}</strong></td><td>${w[1]}</td></tr>`,
+          )
+          .join("");
+      }
+
+      // Init
+      applyTranslations();
+      renderInterestChips();
+      renderPrograms();
+      renderStaticSections();
+    </script>
+  </body>
+</html>

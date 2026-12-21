@@ -1,0 +1,1171 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KaBoard — Competitions & Certificates</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-cream: #fbf7f3;
+        --ink-brown: #5b493f;
+        --ink-muted: #847267;
+        --blush-soft: #f5dfd7;
+        --blush-hover: #ebd0c5;
+        --peach-wash: #e9b9a6;
+        --slate-wash: #b9cdd6;
+        --border-soft: rgba(91, 73, 63, 0.16);
+        --panel-bg: rgba(251, 247, 243, 0.88);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        min-height: 100vh;
+        background-color: var(--bg-cream);
+        color: var(--ink-brown);
+        font-family: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+        position: relative;
+        overflow-x: hidden;
+        padding: 96px 24px 72px;
+      }
+
+      /* Nét cọ màu nước 2 bên giống ảnh */
+      .wash-layer {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+
+      .wash-layer svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      /* Top nav */
+      .topbar {
+        position: fixed;
+        top: 24px;
+        left: 32px;
+        right: 32px;
+        z-index: 20;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        pointer-events: none;
+      }
+
+      .topbar a,
+      .topbar button {
+        pointer-events: auto;
+      }
+
+      .nav-link,
+      .lang-pill {
+        text-decoration: none;
+        color: var(--ink-brown);
+        background-color: var(--blush-soft);
+        border: 1px solid rgba(91, 73, 63, 0.12);
+        border-radius: 999px;
+        padding: 10px 22px;
+        font-family: inherit;
+        font-size: 12.5px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition:
+          background-color 0.2s ease,
+          transform 0.2s ease;
+      }
+
+      .nav-link:hover,
+      .lang-pill:hover {
+        background-color: var(--blush-hover);
+        transform: translateY(-1px);
+      }
+
+      .container {
+        position: relative;
+        z-index: 2;
+        max-width: 1060px;
+        margin: 0 auto;
+      }
+
+      /* Header kiểu editorial */
+      .hero-head {
+        text-align: center;
+        margin-bottom: 36px;
+      }
+
+      .kicker {
+        font-size: 12px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+        margin-bottom: 10px;
+      }
+
+      h1 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-style: italic;
+        font-weight: 400;
+        font-size: clamp(3rem, 7vw, 4.9rem);
+        line-height: 0.98;
+        color: var(--ink-brown);
+        margin-bottom: 12px;
+      }
+
+      .subtitle {
+        max-width: 680px;
+        margin: 0 auto;
+        font-size: 15.5px;
+        line-height: 1.65;
+        color: var(--ink-muted);
+      }
+
+      /* Tabs chuyển view */
+      .view-tabs {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 26px;
+      }
+
+      .tab-btn {
+        background-color: var(--panel-bg);
+        border: 1px solid var(--border-soft);
+        color: var(--ink-brown);
+        border-radius: 999px;
+        padding: 10px 20px;
+        font-family: inherit;
+        font-size: 13px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .tab-btn.active,
+      .tab-btn:hover {
+        background-color: var(--blush-soft);
+        border-color: rgba(91, 73, 63, 0.35);
+      }
+
+      /* Thanh lọc & tìm kiếm */
+      .controls {
+        background-color: var(--panel-bg);
+        border: 1px solid var(--border-soft);
+        padding: 22px;
+        margin-bottom: 28px;
+        backdrop-filter: blur(8px);
+      }
+
+      .controls-top {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+      }
+
+      .search-input {
+        flex: 1 1 280px;
+        padding: 11px 16px;
+        border: 1px solid var(--border-soft);
+        background-color: #fffdfb;
+        color: var(--ink-brown);
+        font-family: inherit;
+        font-size: 14.5px;
+        outline: none;
+      }
+
+      .search-input:focus {
+        border-color: var(--ink-brown);
+      }
+
+      .filter-chips {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .chip {
+        background-color: #fffdfb;
+        border: 1px solid var(--border-soft);
+        color: var(--ink-brown);
+        padding: 8px 14px;
+        font-family: inherit;
+        font-size: 13px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .chip.active {
+        background-color: var(--ink-brown);
+        color: var(--bg-cream);
+        border-color: var(--ink-brown);
+      }
+
+      /* Shortlist ưu tiên cao */
+      .shortlist-box {
+        background-color: var(--panel-bg);
+        border: 1px solid var(--border-soft);
+        padding: 24px;
+        margin-bottom: 30px;
+      }
+
+      .section-title {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 30px;
+        font-weight: 500;
+        margin-bottom: 6px;
+      }
+
+      .section-desc {
+        font-size: 14px;
+        color: var(--ink-muted);
+        margin-bottom: 16px;
+      }
+
+      .notice-banner {
+        background-color: var(--blush-soft);
+        border-left: 3px solid var(--ink-brown);
+        padding: 12px 16px;
+        font-size: 13.5px;
+        line-height: 1.5;
+        margin-bottom: 18px;
+      }
+
+      .shortlist-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+        gap: 12px;
+      }
+
+      .short-card {
+        background-color: #fffdfb;
+        border: 1px solid var(--border-soft);
+        padding: 14px 16px;
+      }
+
+      .short-card strong {
+        display: block;
+        font-size: 15px;
+        margin-bottom: 4px;
+      }
+
+      .short-card span {
+        font-size: 13px;
+        color: var(--ink-muted);
+        line-height: 1.45;
+      }
+
+      /* Khối từng lĩnh vực */
+      .track-section {
+        background-color: var(--panel-bg);
+        border: 1px solid var(--border-soft);
+        padding: 24px;
+        margin-bottom: 22px;
+      }
+
+      .track-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+        border-bottom: 1px solid var(--border-soft);
+        padding-bottom: 12px;
+        margin-bottom: 16px;
+      }
+
+      .track-num {
+        font-size: 12px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+      }
+
+      .track-title {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 28px;
+        font-weight: 500;
+      }
+
+      .track-sub {
+        font-size: 14px;
+        color: var(--ink-muted);
+        margin-bottom: 16px;
+        line-height: 1.55;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+        margin-bottom: 16px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+        background-color: #fffdfb;
+      }
+
+      th,
+      td {
+        padding: 11px 14px;
+        border: 1px solid var(--border-soft);
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        background-color: var(--blush-soft);
+        font-weight: 600;
+        font-size: 13px;
+        letter-spacing: 0.05em;
+      }
+
+      .notes-list {
+        list-style: none;
+        display: grid;
+        gap: 8px;
+        font-size: 13.8px;
+        line-height: 1.55;
+        color: var(--ink-brown);
+      }
+
+      .notes-list li {
+        padding: 10px 14px;
+        background-color: #fffdfb;
+        border-left: 2.5px solid var(--peach-wash);
+      }
+
+      .hidden-panel {
+        display: none;
+      }
+
+      .empty-msg {
+        text-align: center;
+        padding: 36px;
+        background-color: var(--panel-bg);
+        border: 1px dashed var(--border-soft);
+        color: var(--ink-muted);
+      }
+
+      @media (max-width: 640px) {
+        .topbar {
+          top: 16px;
+          left: 16px;
+          right: 16px;
+        }
+        .nav-link,
+        .lang-pill {
+          padding: 8px 14px;
+          font-size: 11px;
+        }
+        .track-section,
+        .shortlist-box,
+        .controls {
+          padding: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Nét cọ màu nước 2 bên -->
+    <div class="wash-layer" aria-hidden="true">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <filter id="brush" x="-20%" y="-20%" width="140%" height="140%">
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.025"
+              numOctaves="3"
+              seed="11"
+              result="noise"
+            />
+            <feDisplacementMap
+              in="SourceGraphic"
+              in2="noise"
+              scale="26"
+              xChannelSelector="R"
+              yChannelSelector="G"
+            />
+          </filter>
+        </defs>
+        <g filter="url(#brush)">
+          <!-- Mảng đào nhạt bên trái -->
+          <path
+            d="M-40,20 C75,80 95,290 60,520 C35,690 85,820 35,920 L-90,920 L-90,20 Z"
+            fill="#e9b9a6"
+            opacity="0.52"
+          />
+          <!-- Mảng xanh xám pastel bên phải -->
+          <path
+            d="M1485,80 C1385,170 1320,250 1355,440 C1390,625 1345,765 1475,895 L1530,895 L1530,80 Z"
+            fill="#b9cdd6"
+            opacity="0.48"
+          />
+        </g>
+      </svg>
+    </div>
+
+    <div class="topbar">
+      <a href="index.html" class="nav-link" id="homeLink">← KaBoard</a>
+      <button type="button" class="lang-pill" id="langBtn">VI / EN</button>
+    </div>
+
+    <main class="container">
+      <header class="hero-head">
+        <div class="kicker" id="kickerText">
+          International Competitions &amp; Certificates
+        </div>
+        <h1 id="mainTitle">Competitions</h1>
+        <p class="subtitle" id="subtitleText">
+          Danh sách cuộc thi quốc tế online/THPT (14–18 tuổi) giúp tạo
+          certificate, publication, giải thưởng và kết nối hồ sơ du học.
+        </p>
+      </header>
+
+      <nav class="view-tabs" aria-label="Views">
+        <button
+          type="button"
+          class="tab-btn active"
+          data-view="tracks"
+          id="tabTracks"
+        >
+          8 Lĩnh vực cuộc thi
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          data-view="resources"
+          id="tabResources"
+        >
+          Tổ chức &amp; Công cụ tìm kiếm
+        </button>
+      </nav>
+
+      <!-- Tab 1: 8 Lĩnh vực + Shortlist -->
+      <div id="tracksView">
+        <section class="shortlist-box">
+          <h2 class="section-title" id="shortlistTitle">
+            Ưu tiên cao (Shortlist đề xuất)
+          </h2>
+          <p class="section-desc" id="shortlistDesc">
+            Phù hợp khai thác cùng FiLite Game, KaBoard, nghiên cứu kinh tế, AI
+            và sáng kiến xã hội.
+          </p>
+          <div class="notice-banner" id="noticeText">
+            Lưu ý mùa 2026–27: IEOx đã hết hạn đăng ký ngày 15/12/2026;
+            International AI Startup Challenge mùa đầu cũng đã đóng — vẫn nên
+            theo dõi mùa kế tiếp.
+          </div>
+          <div class="shortlist-grid" id="shortlistGrid"></div>
+        </section>
+
+        <section class="controls">
+          <div class="controls-top">
+            <input
+              type="search"
+              id="searchInput"
+              class="search-input"
+              placeholder="Tìm theo tên cuộc thi, tổ chức, deadline hoặc từ khóa..."
+            />
+          </div>
+          <div class="filter-chips" id="filterChips"></div>
+        </section>
+
+        <div id="tracksContainer"></div>
+      </div>
+
+      <!-- Tab 2: Tổ chức theo dõi & Công cụ tìm kiếm -->
+      <div id="resourcesView" class="hidden-panel">
+        <section class="track-section">
+          <div class="track-header">
+            <div>
+              <div class="track-num">09</div>
+              <h2 class="track-title" id="orgHeading">
+                Tổ chức đáng theo dõi lâu dài
+              </h2>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th id="thOrgOnly">Tổ chức</th>
+                  <th id="thFollowNote">Ghi chú</th>
+                </tr>
+              </thead>
+              <tbody id="orgTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="track-section">
+          <div class="track-header">
+            <div>
+              <div class="track-num">11</div>
+              <h2 class="track-title" id="toolsHeading">
+                Công cụ tìm thêm cuộc thi quốc tế
+              </h2>
+            </div>
+          </div>
+          <p class="track-sub" id="toolsSub">
+            Các nền tảng tổng hợp cơ hội (không phải đơn vị tổ chức trực tiếp).
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th id="thSite">Website</th>
+                  <th id="thUse">Công dụng</th>
+                </tr>
+              </thead>
+              <tbody id="toolsTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script>
+      const shortlistData = [
+        {
+          name: "Diamond Challenge",
+          note: "FiLite Game, mô hình kinh doanh, giáo dục tài chính",
+        },
+        {
+          name: "Blue Ocean Competition",
+          note: "KaBoard, sản phẩm số, ý tưởng startup",
+        },
+        {
+          name: "GRC Social Impact Essay",
+          note: "Kinh tế, bất bình đẳng, AI, chính sách công",
+        },
+        {
+          name: "IEOx Essay Challenge",
+          note: "Kinh tế, tài chính khí hậu, phát triển bền vững",
+        },
+        {
+          name: "AI Innovator Challenge",
+          note: "Ứng dụng AI, công nghệ giáo dục",
+        },
+        {
+          name: "The Earth Prize",
+          note: "Kinh doanh bền vững, đổi mới môi trường",
+        },
+        { name: "GENIUS Olympiad", note: "AI, coding, nghiên cứu môi trường" },
+        {
+          name: "Ten Years From Now",
+          note: "Luận về tương lai công nghệ, kinh tế, xã hội",
+        },
+        {
+          name: "Oxford Agora",
+          note: "Viết học thuật, lập luận & bảo vệ luận điểm",
+        },
+        {
+          name: "Blue Planet Awareness Contest",
+          note: "Nhiếp ảnh, digital art, kể chuyện môi trường",
+        },
+        { name: "Witness the Present", note: "Nhiếp ảnh và kể chuyện xã hội" },
+        {
+          name: "Global Youth Entrepreneurship Challenge",
+          note: "Đổi mới kinh doanh, làm việc nhóm",
+        },
+      ];
+
+      const tracksData = [
+        {
+          id: "essay",
+          num: "01",
+          title: "Essay Writing – Academic Writing – Economics",
+          desc: "Phù hợp với viết luận, nghiên cứu, tranh biện, kinh tế, chính sách công và quan hệ quốc tế.",
+          items: [
+            [
+              "Oxford Global Education",
+              "Oxford Agora – The Global Essay and Defence Prize",
+            ],
+            ["John Locke Institute", "John Locke Global Essay Prize"],
+            [
+              "Harvard Undergraduate Economics Association",
+              "Harvard International Economics Essay Contest",
+            ],
+            ["International Economics Olympiad", "IEOx Essay Challenge"],
+            [
+              "Global Research & Consulting",
+              "GRC Social Impact Essay Competition",
+            ],
+            [
+              "The Pymble Institute",
+              "Speak to the Future: Global Youth Essay Prize",
+            ],
+            [
+              "Ten Years From Now",
+              "Ten Years From Now Global Essay Competition",
+            ],
+            ["Lumiere Education", "Lumiere Scholars Essay Award"],
+            ["Harvard International Review", "HIR Academic Writing Contest"],
+            [
+              "Goi Peace Foundation",
+              "International Essay Contest for Young People",
+            ],
+            ["Royal Economic Society", "Young Economist of the Year"],
+            ["World Bank", "World Bank Youth Summit – Youth Challenge"],
+            [
+              "The Economist",
+              "Open Future / các chương trình essay dành cho giới trẻ",
+            ],
+            ["Immerse Education", "Immerse Education Essay Competition"],
+            ["New York Times", "NYT Editorial Contest"],
+            ["Harvard Crimson", "The Harvard Crimson Global Essay Competition"],
+          ],
+          notes: [
+            "Oxford Agora: miễn phí, 11–18 tuổi, có vòng bảo vệ luận điểm.",
+            "Ten Years From Now: miễn phí, 14–18 tuổi, chủ đề Enterprise & Innovation, Science & Technology, Society & Humanity. Deadline vòng 1: 28/02/2027.",
+            "GRC Social Impact Essay Competition: đề xuất giải pháp cho xã hội, công nghệ, thương mại, môi trường và sức khỏe.",
+            "Speak to the Future: AI, creativity, cognition, future of work. Dự kiến mở 15/02/2027.",
+            "Harvard International Economics Essay Contest: kinh tế học, thương mại, AI, bất bình đẳng và kinh tế toàn cầu.",
+          ],
+        },
+        {
+          id: "social",
+          num: "02",
+          title: "Social Innovation – Entrepreneurship – Business – Economics",
+          desc: "Dành cho business ideas, startup, social enterprise, financial literacy và giải pháp cộng đồng.",
+          items: [
+            [
+              "University of Delaware – Horn Entrepreneurship",
+              "Diamond Challenge",
+            ],
+            [
+              "Blue Ocean Strategy",
+              "Blue Ocean Student Entrepreneur Competition",
+            ],
+            ["Entreplanet", "Global Youth Entrepreneurship Challenge (GYEC)"],
+            ["Conrad Challenge", "Conrad Challenge"],
+            ["Hult Prize Foundation", "Hult Prize"],
+            [
+              "Junior Achievement",
+              "JA Company Program / JA Social Innovation Relay",
+            ],
+            ["The Resolution Project", "Resolution Social Venture Challenge"],
+            ["Technovation", "Technovation Girls"],
+            ["World Bank", "Youth Summit Innovation Challenge"],
+            [
+              "Wharton School",
+              "Wharton Global High School Investment Competition",
+            ],
+            ["NFTE", "World Series of Innovation"],
+            ["Future Business Leaders of America", "FBLA Competitive Events"],
+            ["Enactus", "Enactus World Cup"],
+            ["Social Shifters", "Global Innovation Challenge"],
+            ["The Earth Prize", "The Earth Prize"],
+          ],
+          notes: [
+            "Blue Ocean Student Entrepreneur Competition: cá nhân/nhóm THPT toàn cầu, nộp video pitch online, miễn phí, deadline 21/02/2027.",
+            "Diamond Challenge: Business & Social Innovation, nhóm 2–4 HS (14–18 tuổi), có pitching online, deadline ý tưởng 14/01/2027.",
+            "Global Youth Entrepreneurship Challenge (Entreplanet): kinh doanh online 12 giờ, 14–18 tuổi, nhóm 3–8 người; sơ loại 15/05/2027, chung kết 19/06/2027.",
+            "Wharton Global High School Investment Competition: mô phỏng quản lý danh mục đầu tư theo đội.",
+          ],
+        },
+        {
+          id: "ai",
+          num: "03",
+          title: "AI – Machine Learning – Technology – Coding",
+          desc: "Xây dựng sản phẩm AI, phần mềm, ứng dụng, giải pháp công nghệ hoặc nghiên cứu kỹ thuật.",
+          items: [
+            ["ISTE + ASCD", "AI Innovator Student Challenge"],
+            ["Veritas AI", "Veritas AI International High School Hackathon"],
+            ["International AI Startup Challenge", "IASC"],
+            ["Technovation", "Technovation Girls"],
+            ["NASA", "NASA Space Apps Challenge"],
+            ["MIT THINK", "THINK Scholars Program"],
+            ["Regeneron", "Regeneron ISEF"],
+            [
+              "Society for Science",
+              "Thermo Fisher Scientific Junior Innovators Challenge",
+            ],
+            ["Conrad Foundation", "Conrad Challenge"],
+            ["Samsung", "Solve for Tomorrow"],
+            ["IEEE", "IEEE TryEngineering / student innovation competitions"],
+            ["FIRST", "FIRST Tech Challenge"],
+            ["World Robot Olympiad", "WRO International"],
+            [
+              "Google",
+              "Google Code-in (các mùa trước) / Google Solution Challenge",
+            ],
+            ["Kaggle", "Kaggle Competitions"],
+            ["Imagine Cup", "Microsoft Imagine Cup"],
+            ["Congressional App Challenge", "Congressional App Challenge"],
+          ],
+          notes: [
+            "AI Innovator Student Challenge (ISTE): giải pháp AI gắn SDGs; hạn nộp mùa 2027: 07/02/2027.",
+            "Veritas AI Hackathon: online, toàn cầu, miễn phí.",
+            "NASA Space Apps Challenge: dùng dữ liệu NASA làm app, website, data science, giải pháp môi trường.",
+            "Technovation Girls: xây dựng app hoặc giải pháp công nghệ cho vấn đề xã hội.",
+            "International AI Startup Challenge: AI startup 7 tuần, 13–18 tuổi, online (mùa đầu 2026–27 đã đóng).",
+          ],
+        },
+        {
+          id: "web",
+          num: "04",
+          title: "Website Design – Web Development – Digital Product",
+          desc: "Thiết kế website, UI/UX, coding, nền tảng giáo dục hoặc sản phẩm số.",
+          items: [
+            ["Congressional App Challenge", "Congressional App Challenge"],
+            ["NASA", "NASA Space Apps Challenge"],
+            ["Technovation", "Technovation Girls"],
+            ["Microsoft", "Imagine Cup"],
+            ["Adobe", "Adobe Design Achievement Awards"],
+            ["WorldSkills", "Web Technologies Competition"],
+            ["SkillsUSA", "Web Design Competition"],
+            [
+              "BPA – Business Professionals of America",
+              "Website Design Team / Individual Events",
+            ],
+            ["FBLA", "Website Design"],
+            ["DECA", "Innovation Plan / Entrepreneurship Events"],
+            ["e-ICON World Contest", "e-ICON"],
+            ["FIRST", "FIRST Tech Challenge – Software/Engineering Projects"],
+          ],
+          notes: [
+            "Hướng thi gợi ý: Website for Social Good, EdTech, FinTech quản lý tài chính cá nhân, AI-powered Websites, Accessibility/UI-UX.",
+            "Lưu ý: một số cuộc thi cho phép website làm sản phẩm trong hạng mục công nghệ hoặc sáng kiến.",
+          ],
+        },
+        {
+          id: "env",
+          num: "05",
+          title: "Environment – Sustainability – Climate Change",
+          desc: "Môi trường, kinh tế tuần hoàn, phát triển bền vững, biến đổi khí hậu và sáng kiến xanh.",
+          items: [
+            ["Innovation International", "The Earth Prize"],
+            ["Terra Science and Education", "GENIUS Olympiad"],
+            ["Bow Seat", "Blue Planet Awareness Contest"],
+            [
+              "Global Environment Challenge",
+              "International Youth Environmental Challenge",
+            ],
+            [
+              "Foundation for Environmental Education",
+              "Young Reporters for the Environment",
+            ],
+            ["Stockholm Junior Water Prize", "Stockholm Junior Water Prize"],
+            ["Earth.Org", "Global Photography Competition"],
+            ["UN Environment Programme", "Young Champions of the Earth"],
+            ["World Bank", "Youth Summit Innovation Challenge"],
+            ["UNESCO", "UNESCO Youth Climate Action / sáng kiến thanh niên"],
+            ["The Ocean Awareness Contest", "Ocean Awareness Contest"],
+            ["Regeneron", "Regeneron ISEF – Environmental Engineering"],
+            ["Eco-Schools", "International environmental projects"],
+          ],
+          notes: [
+            "The Earth Prize: 13–19 tuổi, có tài trợ phát triển dự án; đăng ký đến 10/01/2027, nộp dự án đến 31/01/2027.",
+            "GENIUS Olympiad: lớp 8–12 (Science, AI, Coding, Robotics, Entrepreneurship, Short Film, môi trường).",
+            "Blue Planet Awareness Contest (Bow Seat): 11–18 tuổi, digital art/photo/writing/film/multimedia; deadline 2027: 07/06/2027.",
+            "Young Reporters for the Environment: 11–25 tuổi, điều tra và đề xuất giải pháp môi trường.",
+          ],
+        },
+        {
+          id: "photo",
+          num: "06",
+          title: "Photography – Film – Visual Arts – Graphic Design",
+          desc: "Nhiếp ảnh, storytelling, truyền thông, thiết kế đồ họa và sản xuất video.",
+          items: [
+            [
+              "World Photography Organisation",
+              "Sony World Photography Awards – Youth Competition",
+            ],
+            ["Nikon", "Nikon Photo Contest"],
+            ["National Geographic", "National Geographic Photo Contest"],
+            ["Earth.Org", "Earth.Org Global Photography Competition"],
+            [
+              "Good Soil Foundation",
+              "Witness the Present – International Youth Photography Competition",
+            ],
+            ["Bow Seat", "Blue Planet Awareness Contest"],
+            [
+              "International Photography Awards",
+              "International Photography Awards",
+            ],
+            ["Smithsonian Magazine", "Smithsonian Photo Contest"],
+            ["World Press Photo", "World Press Photo Contest"],
+            ["UNESCO", "Youth Photography / Photo Contest initiatives"],
+            ["Adobe", "Adobe Design Achievement Awards"],
+            ["Scholastic", "Scholastic Art & Writing Awards"],
+          ],
+          notes: [
+            "Witness the Present: 15–22 tuổi, mọi quốc tịch; hạn nộp gia hạn đến 20/01/2027.",
+            "Sony World Photography Awards – Youth: kiểm tra quy định tuổi & quốc gia theo mùa.",
+            "Blue Planet Awareness Contest: phù hợp kết hợp photography với environmental storytelling.",
+          ],
+        },
+        {
+          id: "research",
+          num: "07",
+          title: "Research – Science – Mathematics – Academic Innovation",
+          desc: "Nghiên cứu độc lập, thực nghiệm, nguyên mẫu kỹ thuật, kinh tế hành vi, AI/ML và toán học.",
+          items: [
+            ["Society for Science", "Regeneron ISEF"],
+            ["Society for Science", "Regeneron STS"],
+            ["GENIUS Olympiad", "GENIUS Science"],
+            ["Stockholm International Youth Science Seminar", "SIYSS"],
+            ["Google", "Google Science Fair (các mùa trước)"],
+            ["NASA", "NASA Student Challenges"],
+            [
+              "International Science and Engineering Fair",
+              "ISEF affiliated competitions",
+            ],
+            ["The Earth Prize", "Environmental Research & Innovation"],
+            ["MIT", "MIT THINK Scholars Program"],
+            ["Technovation", "Technovation Girls"],
+            ["European Commission", "EU Contest for Young Scientists"],
+            ["International Mathematical Olympiad", "IMO"],
+            ["International Economics Olympiad", "IEO"],
+          ],
+          notes: [
+            "Dạng bài: Independent Research Paper, Scientific Experiment, Engineering Prototype, Behavioral Economics, AI/ML Research, Environmental Economics, Data Analysis.",
+          ],
+        },
+        {
+          id: "impact",
+          num: "08",
+          title: "Social Impact – Human Rights – Politics – Global Affairs",
+          desc: "Tác động xã hội, nhân quyền, chính trị, quan hệ quốc tế và các mục tiêu phát triển.",
+          items: [
+            [
+              "Global Research & Consulting",
+              "GRC Social Impact Essay Competition",
+            ],
+            ["The Resolution Project", "Resolution Social Venture Challenge"],
+            ["World Bank", "Youth Summit Innovation Challenge"],
+            ["United Nations", "UN Youth Climate / SDG Challenges"],
+            ["Amnesty International", "Youth Human Rights Initiatives"],
+            [
+              "Goi Peace Foundation",
+              "International Essay Contest for Young People",
+            ],
+            ["Harvard International Review", "Academic Writing Contest"],
+            ["The European Youth Parliament", "EYP International Sessions"],
+            ["International Labour Organization", "Global Media Competition"],
+            ["Social Shifters", "Global Innovation Challenge"],
+            ["Junior Achievement", "Social Innovation Relay"],
+            ["UNESCO", "Youth Leadership and Innovation Challenges"],
+          ],
+          notes: [
+            "Chủ đề thường gặp: Gender Equality, Education Inequality, Poverty Reduction, Youth Unemployment, Financial Inclusion, Digital Divide, AI Ethics, Human Rights, Democracy & Governance, SDGs.",
+          ],
+        },
+      ];
+
+      const orgsData = [
+        "The Harvard Crimson",
+        "UNICEF",
+        "UNESCO",
+        "NASA",
+        "MIT",
+        "IEEE",
+        "Junior Achievement",
+        "World Bank",
+        "The Resolution Project",
+        "Society for Science",
+      ];
+
+      const toolsData = [
+        ["Competition Sciences", "Tìm các cuộc thi khoa học, sáng tạo"],
+        ["Opportunities for Africans", "Học bổng, competitions, fellowships"],
+        ["Youth Opportunities", "Youth competitions, grants, awards"],
+        ["We Are Teachers", "Các cuộc thi giáo dục"],
+        ["Active Competitions", "Tổng hợp cuộc thi học thuật"],
+        ["ScholarshipPortal", "Học bổng và cơ hội quốc tế"],
+      ];
+
+      let activeField = "all";
+      let lang = "vi";
+
+      const ui = {
+        vi: {
+          home: "← KaBoard",
+          kicker: "International Competitions & Certificates",
+          title: "Competitions",
+          subtitle:
+            "Danh sách cuộc thi quốc tế online/THPT (14–18 tuổi) giúp tạo certificate, publication, giải thưởng và kết nối hồ sơ du học.",
+          tabTracks: "8 Lĩnh vực cuộc thi",
+          tabResources: "Tổ chức & Công cụ tìm kiếm",
+          shortlistTitle: "Ưu tiên cao (Shortlist đề xuất)",
+          shortlistDesc:
+            "Phù hợp khai thác cùng FiLite Game, KaBoard, nghiên cứu kinh tế, AI và sáng kiến xã hội.",
+          notice:
+            "Lưu ý mùa 2026–27: IEOx đã hết hạn đăng ký ngày 15/12/2026; International AI Startup Challenge mùa đầu cũng đã đóng — vẫn nên theo dõi mùa kế tiếp.",
+          searchPlaceholder:
+            "Tìm theo tên cuộc thi, tổ chức, deadline hoặc từ khóa...",
+          allChip: "Tất cả (8)",
+          thOrg: "Tổ chức",
+          thContest: "Tên cuộc thi",
+          thOrgOnly: "Tổ chức",
+          thFollowNote: "Ghi chú",
+          thSite: "Website",
+          thUse: "Công dụng",
+          orgHeading: "Tổ chức đáng theo dõi lâu dài",
+          toolsHeading: "Công cụ tìm thêm cuộc thi quốc tế",
+          toolsSub:
+            "Các nền tảng tổng hợp cơ hội (không phải đơn vị tổ chức trực tiếp).",
+          empty: "Không tìm thấy cuộc thi khớp với bộ lọc hiện tại.",
+        },
+        en: {
+          home: "← KaBoard",
+          kicker: "International Competitions & Certificates",
+          title: "Competitions",
+          subtitle:
+            "Online and high-school-friendly (ages 14–18) international competitions for certificates, publications, awards, and portfolio building.",
+          tabTracks: "8 Competition Tracks",
+          tabResources: "Organizations & Directories",
+          shortlistTitle: "High-Priority Shortlist",
+          shortlistDesc:
+            "Strong fit alongside FiLite Game, KaBoard, economics research, AI, and social innovation.",
+          notice:
+            "2026–27 note: IEOx closed on Dec 15, 2026; International AI Startup Challenge cohort 1 has also closed — track upcoming cycles.",
+          searchPlaceholder:
+            "Search by competition, organizer, deadline, or keyword...",
+          allChip: "All (8)",
+          thOrg: "Organizer",
+          thContest: "Competition",
+          thOrgOnly: "Organization",
+          thFollowNote: "Tracking",
+          thSite: "Directory",
+          thUse: "Focus",
+          orgHeading: "Organizations to Track Long-Term",
+          toolsHeading: "Directories to Discover More Contests",
+          toolsSub: "Aggregators rather than primary competition hosts.",
+          empty: "No competitions match your current search or track filter.",
+        },
+      };
+
+      function applyLang() {
+        const t = ui[lang];
+        document.documentElement.lang = lang;
+        document.getElementById("homeLink").textContent = t.home;
+        document.getElementById("kickerText").textContent = t.kicker;
+        document.getElementById("mainTitle").textContent = t.title;
+        document.getElementById("subtitleText").textContent = t.subtitle;
+        document.getElementById("tabTracks").textContent = t.tabTracks;
+        document.getElementById("tabResources").textContent = t.tabResources;
+        document.getElementById("shortlistTitle").textContent =
+          t.shortlistTitle;
+        document.getElementById("shortlistDesc").textContent = t.shortlistDesc;
+        document.getElementById("noticeText").textContent = t.notice;
+        document.getElementById("searchInput").placeholder =
+          t.searchPlaceholder;
+        document.getElementById("orgHeading").textContent = t.orgHeading;
+        document.getElementById("toolsHeading").textContent = t.toolsHeading;
+        document.getElementById("toolsSub").textContent = t.toolsSub;
+        document.getElementById("thOrgOnly").textContent = t.thOrgOnly;
+        document.getElementById("thFollowNote").textContent = t.thFollowNote;
+        document.getElementById("thSite").textContent = t.thSite;
+        document.getElementById("thUse").textContent = t.thUse;
+
+        renderChips();
+        renderTracks();
+      }
+
+      function renderShortlist() {
+        const grid = document.getElementById("shortlistGrid");
+        grid.innerHTML = shortlistData
+          .map(
+            (item) => `
+          <div class="short-card">
+            <strong>${item.name}</strong>
+            <span>${item.note}</span>
+          </div>
+        `,
+          )
+          .join("");
+      }
+
+      function renderChips() {
+        const wrap = document.getElementById("filterChips");
+        const chips = [{ id: "all", label: ui[lang].allChip }].concat(
+          tracksData.map((d) => ({
+            id: d.id,
+            label: `${d.num}. ${d.title.split("–")[0].trim()}`,
+          })),
+        );
+        wrap.innerHTML = chips
+          .map(
+            (c) => `
+          <button type="button" class="chip ${activeField === c.id ? "active" : ""}" data-id="${c.id}">
+            ${c.label}
+          </button>
+        `,
+          )
+          .join("");
+
+        wrap.querySelectorAll(".chip").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeField = btn.dataset.id;
+            renderChips();
+            renderTracks();
+          });
+        });
+      }
+
+      function renderTracks() {
+        const q = document
+          .getElementById("searchInput")
+          .value.trim()
+          .toLowerCase();
+        const container = document.getElementById("tracksContainer");
+        const t = ui[lang];
+
+        const visible = tracksData
+          .filter((track) => activeField === "all" || track.id === activeField)
+          .map((track) => {
+            if (!q) return track;
+            const matchedItems = track.items.filter(
+              ([org, name]) =>
+                org.toLowerCase().includes(q) || name.toLowerCase().includes(q),
+            );
+            const matchedNotes = track.notes.filter((n) =>
+              n.toLowerCase().includes(q),
+            );
+            const trackHit =
+              track.title.toLowerCase().includes(q) ||
+              track.desc.toLowerCase().includes(q);
+            if (
+              !trackHit &&
+              matchedItems.length === 0 &&
+              matchedNotes.length === 0
+            )
+              return null;
+            return {
+              ...track,
+              items:
+                matchedItems.length || trackHit
+                  ? matchedItems.length
+                    ? matchedItems
+                    : track.items
+                  : [],
+              notes: matchedNotes.length ? matchedNotes : track.notes,
+            };
+          })
+          .filter(Boolean);
+
+        if (!visible.length) {
+          container.innerHTML = `<div class="empty-msg">${t.empty}</div>`;
+          return;
+        }
+
+        container.innerHTML = visible
+          .map(
+            (track) => `
+          <section class="track-section">
+            <div class="track-header">
+              <div>
+                <div class="track-num">${track.num}</div>
+                <h2 class="track-title">${track.title}</h2>
+              </div>
+            </div>
+            <p class="track-sub">${track.desc}</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width: 38%;">${t.thOrg}</th>
+                    <th>${t.thContest}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${track.items
+                    .map(
+                      ([org, name]) => `
+                    <tr>
+                      <td>${org}</td>
+                      <td>${name}</td>
+                    </tr>
+                  `,
+                    )
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+            <ul class="notes-list">
+              ${track.notes.map((n) => `<li>${n}</li>`).join("")}
+            </ul>
+          </section>
+        `,
+          )
+          .join("");
+      }
+
+      function renderResources() {
+        document.getElementById("orgTableBody").innerHTML = orgsData
+          .map(
+            (org) => `
+          <tr>
+            <td>${org}</td>
+            <td>${lang === "vi" ? "Theo dõi mùa thi & học bổng định kỳ" : "Track seasonal calls & fellowships"}</td>
+          </tr>
+        `,
+          )
+          .join("");
+
+        document.getElementById("toolsTableBody").innerHTML = toolsData
+          .map(
+            ([site, use]) => `
+          <tr>
+            <td>${site}</td>
+            <td>${use}</td>
+          </tr>
+        `,
+          )
+          .join("");
+      }
+
+      document.getElementById("langBtn").addEventListener("click", () => {
+        lang = lang === "vi" ? "en" : "vi";
+        applyLang();
+        renderResources();
+      });
+
+      document
+        .getElementById("searchInput")
+        .addEventListener("input", renderTracks);
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document
+            .querySelectorAll(".tab-btn")
+            .forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const view = btn.dataset.view;
+          document
+            .getElementById("tracksView")
+            .classList.toggle("hidden-panel", view !== "tracks");
+          document
+            .getElementById("resourcesView")
+            .classList.toggle("hidden-panel", view !== "resources");
+        });
+      });
+
+      renderShortlist();
+      renderResources();
+      applyLang();
+    </script>
+  </body>
+</html>
