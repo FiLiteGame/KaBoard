@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Welcome to KaBoard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-cream: #fcf9f2;
+        --text-brown: #5e4b3e;
+        --text-muted: #7a685b;
+        --btn-brown: #9c7a56;
+        --btn-brown-hover: #876645;
+        --text-white: #fdfbf7;
+        --card-border: #d9cbb8;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        min-height: 100vh;
+        background-color: var(--bg-cream);
+        color: var(--text-brown);
+        font-family: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+        position: relative;
+        overflow-x: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 60px 24px;
+      }
+
+      /* Lớp họa tiết màu nước ở viền */
+      .watercolor-bg {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+
+      .watercolor-bg svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      /* Nút VI/EN góc trên bên phải */
+      .lang-btn {
+        position: fixed;
+        top: 32px;
+        right: 36px;
+        z-index: 10;
+        background-color: var(--btn-brown);
+        color: var(--text-white);
+        border: none;
+        border-radius: 0;
+        padding: 12px 34px;
+        font-family: inherit;
+        font-size: 16px;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        cursor: pointer;
+        transition:
+          background-color 0.25s ease,
+          transform 0.2s ease;
+      }
+
+      .lang-btn:hover {
+        background-color: var(--btn-brown-hover);
+        transform: translateY(-1px);
+      }
+
+      /* Khu vực nội dung chính giữa */
+      .hero {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        max-width: 780px;
+        width: 100%;
+        margin-top: 20px;
+      }
+
+      h1 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: clamp(3.2rem, 7.5vw, 5.6rem);
+        font-weight: 400;
+        line-height: 0.96;
+        letter-spacing: -0.02em;
+        color: var(--text-brown);
+        text-transform: uppercase;
+        margin-bottom: 28px;
+      }
+
+      /* Nhóm 3 nút xếp dọc */
+      .btn-stack {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .cta-btn {
+        display: inline-block;
+        text-decoration: none;
+        background-color: var(--btn-brown);
+        color: var(--text-white);
+        border: none;
+        border-radius: 0;
+        padding: 15px 30px;
+        width: min(360px, 100%);
+        font-family: inherit;
+        font-size: 18px;
+        font-weight: 400;
+        line-height: 1.38;
+        letter-spacing: 0.02em;
+        cursor: pointer;
+        transition:
+          background-color 0.25s ease,
+          transform 0.2s ease;
+      }
+
+      .cta-btn:hover {
+        background-color: var(--btn-brown-hover);
+        transform: translateY(-2px);
+      }
+
+      .cta-btn.outline {
+        background-color: rgba(252, 249, 242, 0.92);
+        color: var(--text-brown);
+        border: 1.5px solid var(--btn-brown);
+      }
+
+      .cta-btn.outline:hover {
+        background-color: var(--btn-brown);
+        color: var(--text-white);
+      }
+
+      /* Bảng mở rộng: Chuẩn bị & Chọn nơi du học */
+      .options-panel,
+      .prep-panel {
+        display: none;
+        margin-top: 28px;
+        animation: fadeUp 0.35s ease forwards;
+      }
+
+      .options-panel.open,
+      .prep-panel.open {
+        display: block;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .options-grid {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .option-card {
+        text-decoration: none;
+        background-color: rgba(252, 249, 242, 0.92);
+        border: 1.5px solid var(--btn-brown);
+        color: var(--text-brown);
+        width: 245px;
+        padding: 22px 20px;
+        text-align: center;
+        transition:
+          background-color 0.25s ease,
+          color 0.25s ease,
+          transform 0.2s ease;
+      }
+
+      .option-card:hover {
+        background-color: var(--btn-brown);
+        color: var(--text-white);
+        transform: translateY(-3px);
+      }
+
+      .option-title {
+        font-size: 21px;
+        font-weight: 500;
+        margin-bottom: 6px;
+      }
+
+      .option-sub {
+        font-size: 14px;
+        opacity: 0.85;
+        line-height: 1.4;
+      }
+
+      /* Chi tiết những gì cần chuẩn bị */
+      .prep-card {
+        background-color: rgba(252, 249, 242, 0.95);
+        border: 1.5px solid var(--btn-brown);
+        padding: 28px 26px;
+        text-align: left;
+      }
+
+      .prep-title {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 28px;
+        font-weight: 600;
+        text-align: center;
+        margin-bottom: 20px;
+        color: var(--text-brown);
+      }
+
+      .prep-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .prep-item {
+        border: 1px solid var(--card-border);
+        padding: 16px 18px;
+        background-color: #fffdf9;
+      }
+
+      .prep-item h3 {
+        font-size: 16.5px;
+        font-weight: 600;
+        color: var(--text-brown);
+        margin-bottom: 8px;
+      }
+
+      .prep-item ul {
+        padding-left: 18px;
+        font-size: 14px;
+        line-height: 1.6;
+        color: var(--text-muted);
+      }
+
+      .prep-item li {
+        margin-bottom: 4px;
+      }
+
+      .back-link {
+        margin-top: 18px;
+        background: transparent;
+        border: none;
+        color: var(--text-brown);
+        font-family: inherit;
+        font-size: 14px;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        cursor: pointer;
+        opacity: 0.8;
+      }
+
+      .back-link:hover {
+        opacity: 1;
+      }
+
+      @media (max-width: 640px) {
+        .lang-btn {
+          top: 18px;
+          right: 18px;
+          padding: 9px 22px;
+          font-size: 14px;
+        }
+
+        .cta-btn {
+          font-size: 16px;
+          padding: 14px 22px;
+        }
+
+        .prep-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Nền màu nước pastel SVG -->
+    <div class="watercolor-bg" aria-hidden="true">
+      <svg viewBox="0 0 1440 810" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <filter id="watercolor" x="-20%" y="-20%" width="140%" height="140%">
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.015"
+              numOctaves="4"
+              seed="7"
+              result="noise"
+            />
+            <feDisplacementMap
+              in="SourceGraphic"
+              in2="noise"
+              scale="28"
+              xChannelSelector="R"
+              yChannelSelector="G"
+              result="displaced"
+            />
+            <feGaussianBlur in="displaced" stdDeviation="2.2" />
+          </filter>
+        </defs>
+
+        <g filter="url(#watercolor)" style="mix-blend-mode: multiply">
+          <path
+            d="M-60,-40 C160,-60 360,-20 345,55 C330,130 160,210 20,215 C-110,220 -90,50 -60,-40 Z"
+            fill="#ecc892"
+            opacity="0.82"
+          />
+          <path
+            d="M-40,100 C95,90 250,210 265,375 C280,530 175,605 20,600 C-95,595 -100,260 -40,100 Z"
+            fill="#f2c4d6"
+            opacity="0.85"
+          />
+          <path
+            d="M-70,55 C20,25 170,65 180,145 C190,225 60,260 -65,240 Z"
+            fill="#da9c7e"
+            opacity="0.72"
+          />
+          <path
+            d="M605,-30 C645,45 620,175 640,245 C695,235 775,90 795,-30 Z"
+            fill="#b8baa9"
+            opacity="0.8"
+          />
+          <path
+            d="M780,-50 C960,-60 1280,-60 1330,45 C1375,150 1200,255 1030,225 C860,195 755,95 780,-50 Z"
+            fill="#f1c5d7"
+            opacity="0.85"
+          />
+          <path
+            d="M1245,105 C1355,65 1480,115 1495,280 C1505,405 1410,435 1335,345 C1260,255 1200,145 1245,105 Z"
+            fill="#ecc892"
+            opacity="0.8"
+          />
+          <path
+            d="M1285,-35 C1400,-40 1490,20 1495,180 C1450,245 1315,240 1255,155 C1205,85 1220,-25 1285,-35 Z"
+            fill="#db9e82"
+            opacity="0.72"
+          />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Nút chuyển ngôn ngữ -->
+    <button
+      type="button"
+      class="lang-btn"
+      id="langToggle"
+      aria-label="Switch language"
+    >
+      VI/EN
+    </button>
+
+    <!-- Nội dung chính -->
+    <main class="hero">
+      <h1>
+        WELCOME TO<br />
+        KABOARD
+      </h1>
+
+      <div class="btn-stack">
+        <!-- Nút 1 (trên cùng): Cuộc thi kiếm certificate -->
+        <a href="competition.html" class="cta-btn outline" id="compBtn">
+          Một số cuộc thi kiếm certificate<br />
+          làm đẹp hồ sơ
+        </a>
+
+        <!-- Nút 2 (giữa): Những gì cần chuẩn bị -->
+        <button
+          type="button"
+          class="cta-btn outline"
+          id="prepBtn"
+          aria-expanded="false"
+        >
+          Những gì cần chuẩn bị<br />
+          trước khi đi du học
+        </button>
+
+        <!-- Nút 3 (dưới cùng): Chọn nơi muốn du học tới -->
+        <button
+          type="button"
+          class="cta-btn"
+          id="chooseBtn"
+          aria-expanded="false"
+        >
+          Chọn nơi bạn<br />
+          muốn du học tới
+        </button>
+      </div>
+
+      <!-- Panel chi tiết: Những gì cần chuẩn bị -->
+      <div class="prep-panel" id="prepPanel">
+        <div class="prep-card">
+          <h2 class="prep-title" id="prepHeading">
+            Checklist chuẩn bị trước khi đi du học
+          </h2>
+          <div class="prep-grid" id="prepGrid"></div>
+          <div style="text-align: center">
+            <button type="button" class="back-link" id="closePrepBtn">
+              Đóng
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel chọn ngắn hạn / dài hạn -->
+      <div class="options-panel" id="optionsPanel">
+        <div class="options-grid">
+          <a href="short.html" class="option-card">
+            <div class="option-title" id="shortTitle">Du học ngắn hạn</div>
+            <div class="option-sub" id="shortSub">
+              Trại hè, trao đổi, khóa ngắn hạn
+            </div>
+          </a>
+
+          <a href="long.html" class="option-card">
+            <div class="option-title" id="longTitle">Du học dài hạn</div>
+            <div class="option-sub" id="longSub">
+              THPT, đại học, sau đại học
+            </div>
+          </a>
+        </div>
+
+        <button type="button" class="back-link" id="backBtn">Đóng</button>
+      </div>
+    </main>
+
+    <script>
+      const translations = {
+        vi: {
+          htmlLang: "vi",
+          compBtn: "Một số cuộc thi kiếm certificate<br />làm đẹp hồ sơ",
+          prepBtn: "Những gì cần chuẩn bị<br />trước khi đi du học",
+          chooseBtn: "Chọn nơi bạn<br />muốn du học tới",
+          shortTitle: "Du học ngắn hạn",
+          shortSub: "Trại hè, trao đổi, khóa ngắn hạn",
+          longTitle: "Du học dài hạn",
+          longSub: "THPT, đại học, sau đại học",
+          backBtn: "Đóng",
+          prepHeading: "Checklist chuẩn bị trước khi đi du học",
+          prepItems: [
+            {
+              title: "1. Hồ sơ học thuật & Ngoại ngữ",
+              list: [
+                "Bảng điểm / học bạ 2–3 năm gần nhất (dịch thuật công chứng tiếng Anh nếu nộp nước ngoài).",
+                "Chứng chỉ ngoại ngữ: IELTS / TOEFL / Duolingo (hoặc JLPT, TOPIK tùy quốc gia).",
+                "Bằng cấp, giấy khen, chứng nhận cuộc thi (certificate) liên quan đến ngành học.",
+              ],
+            },
+            {
+              title: "2. Bài luận, CV & Thư giới thiệu",
+              list: [
+                "CV / Hồ sơ hoạt động ngoại khóa, dự án cá nhân và vị trí lãnh đạo.",
+                "Bài luận cá nhân (Personal Statement / Motivation Letter) rõ mục tiêu học tập.",
+                "1–2 thư giới thiệu từ giáo viên hoặc người hướng dẫn hiểu rõ năng lực của bạn.",
+              ],
+            },
+            {
+              title: "3. Giấy tờ pháp lý & Tài chính",
+              list: [
+                "Hộ chiếu còn hạn tối thiểu 6 tháng trở lên & giấy khai sinh.",
+                "Hồ sơ chứng minh tài chính gia đình (nếu xin học bổng need-based hoặc làm visa).",
+                "Thư mời nhập học / học bổng, đơn xin visa và bảo hiểm y tế quốc tế.",
+              ],
+            },
+            {
+              title: "4. Sức khỏe, Hành trang & Kỹ năng",
+              list: [
+                "Khám sức khỏe, sổ tiêm chủng và chuẩn bị thuốc cơ bản cá nhân.",
+                "Tìm hiểu văn hóa, luật pháp, ký túc xá / host family và phương tiện đi lại.",
+                "Rèn kỹ năng tự lập: quản lý tài chính cá nhân, nấu ăn cơ bản và làm việc nhóm.",
+              ],
+            },
+          ],
+        },
+        en: {
+          htmlLang: "en",
+          compBtn: "Competitions for Certificates<br />to Boost Your Profile",
+          prepBtn: "What to Prepare<br />Before Studying Abroad",
+          chooseBtn: "Choose where you<br />want to study abroad",
+          shortTitle: "Short-term",
+          shortSub: "Summer camps, exchange, short courses",
+          longTitle: "Long-term",
+          longSub: "High school, bachelor's, graduate",
+          backBtn: "Close",
+          prepHeading: "Pre-Departure Study Abroad Checklist",
+          prepItems: [
+            {
+              title: "1. Academics & Language",
+              list: [
+                "Official transcripts for the past 2–3 years (certified English translation if required).",
+                "Language tests: IELTS / TOEFL / Duolingo (or JLPT, TOPIK depending on destination).",
+                "Awards, honors, and certificates relevant to your intended major.",
+              ],
+            },
+            {
+              title: "2. Essays, CV & Recommendations",
+              list: [
+                "CV / resume highlighting extracurriculars, personal projects, and leadership.",
+                "Personal Statement / Motivation Letter with clear academic goals.",
+                "1–2 recommendation letters from teachers or mentors who know your work well.",
+              ],
+            },
+            {
+              title: "3. Legal Documents & Finances",
+              list: [
+                "Passport valid for at least 6 months & birth certificate.",
+                "Financial documentation (for need-based aid or student visa requirements).",
+                "Acceptance / scholarship letter, visa application, and international health insurance.",
+              ],
+            },
+            {
+              title: "4. Health, Packing & Life Skills",
+              list: [
+                "Health check-up, vaccination records, and essential personal medications.",
+                "Research local culture, rules, housing / host family, and public transit.",
+                "Build independence: budgeting, basic cooking, and cross-cultural teamwork.",
+              ],
+            },
+          ],
+        },
+      };
+
+      let currentLang = "vi";
+
+      const langToggle = document.getElementById("langToggle");
+      const compBtn = document.getElementById("compBtn");
+      const prepBtn = document.getElementById("prepBtn");
+      const chooseBtn = document.getElementById("chooseBtn");
+      const prepPanel = document.getElementById("prepPanel");
+      const prepHeading = document.getElementById("prepHeading");
+      const prepGrid = document.getElementById("prepGrid");
+      const closePrepBtn = document.getElementById("closePrepBtn");
+      const optionsPanel = document.getElementById("optionsPanel");
+      const shortTitle = document.getElementById("shortTitle");
+      const shortSub = document.getElementById("shortSub");
+      const longTitle = document.getElementById("longTitle");
+      const longSub = document.getElementById("longSub");
+      const backBtn = document.getElementById("backBtn");
+
+      function renderPrepItems(lang) {
+        const items = translations[lang].prepItems;
+        prepGrid.innerHTML = items
+          .map(
+            (item) => `
+          <div class="prep-item">
+            <h3>${item.title}</h3>
+            <ul>
+              ${item.list.map((li) => `<li>${li}</li>`).join("")}
+            </ul>
+          </div>
+        `,
+          )
+          .join("");
+      }
+
+      function setLanguage(lang) {
+        currentLang = lang;
+        const t = translations[lang];
+        document.documentElement.lang = t.htmlLang;
+        compBtn.innerHTML = t.compBtn;
+        prepBtn.innerHTML = t.prepBtn;
+        chooseBtn.innerHTML = t.chooseBtn;
+        shortTitle.textContent = t.shortTitle;
+        shortSub.textContent = t.shortSub;
+        longTitle.textContent = t.longTitle;
+        longSub.textContent = t.longSub;
+        backBtn.textContent = t.backBtn;
+        closePrepBtn.textContent = t.backBtn;
+        prepHeading.textContent = t.prepHeading;
+        renderPrepItems(lang);
+      }
+
+      langToggle.addEventListener("click", () => {
+        setLanguage(currentLang === "vi" ? "en" : "vi");
+      });
+
+      prepBtn.addEventListener("click", () => {
+        const isOpen = prepPanel.classList.toggle("open");
+        prepBtn.setAttribute("aria-expanded", String(isOpen));
+        if (isOpen) {
+          optionsPanel.classList.remove("open");
+          chooseBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+
+      closePrepBtn.addEventListener("click", () => {
+        prepPanel.classList.remove("open");
+        prepBtn.setAttribute("aria-expanded", "false");
+      });
+
+      chooseBtn.addEventListener("click", () => {
+        const isOpen = optionsPanel.classList.toggle("open");
+        chooseBtn.setAttribute("aria-expanded", String(isOpen));
+        if (isOpen) {
+          prepPanel.classList.remove("open");
+          prepBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+
+      backBtn.addEventListener("click", () => {
+        optionsPanel.classList.remove("open");
+        chooseBtn.setAttribute("aria-expanded", "false");
+      });
+
+      // Khởi tạo nội dung chuẩn bị
+      renderPrepItems(currentLang);
+    </script>
+  </body>
+</html>

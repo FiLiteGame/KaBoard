@@ -1,0 +1,1792 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KaReen — Create · Compete &amp; Contribute · Earn</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --forest: #3a4f39;
+        --forest-deep: #2c3d2b;
+        --forest-soft: #4c644b;
+        --cream: #eadbc2;
+        --cream-bright: #f4ead8;
+        --cream-muted: #c9bca5;
+        --line: rgba(234, 219, 194, 0.24);
+        --line-strong: rgba(234, 219, 194, 0.55);
+        --ink-dark: #223021;
+        --paper: #e5d4b8;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background-color: var(--forest);
+        color: var(--cream);
+        font-family: "Montserrat", sans-serif;
+        font-size: 14px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      /* Subtle botanical grain */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.045;
+        background-image: radial-gradient(
+          var(--cream) 0.6px,
+          transparent 0.6px
+        );
+        background-size: 18px 18px;
+        z-index: 0;
+      }
+
+      .wrap {
+        position: relative;
+        z-index: 1;
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 0 28px;
+      }
+
+      /* Navigation */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(44, 61, 43, 0.92);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav-inner {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 14px 28px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        text-decoration: none;
+        color: var(--cream-bright);
+      }
+
+      .brand-script {
+        font-family: "Great Vibes", cursive;
+        font-size: 32px;
+        line-height: 1;
+        color: var(--cream);
+      }
+
+      .brand-tag {
+        font-size: 10px;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: var(--cream-muted);
+      }
+
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+      }
+
+      nav a {
+        color: var(--cream);
+        text-decoration: none;
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        padding: 7px 11px;
+        border: 1px solid transparent;
+        transition: 0.2s ease;
+      }
+
+      nav a:hover,
+      nav a.active {
+        border-color: var(--line-strong);
+        background: rgba(234, 219, 194, 0.08);
+        color: var(--cream-bright);
+      }
+
+      .saved-pill {
+        background: rgba(234, 219, 194, 0.14);
+        border: 1px solid var(--line-strong);
+        color: var(--cream-bright);
+        padding: 6px 12px;
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        cursor: pointer;
+        font-family: "Montserrat", sans-serif;
+      }
+
+      /* Hero matching reference poster */
+      .hero {
+        padding: 58px 0 46px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 36px;
+        align-items: center;
+      }
+
+      .hero-kicker {
+        font-size: 11px;
+        letter-spacing: 0.34em;
+        text-transform: uppercase;
+        color: var(--cream-muted);
+        margin-bottom: 14px;
+      }
+
+      .hero-title {
+        font-family: "Cormorant Garamond", serif;
+        font-weight: 400;
+        font-size: clamp(46px, 6.2vw, 82px);
+        line-height: 0.96;
+        color: var(--cream);
+        letter-spacing: 0.01em;
+      }
+
+      .hero-title .script-word {
+        font-family: "Great Vibes", cursive;
+        font-size: clamp(58px, 7.6vw, 102px);
+        color: var(--cream-bright);
+        display: inline-block;
+        margin: 0 10px;
+        transform: translateY(6px);
+      }
+
+      .hero-pillars {
+        margin-top: 22px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        font-size: 11px;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: var(--cream-bright);
+      }
+
+      .hero-pillars span.sep {
+        color: var(--cream-muted);
+      }
+
+      .hero-sub {
+        margin-top: 18px;
+        max-width: 580px;
+        color: var(--cream-muted);
+        font-size: 14px;
+      }
+
+      .hero-meta {
+        margin-top: 28px;
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .hero-meta-item {
+        border-right: 1px solid var(--line);
+        padding-right: 14px;
+      }
+      .hero-meta-item:last-child {
+        border-right: none;
+      }
+
+      .hero-meta-label {
+        font-size: 10px;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: var(--cream-muted);
+      }
+
+      .hero-meta-val {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 22px;
+        color: var(--cream-bright);
+        margin-top: 2px;
+      }
+
+      .hero-cta-row {
+        margin-top: 26px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 22px;
+        font-size: 11px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        text-decoration: none;
+        cursor: pointer;
+        border: 1px solid var(--line-strong);
+        transition: 0.2s ease;
+        font-family: "Montserrat", sans-serif;
+      }
+
+      .btn-primary {
+        background: var(--cream);
+        color: var(--ink-dark);
+        font-weight: 600;
+      }
+      .btn-primary:hover {
+        background: var(--cream-bright);
+      }
+
+      .btn-ghost {
+        background: transparent;
+        color: var(--cream);
+      }
+      .btn-ghost:hover {
+        background: rgba(234, 219, 194, 0.1);
+      }
+
+      .botanical-frame {
+        border: 1px solid var(--line);
+        background: rgba(44, 61, 43, 0.55);
+        padding: 26px;
+        text-align: center;
+        position: relative;
+      }
+
+      .botanical-frame::before {
+        content: "";
+        position: absolute;
+        inset: 8px;
+        border: 1px solid rgba(234, 219, 194, 0.14);
+        pointer-events: none;
+      }
+
+      .botanical-caption {
+        margin-top: 12px;
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        font-size: 18px;
+        color: var(--cream-muted);
+      }
+
+      /* Section Headers */
+      section.module {
+        padding: 68px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .sec-head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 18px;
+        margin-bottom: 32px;
+      }
+
+      .sec-kicker {
+        font-size: 10px;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--cream-muted);
+        margin-bottom: 6px;
+      }
+
+      .sec-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(34px, 4.4vw, 52px);
+        font-weight: 500;
+        line-height: 1.05;
+        color: var(--cream-bright);
+      }
+
+      .sec-title em {
+        font-family: "Great Vibes", cursive;
+        font-size: 1.18em;
+        font-style: normal;
+        color: var(--cream);
+        margin-right: 6px;
+      }
+
+      .sec-desc {
+        max-width: 470px;
+        color: var(--cream-muted);
+        font-size: 13px;
+      }
+
+      /* 5 Core Pillars Strip */
+      .pillars-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 14px;
+      }
+
+      .pillar-card {
+        border: 1px solid var(--line);
+        background: rgba(44, 61, 43, 0.48);
+        padding: 20px 18px;
+        text-decoration: none;
+        color: var(--cream);
+        transition: 0.2s ease;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .pillar-card:hover {
+        border-color: var(--line-strong);
+        transform: translateY(-2px);
+        background: rgba(234, 219, 194, 0.08);
+      }
+
+      .pillar-num {
+        font-size: 10px;
+        letter-spacing: 0.24em;
+        color: var(--cream-muted);
+      }
+
+      .pillar-name {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 24px;
+        color: var(--cream-bright);
+        line-height: 1.15;
+      }
+
+      .pillar-sub {
+        font-size: 11px;
+        color: var(--cream-muted);
+      }
+
+      /* Filters & Controls */
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 22px;
+        padding: 16px;
+        border: 1px solid var(--line);
+        background: rgba(44, 61, 43, 0.42);
+      }
+
+      .toolbar select,
+      .toolbar input {
+        background: var(--forest-deep);
+        border: 1px solid var(--line-strong);
+        color: var(--cream-bright);
+        padding: 9px 12px;
+        font-size: 12px;
+        font-family: "Montserrat", sans-serif;
+        min-width: 155px;
+      }
+
+      .smart-finder {
+        border: 1px solid var(--line-strong);
+        background: rgba(234, 219, 194, 0.06);
+        padding: 20px 22px;
+        margin-bottom: 26px;
+      }
+
+      .smart-finder-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 25px;
+        color: var(--cream-bright);
+        margin-bottom: 6px;
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .chip {
+        padding: 6px 12px;
+        font-size: 11px;
+        border: 1px solid var(--line);
+        background: transparent;
+        color: var(--cream);
+        cursor: pointer;
+        transition: 0.15s;
+      }
+
+      .chip.active {
+        background: var(--cream);
+        color: var(--ink-dark);
+        border-color: var(--cream);
+        font-weight: 600;
+      }
+
+      /* Cards Grid */
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .card {
+        border: 1px solid var(--line);
+        background: rgba(44, 61, 43, 0.55);
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        font-size: 10px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--cream-muted);
+      }
+
+      .badge {
+        padding: 3px 8px;
+        border: 1px solid var(--line-strong);
+        color: var(--cream-bright);
+        font-size: 10px;
+      }
+
+      .badge.open {
+        background: rgba(234, 219, 194, 0.18);
+      }
+
+      .card h3 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 25px;
+        font-weight: 500;
+        color: var(--cream-bright);
+        line-height: 1.15;
+      }
+
+      .meta-list {
+        list-style: none;
+        font-size: 12px;
+        color: var(--cream-muted);
+        display: grid;
+        gap: 5px;
+      }
+
+      .meta-list strong {
+        color: var(--cream);
+        font-weight: 500;
+      }
+
+      .card-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        padding-top: 8px;
+        border-top: 1px solid var(--line);
+      }
+
+      .btn-sm {
+        padding: 7px 12px;
+        font-size: 10px;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        border: 1px solid var(--line-strong);
+        background: transparent;
+        color: var(--cream-bright);
+        cursor: pointer;
+      }
+
+      .btn-sm:hover {
+        background: rgba(234, 219, 194, 0.14);
+      }
+      .btn-sm.saved {
+        background: var(--cream);
+        color: var(--ink-dark);
+        font-weight: 600;
+      }
+
+      /* Safety Notice */
+      .notice {
+        margin-top: 22px;
+        padding: 16px 20px;
+        border-left: 3px solid var(--cream);
+        background: rgba(44, 61, 43, 0.72);
+        font-size: 12px;
+        color: var(--cream-muted);
+      }
+      .notice strong {
+        color: var(--cream-bright);
+      }
+
+      /* Split layout for Calculator */
+      .split-2 {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 22px;
+        margin-top: 24px;
+      }
+
+      .panel {
+        border: 1px solid var(--line);
+        background: rgba(44, 61, 43, 0.55);
+        padding: 24px;
+      }
+
+      .panel h3 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 28px;
+        color: var(--cream-bright);
+        margin-bottom: 14px;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      label {
+        display: block;
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--cream-muted);
+        margin-bottom: 5px;
+      }
+
+      input[type="number"],
+      input[type="text"],
+      select.full {
+        width: 100%;
+        padding: 10px 12px;
+        background: var(--forest-deep);
+        border: 1px solid var(--line-strong);
+        color: var(--cream-bright);
+        font-family: "Montserrat", sans-serif;
+        font-size: 13px;
+      }
+
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .kpi {
+        border: 1px solid var(--line);
+        padding: 16px;
+        background: rgba(34, 48, 33, 0.55);
+      }
+
+      .kpi-label {
+        font-size: 10px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--cream-muted);
+      }
+
+      .kpi-val {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 32px;
+        color: var(--cream-bright);
+        margin-top: 4px;
+      }
+
+      /* Knowledge Tabs */
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 18px;
+      }
+
+      .tab-btn {
+        padding: 9px 15px;
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        border: 1px solid var(--line);
+        background: transparent;
+        color: var(--cream);
+        cursor: pointer;
+      }
+
+      .tab-btn.active {
+        background: var(--cream);
+        color: var(--ink-dark);
+        font-weight: 600;
+      }
+
+      .article-box {
+        border: 1px solid var(--line-strong);
+        background: rgba(44, 61, 43, 0.65);
+        padding: 28px;
+      }
+
+      .article-box h3 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 32px;
+        color: var(--cream-bright);
+        margin-bottom: 10px;
+      }
+
+      .article-box ul {
+        margin: 12px 0 0 20px;
+        color: var(--cream);
+      }
+
+      /* Impact Tracker */
+      .impact-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin-bottom: 22px;
+      }
+
+      .impact-card {
+        border: 1px solid var(--line);
+        background: rgba(44, 61, 43, 0.55);
+        padding: 20px;
+        text-align: center;
+      }
+
+      .impact-num {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 40px;
+        color: var(--cream-bright);
+        line-height: 1;
+      }
+
+      .impact-lbl {
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--cream-muted);
+        margin-top: 8px;
+      }
+
+      /* Modal */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(16, 25, 16, 0.78);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        z-index: 100;
+      }
+
+      .modal-backdrop.open {
+        display: flex;
+      }
+
+      .modal {
+        max-width: 680px;
+        width: 100%;
+        max-height: 86vh;
+        overflow-y: auto;
+        background: var(--forest-deep);
+        border: 1px solid var(--line-strong);
+        padding: 30px;
+        color: var(--cream);
+      }
+
+      .modal-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 16px;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 14px;
+        margin-bottom: 18px;
+      }
+
+      .modal-head h3 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 32px;
+        color: var(--cream-bright);
+      }
+
+      .close-btn {
+        background: transparent;
+        border: 1px solid var(--line-strong);
+        color: var(--cream-bright);
+        padding: 6px 12px;
+        cursor: pointer;
+      }
+
+      footer {
+        padding: 40px 0 56px;
+        text-align: center;
+        color: var(--cream-muted);
+        font-size: 12px;
+      }
+
+      @media (max-width: 980px) {
+        .hero-grid,
+        .split-2,
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .pillars-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .impact-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="nav-inner">
+        <a href="#top" class="brand">
+          <span class="brand-script">KaReen</span>
+          <span class="brand-tag">Circular Platform</span>
+        </a>
+        <nav>
+          <a href="#recreate">Re:Create</a>
+          <a href="#opportunities">Opportunities</a>
+          <a href="#wealth">Waste to Wealth</a>
+          <a href="#projects">Green Projects</a>
+          <a href="#knowledge">Knowledge</a>
+          <a href="#impact">Impact</a>
+          <button class="saved-pill" id="openSavedBtn">
+            Đã lưu (<span id="savedCount">0</span>)
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- HERO / WELCOME -->
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="hero-kicker">
+            Circular Economy · Student Action Hub · Vietnam &amp; Global
+          </div>
+          <h1 class="hero-title">
+            Welcome to <span class="script-word">KaReen</span>
+          </h1>
+          <div class="hero-pillars">
+            <span>Create</span>
+            <span class="sep">|</span>
+            <span>Compete &amp; Contribute</span>
+            <span class="sep">|</span>
+            <span>Earn</span>
+          </div>
+          <p class="hero-sub">
+            Không chỉ đọc về bảo vệ môi trường — bắt tay vào upcycle sản phẩm,
+            săn cuộc thi &amp; học bổng xanh, triển khai dự án trường học và
+            biến rác thải thành mô hình kinh doanh tuần hoàn.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#recreate" class="btn btn-primary">Khám phá Re:Create</a>
+            <a href="#opportunities" class="btn btn-ghost"
+              >Săn cuộc thi 2026–2027</a
+            >
+            <a href="#wealth" class="btn btn-ghost">Tính lợi nhuận</a>
+          </div>
+          <div class="hero-meta">
+            <div class="hero-meta-item">
+              <div class="hero-meta-label">Focus</div>
+              <div class="hero-meta-val">Upcycling First</div>
+            </div>
+            <div class="hero-meta-item">
+              <div class="hero-meta-label">Modules</div>
+              <div class="hero-meta-val">5 Chuyên mục</div>
+            </div>
+            <div class="hero-meta-item">
+              <div class="hero-meta-label">Compliance</div>
+              <div class="hero-meta-val">Luật BVMT &amp; EPR</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="botanical-frame">
+          <!-- Botanical engraving SVG inspired by reference card -->
+          <svg
+            viewBox="0 0 420 280"
+            width="100%"
+            aria-label="Minh họa cành hoa thực vật phong cách vintage"
+          >
+            <g
+              fill="none"
+              stroke="#eadbc2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M24 235 C120 185, 220 140, 386 62"
+                stroke-width="2.2"
+                opacity="0.9"
+              />
+              <path
+                d="M138 182 C152 135, 178 102, 212 82"
+                stroke-width="1.4"
+                opacity="0.75"
+              />
+              <path
+                d="M235 135 C255 168, 286 184, 326 188"
+                stroke-width="1.4"
+                opacity="0.75"
+              />
+              <path
+                d="M292 108 C318 116, 344 134, 368 158"
+                stroke-width="1.2"
+                opacity="0.65"
+              />
+              <!-- Blossoms -->
+              <g transform="translate(216,78)">
+                <path
+                  d="M0 0 C-18 -26,-44 -14,-28 8 C-48 16,-34 44,-8 26 C-4 50,26 48,22 22 C46 32,56 4,30 -6 C42 -32,14 -44,0 0 Z"
+                  fill="#eadbc2"
+                  fill-opacity="0.16"
+                  stroke-width="1.5"
+                />
+                <circle
+                  cx="4"
+                  cy="4"
+                  r="6"
+                  fill="#eadbc2"
+                  fill-opacity="0.55"
+                />
+              </g>
+              <g transform="translate(332,188) scale(0.76)">
+                <path
+                  d="M0 0 C-18 -26,-44 -14,-28 8 C-48 16,-34 44,-8 26 C-4 50,26 48,22 22 C46 32,56 4,30 -6 C42 -32,14 -44,0 0 Z"
+                  fill="#eadbc2"
+                  fill-opacity="0.14"
+                  stroke-width="1.5"
+                />
+                <circle cx="4" cy="4" r="5" fill="#eadbc2" fill-opacity="0.5" />
+              </g>
+              <!-- Leaves -->
+              <path
+                d="M88 202 C64 176, 72 146, 102 152 C98 176, 102 190, 88 202 Z"
+                fill="#eadbc2"
+                fill-opacity="0.18"
+              />
+              <path
+                d="M168 168 C194 166, 212 184, 198 204 C180 194, 172 182, 168 168 Z"
+                fill="#eadbc2"
+                fill-opacity="0.16"
+              />
+              <path
+                d="M342 82 C368 62, 396 66, 394 88 C374 92, 356 92, 342 82 Z"
+                fill="#eadbc2"
+                fill-opacity="0.2"
+              />
+            </g>
+          </svg>
+          <div class="botanical-caption">
+            “Turn everyday waste into craft, impact &amp; enterprise.”
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 CORE PILLARS -->
+    <section class="module" style="padding: 36px 0">
+      <div class="wrap pillars-grid">
+        <a href="#recreate" class="pillar-card">
+          <div class="pillar-num">01 · CORE</div>
+          <div class="pillar-name">Re:Create</div>
+          <div class="pillar-sub">Recycling &amp; Upcycling Ideas</div>
+        </a>
+        <a href="#opportunities" class="pillar-card">
+          <div class="pillar-num">02 · CORE</div>
+          <div class="pillar-name">Green Opportunities</div>
+          <div class="pillar-sub">Competitions &amp; Scholarships</div>
+        </a>
+        <a href="#wealth" class="pillar-card">
+          <div class="pillar-num">03 · CORE</div>
+          <div class="pillar-name">Waste to Wealth</div>
+          <div class="pillar-sub">Turning Waste into Money</div>
+        </a>
+        <a href="#projects" class="pillar-card">
+          <div class="pillar-num">04 · ACTION</div>
+          <div class="pillar-name">Green Projects</div>
+          <div class="pillar-sub">Starter Kits &amp; Initiatives</div>
+        </a>
+        <a href="#knowledge" class="pillar-card">
+          <div class="pillar-num">05 · LIBRARY</div>
+          <div class="pillar-name">Green Knowledge</div>
+          <div class="pillar-sub">Circular Economy &amp; EPR</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- II. RE:CREATE -->
+    <section class="module" id="recreate">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">Chuyên mục 01 · Upcycling First</div>
+            <h2 class="sec-title">
+              <em>Re:</em>Create — Recycling &amp; Upcycling
+            </h2>
+          </div>
+          <p class="sec-desc">
+            Phân loại theo nguyên liệu đầu vào (Plastic, Paper, Fabric, Glass,
+            Coffee Grounds...) kèm Smart Upcycling Finder để gợi ý sản phẩm từ
+            vật liệu bạn đang có.
+          </p>
+        </div>
+
+        <div class="smart-finder">
+          <div class="smart-finder-title">
+            Smart Upcycling Finder — Chọn nguyên liệu bạn đang có
+          </div>
+          <div style="font-size: 12px; color: var(--cream-muted)">
+            Bấm chọn 1 hoặc nhiều vật liệu để lọc nhanh ý tưởng phù hợp.
+          </div>
+          <div class="chips" id="finderChips"></div>
+        </div>
+
+        <div class="toolbar">
+          <select id="filterMaterial">
+            <option value="ALL">Mọi vật liệu</option>
+            <option value="Plastic">Plastic</option>
+            <option value="Paper & Cardboard">Paper &amp; Cardboard</option>
+            <option value="Fabric & Textile">Fabric &amp; Textile</option>
+            <option value="Glass">Glass</option>
+            <option value="Coffee Grounds">Coffee Grounds</option>
+            <option value="Metal">Metal</option>
+            <option value="Wood">Wood</option>
+          </select>
+          <select id="filterDifficulty">
+            <option value="ALL">Mọi độ khó</option>
+            <option value="Beginner">Beginner (Dễ)</option>
+            <option value="Intermediate">Intermediate (Trung bình)</option>
+            <option value="Advanced">Advanced (Khó)</option>
+          </select>
+          <select id="filterPurpose">
+            <option value="ALL">Mọi mục đích</option>
+            <option value="Gardening">Gardening</option>
+            <option value="Stationery">Stationery</option>
+            <option value="Home Decor">Home Decor</option>
+            <option value="Fashion">Fashion</option>
+          </select>
+          <input
+            type="text"
+            id="searchIdea"
+            placeholder="Tìm ý tưởng (vd: planter, tote, coffee)..."
+          />
+        </div>
+
+        <div class="cards-grid" id="ideasGrid"></div>
+
+        <div class="notice">
+          <strong>Lưu ý an toàn &amp; kỹ thuật:</strong> Phân biệt rõ
+          <em>Reuse</em>, <em>Upcycling</em> và <em>Recycling</em>. Với nhóm
+          <strong>Coffee Grounds</strong>, cần sấy/phơi khô đúng cách để tránh
+          nấm mốc; không tự xử lý pin, e-waste, hóa chất hoặc nung chảy nhựa tại
+          nhà.
+        </div>
+      </div>
+    </section>
+
+    <!-- III. GREEN OPPORTUNITIES -->
+    <section class="module" id="opportunities">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">Chuyên mục 02 · Mùa 2026–2027</div>
+            <h2 class="sec-title">Green <em>Opportunities</em></h2>
+          </div>
+          <p class="sec-desc">
+            Tổng hợp cuộc thi, học bổng và chương trình môi trường có phân biệt
+            rõ trạng thái Open / Upcoming / Closed và hỗ trợ lưu danh sách theo
+            dõi.
+          </p>
+        </div>
+
+        <div class="toolbar">
+          <select id="filterOppScope">
+            <option value="ALL">Mọi phạm vi</option>
+            <option value="International">International</option>
+            <option value="Vietnam">Vietnam</option>
+          </select>
+          <select id="filterOppStatus">
+            <option value="ALL">Mọi trạng thái</option>
+            <option value="Open">Open</option>
+            <option value="Upcoming">Upcoming</option>
+            <option value="Track Season">Track Season</option>
+          </select>
+        </div>
+
+        <div class="cards-grid" id="oppGrid"></div>
+      </div>
+    </section>
+
+    <!-- IV. WASTE TO WEALTH -->
+    <section class="module" id="wealth">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">Chuyên mục 03 · Circular Economy</div>
+            <h2 class="sec-title">Waste to <em>Wealth</em></h2>
+          </div>
+          <p class="sec-desc">
+            6 mô hình biến rác thải thành giá trị kinh tế cùng
+            <strong>Waste-to-Profit Calculator</strong> tính doanh thu, chi phí,
+            lợi nhuận và biên lợi nhuận.
+          </p>
+        </div>
+
+        <div class="cards-grid" id="modelsGrid"></div>
+
+        <div class="split-2">
+          <div class="panel">
+            <h3>Waste-to-Profit Calculator</h3>
+            <div class="form-grid">
+              <div>
+                <label>Sản phẩm / Mô hình</label>
+                <input
+                  type="text"
+                  id="calcProduct"
+                  value="Túi tote từ quần jeans cũ"
+                />
+              </div>
+              <div>
+                <label>Giá bán / SP (VNĐ)</label>
+                <input
+                  type="number"
+                  id="calcPrice"
+                  value="120000"
+                  min="0"
+                  step="1000"
+                />
+              </div>
+              <div>
+                <label>Số lượng bán dự kiến</label>
+                <input type="number" id="calcQty" value="40" min="0" step="1" />
+              </div>
+              <div>
+                <label>Chi phí cố định (VNĐ)</label>
+                <input
+                  type="number"
+                  id="calcFixed"
+                  value="500000"
+                  min="0"
+                  step="10000"
+                />
+              </div>
+              <div style="grid-column: 1 / -1">
+                <label
+                  >Chi phí biến đổi / SP (nguyên liệu, may, bao bì, ship,
+                  marketing)</label
+                >
+                <input
+                  type="number"
+                  id="calcVar"
+                  value="55000"
+                  min="0"
+                  step="1000"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Kết quả dự kiến</h3>
+            <div class="kpi-grid">
+              <div class="kpi">
+                <div class="kpi-label">Revenue</div>
+                <div class="kpi-val" id="kpiRev">0đ</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label">Total Cost</div>
+                <div class="kpi-val" id="kpiCost">0đ</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label">Profit</div>
+                <div class="kpi-val" id="kpiProfit">0đ</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label">Profit Margin</div>
+                <div class="kpi-val" id="kpiMargin">0%</div>
+              </div>
+            </div>
+            <p
+              id="kpiBreakEven"
+              style="
+                margin-top: 14px;
+                font-size: 12px;
+                color: var(--cream-muted);
+              "
+            ></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- V. GREEN PROJECTS -->
+    <section class="module" id="projects">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">Chuyên mục 04 · Project Starter Kits</div>
+            <h2 class="sec-title">Green <em>Projects</em></h2>
+          </div>
+          <p class="sec-desc">
+            Các dự án có thể triển khai ngay tại trường học hoặc cộng đồng kèm
+            kế hoạch 30 ngày, checklist và báo cáo.
+          </p>
+        </div>
+        <div class="cards-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- VI. GREEN KNOWLEDGE -->
+    <section class="module" id="knowledge">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">Chuyên mục 05 · Sustainability Library</div>
+            <h2 class="sec-title">Green <em>Knowledge</em></h2>
+          </div>
+          <p class="sec-desc">
+            Nền tảng kinh tế tuần hoàn, phân loại rác, chính sách Luật Bảo vệ
+            môi trường 2020 và cơ chế EPR tại Việt Nam.
+          </p>
+        </div>
+
+        <div class="tabs" id="knowledgeTabs"></div>
+        <div class="article-box" id="knowledgeBox"></div>
+      </div>
+    </section>
+
+    <!-- XII. KAREEN IMPACT -->
+    <section class="module" id="impact">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">KaReen Impact Tracker</div>
+            <h2 class="sec-title">Theo dõi <em>Tác động</em> Xanh</h2>
+          </div>
+          <button class="btn btn-primary" id="addImpactBtn">
+            + Ghi nhận 1 lần Upcycle (5 chai, 2kg giấy)
+          </button>
+        </div>
+
+        <div class="impact-grid">
+          <div class="impact-card">
+            <div class="impact-num" id="impBottles">120</div>
+            <div class="impact-lbl">Chai nhựa tái sử dụng</div>
+          </div>
+          <div class="impact-card">
+            <div class="impact-num" id="impPaper">48</div>
+            <div class="impact-lbl">Kg giấy thu gom</div>
+          </div>
+          <div class="impact-card">
+            <div class="impact-num" id="impItems">34</div>
+            <div class="impact-lbl">Sản phẩm upcycled</div>
+          </div>
+          <div class="impact-card">
+            <div class="impact-num" id="impEarned">2.4M</div>
+            <div class="impact-lbl">Giá trị / quỹ tạo ra</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        KaReen · Create, Compete &amp; Contribute, Earn · Botanical Circular
+        Platform
+      </div>
+    </footer>
+
+    <!-- Detail / Saved Modal -->
+    <div class="modal-backdrop" id="modalBackdrop">
+      <div class="modal">
+        <div class="modal-head">
+          <h3 id="modalTitle">Chi tiết</h3>
+          <button class="close-btn" id="closeModalBtn">Đóng</button>
+        </div>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+
+    <script>
+      const IDEAS = [
+        {
+          id: "hanging-planter",
+          title: "Hanging Planter",
+          material: "Plastic",
+          waste: "Chai nhựa PET đã qua sử dụng",
+          required: "Chai nhựa, dây treo, sơn phù hợp, kéo",
+          difficulty: "Beginner",
+          time: "30–45 phút",
+          cost: "Free – $3",
+          purpose: "Gardening",
+          impact: "Tái sử dụng 1–2 chai nhựa PET/chậu",
+          steps: [
+            "Rửa sạch và tháo nhãn chai PET, để ráo nước.",
+            "Đục 2 lỗ nhỏ đối xứng gần cổ chai để luồn dây treo và 2 lỗ thoát nước ở đáy.",
+            "Sơn lớp nền phù hợp, thêm đất trồng và cây cảnh nhỏ.",
+          ],
+        },
+        {
+          id: "cardboard-organizer",
+          title: "Desk Organizer",
+          material: "Paper & Cardboard",
+          waste: "Bìa carton cứng",
+          required: "Carton, dao rọc giấy, keo dán, giấy kraft",
+          difficulty: "Beginner",
+          time: "45–60 phút",
+          cost: "Free – $2",
+          purpose: "Stationery",
+          impact: "Giảm ~350g rác carton/bộ",
+          steps: [
+            "Đo kích thước bút, thước và sổ tay để chia ngăn.",
+            "Cắt vách ngăn, ghép bằng keo/nẹp giấy chắc chắn.",
+            "Bọc lớp giấy tái chế hoặc sơn màu đồng bộ.",
+          ],
+        },
+        {
+          id: "denim-tote",
+          title: "Denim Tote Bag",
+          material: "Fabric & Textile",
+          waste: "Quần jeans cũ / vải vụn",
+          required: "Jeans cũ, chỉ bền, kéo, máy may hoặc kim khâu",
+          difficulty: "Intermediate",
+          time: "1–2 giờ",
+          cost: "$2 – $5",
+          purpose: "Fashion",
+          impact: "Kéo dài vòng đời ~600g vải denim",
+          steps: [
+            "Cắt phần ống quần jeans thẳng, mở đường may để tạo thân túi.",
+            "May đáy túi và gia cố quai đeo bằng dải vải gấp đôi.",
+            "Thêm túi trong nhỏ cho điện thoại hoặc thẻ.",
+          ],
+        },
+        {
+          id: "fairy-jar",
+          title: "Fairy Light Jar",
+          material: "Glass",
+          waste: "Lọ thủy tinh đã dùng",
+          required: "Lọ thủy tinh, dây đèn LED pin, ruy băng",
+          difficulty: "Beginner",
+          time: "15–25 phút",
+          cost: "$2 – $5",
+          purpose: "Home Decor",
+          impact: "Tái sử dụng 1 lọ thủy tinh thay vì bỏ đi",
+          steps: [
+            "Tẩy sạch keo nhãn bằng nước ấm và lau khô hoàn toàn.",
+            "Cuộn dây đèn LED đặt vào bên trong lọ.",
+            "Đậy nắp và trang trí miệng lọ.",
+          ],
+        },
+        {
+          id: "coffee-coaster",
+          title: "Coffee Ground Coasters",
+          material: "Coffee Grounds",
+          waste: "Bã cà phê đã qua pha",
+          required: "Bã cà phê sấy khô, chất kết dính phù hợp, khuôn",
+          difficulty: "Intermediate",
+          time: "60–90 phút (chờ khô)",
+          cost: "$1 – $4",
+          purpose: "Home Decor",
+          impact: "Tận dụng ~120g bã cà phê/cặp đế lót",
+          steps: [
+            "Sấy hoặc phơi khô bã cà phê kỹ để ngăn nấm mốc.",
+            "Trộn đều với chất kết dính theo tỷ lệ thử nghiệm, nén chặt vào khuôn.",
+            "Tháo khuôn, chà nhám nhẹ cạnh và phủ lớp bảo vệ bề mặt.",
+          ],
+        },
+        {
+          id: "can-planter",
+          title: "Herb Tin Planter",
+          material: "Metal",
+          waste: "Lon nhôm / hộp thiếc",
+          required: "Hộp thiếc, đinh/búa (người lớn hỗ trợ), sơn",
+          difficulty: "Beginner",
+          time: "30 phút",
+          cost: "Free – $3",
+          purpose: "Gardening",
+          impact: "Tái sử dụng hộp kim loại cho ban công",
+          steps: [
+            "Kiểm tra mép hộp không sắc nhọn, rửa sạch.",
+            "Tạo lỗ thoát nước đáy hộp và trang trí bề mặt.",
+            "Lót sỏi mỏng trước khi cho đất và rau gia vị.",
+          ],
+        },
+      ];
+
+      const OPPORTUNITIES = [
+        {
+          name: "The Earth Prize 2027",
+          scope: "International",
+          status: "Open",
+          organizer: "The Earth Foundation",
+          eligibility: "Học sinh 13–19 tuổi · Cá nhân/Nhóm ≤ 5",
+          prize: "$100,000+",
+          deadline: "10/01/2027",
+          docs: "Project proposal, pitch deck, video giới thiệu",
+        },
+        {
+          name: "GREENOVA Challenge",
+          scope: "Vietnam",
+          status: "Open",
+          organizer: "Ban tổ chức GREENOVA",
+          eligibility:
+            "Bảng ý tưởng & bảng prototype (dưới 18 cần đồng ý phụ huynh)",
+          prize: "500 triệu VNĐ",
+          deadline: "01/03/2027",
+          docs: "Hồ sơ ý tưởng hoặc bản mẫu công nghệ xanh",
+        },
+        {
+          name: "Green STEM Challenge",
+          scope: "Vietnam",
+          status: "Open",
+          organizer: "Green STEM",
+          eligibility: "Tiểu học, THCS, THPT · GreenMech / Science / Robot",
+          prize: "Chung kết tại Hà Nội (23/05/2027)",
+          deadline: "Trước 15/03/2027",
+          docs: "Hồ sơ mô hình / báo cáo nghiên cứu",
+        },
+        {
+          name: "Cuộc thi Sáng kiến Giảm nhựa Đà Nẵng",
+          scope: "Vietnam",
+          status: "Open",
+          organizer: "Cổng thông tin TP. Đà Nẵng",
+          eligibility: "Đoàn viên, thanh niên tại Đà Nẵng (≤ 5 người)",
+          prize: "Giải địa phương & truyền thông",
+          deadline: "15/12/2026 – 25/03/2027",
+          docs: "Thuyết minh 5–15 trang + video 3–5 phút",
+        },
+        {
+          name: "GEN.IMPACT",
+          scope: "Vietnam",
+          status: "Track Season",
+          organizer: "Theo dõi cổng thông tin chính thức",
+          eligibility: "Sinh viên & dự án tình nguyện (kiểm tra hạng mục THPT)",
+          prize: "500 triệu VNĐ (mùa 1/2026)",
+          deadline: "Theo dõi mùa tiếp theo",
+          docs: "Đề xuất sáng kiến & kế hoạch triển khai",
+        },
+        {
+          name: "GEC (Geography & Environment Challenge)",
+          scope: "Vietnam",
+          status: "Track Season",
+          organizer: "ĐH Mỏ - Địa chất & IRECS",
+          eligibility: "Học sinh lớp 9–12",
+          prize: "Lưu theo dõi mùa kế tiếp",
+          deadline: "Cập nhật theo mùa",
+          docs: "Phân tích dữ liệu, bản đồ & giải pháp môi trường",
+        },
+      ];
+
+      const MODELS = [
+        {
+          title: "1. Collect & Sell",
+          desc: "Thu gom, phân loại, làm sạch PET/HDPE/nhôm/carton bán cho đơn vị thu mua theo giá thực tế.",
+        },
+        {
+          title: "2. Upcycling Business",
+          desc: "Thiết kế túi tote, decor, phụ kiện từ jeans/vải vụn; tính Profit = Price − Total Cost.",
+        },
+        {
+          title: "3. Organic Waste to Products",
+          desc: "Compost, phụ phẩm nông nghiệp, bã cà phê sấy khô — cần quy trình kỹ thuật & kiểm định.",
+        },
+        {
+          title: "4. Waste Collection Service",
+          desc: "Dịch vụ thu gom định kỳ theo hộ gia đình/trường học; hướng tới kết nối Generator → Collector → Recycler.",
+        },
+        {
+          title: "5. Handmade & Art Business",
+          desc: "Vốn khởi điểm thấp, bán qua Shopee, TikTok Shop, hội chợ trường học.",
+        },
+        {
+          title: "6. Green Entrepreneurship",
+          desc: "Startup vật liệu sinh học, bao bì tái chế, quản lý rác thông minh có chuỗi cung ứng rõ ràng.",
+        },
+      ];
+
+      const PROJECTS = [
+        {
+          name: "School Recycling Station",
+          scale: "Nhỏ",
+          desc: "Xây dựng điểm phân loại rác tại trường với kế hoạch 30 ngày, poster, khảo sát và bảng cân khối lượng.",
+          starter: [
+            "Kế hoạch 30 ngày",
+            "Mẫu poster tuyên truyền",
+            "Form khảo sát học sinh",
+            "Bảng theo dõi & báo cáo",
+          ],
+        },
+        {
+          name: "Plastic-Free Week",
+          scale: "Nhỏ",
+          desc: "Thử thách 7 ngày giảm nhựa dùng một lần, khuyến khích bình cá nhân và túi vải.",
+          starter: [
+            "Checklist 7 ngày",
+            "Bảng điểm danh lớp",
+            "Bộ infographic truyền thông",
+          ],
+        },
+        {
+          name: "E-waste Collection",
+          scale: "Trung bình",
+          desc: "Điểm tiếp nhận thiết bị điện tử cũ để chuyển giao đúng đơn vị xử lý (không tự tháo pin tại nhà).",
+          starter: [
+            "Biển cảnh báo an toàn",
+            "Biên bản bàn giao",
+            "Hướng dẫn liên hệ điểm thu gom",
+          ],
+        },
+      ];
+
+      const KNOWLEDGE = [
+        {
+          key: "circular",
+          title: "Circular Economy (Kinh tế tuần hoàn)",
+          body: "Thay vì mô hình tuyến tính Khai thác → Sản xuất → Thải bỏ, kinh tế tuần hoàn giữ vật liệu ở giá trị cao nhất qua thiết kế bền vững, sửa chữa, upcycling và tái chế.",
+          points: [
+            "Ưu tiên giảm thiểu (Reduce) và thiết kế dễ phân tách vật liệu.",
+            "Phân biệt tái sử dụng tại nhà với tái chế công nghiệp quy mô lớn.",
+          ],
+        },
+        {
+          key: "epr",
+          title: "Luật Bảo vệ môi trường 2020 & EPR",
+          body: "Việt Nam triển khai cơ chế Trách nhiệm mở rộng của nhà sản xuất (EPR), yêu cầu nhà sản xuất/nhập khẩu thực hiện trách nhiệm tái chế hoặc đóng góp tài chính theo quy định.",
+          points: [
+            "Áp dụng cho các nhóm bao bì, sản phẩm có quy định pháp lý hiện hành.",
+            "Khuyến khích doanh nghiệp trẻ tích hợp truy xuất nguồn gốc nguyên liệu ngay từ đầu.",
+          ],
+        },
+        {
+          key: "sorting",
+          title: "Phân loại & An toàn vật liệu",
+          body: "Phân loại đúng ngay tại nguồn giúp tăng tỷ lệ thu hồi và giảm nhiễm bẩn cho lô tái chế.",
+          points: [
+            "Rửa sạch bao bì thực phẩm trước khi lưu kho.",
+            "Không dùng bao bì hóa chất/thuốc trừ sâu làm đồ gia dụng.",
+          ],
+        },
+      ];
+
+      const savedOpps = new Set();
+      const selectedChips = new Set();
+
+      function updateSavedUI() {
+        document.getElementById("savedCount").textContent = savedOpps.size;
+      }
+
+      function renderFinderChips() {
+        const mats = [
+          "Plastic",
+          "Paper & Cardboard",
+          "Fabric & Textile",
+          "Glass",
+          "Coffee Grounds",
+          "Metal",
+        ];
+        const wrap = document.getElementById("finderChips");
+        wrap.innerHTML = mats
+          .map(
+            (m) =>
+              `<button class="chip ${selectedChips.has(m) ? "active" : ""}" data-chip="${m}">${m}</button>`,
+          )
+          .join("");
+        wrap.querySelectorAll(".chip").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const val = btn.dataset.chip;
+            if (selectedChips.has(val)) selectedChips.delete(val);
+            else selectedChips.add(val);
+            renderFinderChips();
+            renderIdeas();
+          });
+        });
+      }
+
+      function renderIdeas() {
+        const mat = document.getElementById("filterMaterial").value;
+        const diff = document.getElementById("filterDifficulty").value;
+        const purpose = document.getElementById("filterPurpose").value;
+        const q = document
+          .getElementById("searchIdea")
+          .value.trim()
+          .toLowerCase();
+
+        const list = IDEAS.filter((item) => {
+          if (selectedChips.size > 0 && !selectedChips.has(item.material))
+            return false;
+          if (mat !== "ALL" && item.material !== mat) return false;
+          if (diff !== "ALL" && item.difficulty !== diff) return false;
+          if (purpose !== "ALL" && item.purpose !== purpose) return false;
+          if (
+            q &&
+            !(item.title + item.waste + item.material).toLowerCase().includes(q)
+          )
+            return false;
+          return true;
+        });
+
+        const grid = document.getElementById("ideasGrid");
+        grid.innerHTML = list.length
+          ? list
+              .map(
+                (i) => `
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <span>${i.material}</span>
+              <span class="badge">${i.difficulty}</span>
+            </div>
+            <h3 style="margin-top:10px;">${i.title}</h3>
+            <ul class="meta-list" style="margin-top:10px;">
+              <li><strong>Waste:</strong> ${i.waste}</li>
+              <li><strong>Time:</strong> ${i.time} · <strong>Cost:</strong> ${i.cost}</li>
+              <li><strong>Purpose:</strong> ${i.purpose}</li>
+              <li><strong>Impact:</strong> ${i.impact}</li>
+            </ul>
+          </div>
+          <div class="card-actions">
+            <button class="btn-sm" onclick="openIdeaModal('${i.id}')">Xem hướng dẫn</button>
+          </div>
+        </article>
+      `,
+              )
+              .join("")
+          : `<p style="color:var(--cream-muted);">Không có ý tưởng khớp bộ lọc hiện tại.</p>`;
+      }
+
+      function openIdeaModal(id) {
+        const item = IDEAS.find((x) => x.id === id);
+        if (!item) return;
+        document.getElementById("modalTitle").textContent = item.title;
+        document.getElementById("modalBody").innerHTML = `
+        <p><strong>Material:</strong> ${item.material} (${item.difficulty})</p>
+        <p><strong>Waste Materials:</strong> ${item.waste}</p>
+        <p><strong>Required Materials:</strong> ${item.required}</p>
+        <p><strong>Estimated Time &amp; Cost:</strong> ${item.time} · ${item.cost}</p>
+        <p style="margin-top:12px;"><strong>Step-by-step Instructions:</strong></p>
+        <ol style="margin:8px 0 14px 20px;">${item.steps.map((s) => `<li>${s}</li>`).join("")}</ol>
+        <p><strong>Environmental Impact:</strong> ${item.impact}</p>
+      `;
+        document.getElementById("modalBackdrop").classList.add("open");
+      }
+
+      function renderOpps() {
+        const scope = document.getElementById("filterOppScope").value;
+        const status = document.getElementById("filterOppStatus").value;
+        const list = OPPORTUNITIES.filter(
+          (o) =>
+            (scope === "ALL" || o.scope === scope) &&
+            (status === "ALL" || o.status === status),
+        );
+        document.getElementById("oppGrid").innerHTML = list
+          .map((o) => {
+            const isSaved = savedOpps.has(o.name);
+            return `
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span>${o.scope} · ${o.organizer}</span>
+                <span class="badge ${o.status === "Open" ? "open" : ""}">${o.status}</span>
+              </div>
+              <h3 style="margin-top:10px;">${o.name}</h3>
+              <ul class="meta-list" style="margin-top:10px;">
+                <li><strong>Eligibility:</strong> ${o.eligibility}</li>
+                <li><strong>Prize:</strong> ${o.prize}</li>
+                <li><strong>Deadline:</strong> ${o.deadline}</li>
+                <li><strong>Documents:</strong> ${o.docs}</li>
+              </ul>
+            </div>
+            <div class="card-actions">
+              <button class="btn-sm ${isSaved ? "saved" : ""}" onclick="toggleSaveOpp('${o.name.replace(/'/g, "\\'")}')">
+                ${isSaved ? "Đã lưu" : "Save Competition"}
+              </button>
+            </div>
+          </article>
+        `;
+          })
+          .join("");
+      }
+
+      function toggleSaveOpp(name) {
+        if (savedOpps.has(name)) savedOpps.delete(name);
+        else savedOpps.add(name);
+        updateSavedUI();
+        renderOpps();
+      }
+
+      function renderModels() {
+        document.getElementById("modelsGrid").innerHTML = MODELS.map(
+          (m) => `
+        <article class="card">
+          <h3>${m.title}</h3>
+          <p style="font-size:13px; color:var(--cream-muted);">${m.desc}</p>
+        </article>
+      `,
+        ).join("");
+      }
+
+      function renderProjects() {
+        document.getElementById("projectsGrid").innerHTML = PROJECTS.map(
+          (p) => `
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <span>Starter Kit</span>
+              <span class="badge">Quy mô: ${p.scale}</span>
+            </div>
+            <h3 style="margin-top:10px;">${p.name}</h3>
+            <p style="font-size:13px; color:var(--cream-muted); margin-top:8px;">${p.desc}</p>
+            <ul class="meta-list" style="margin-top:12px;">
+              ${p.starter.map((s) => `<li>• ${s}</li>`).join("")}
+            </ul>
+          </div>
+        </article>
+      `,
+        ).join("");
+      }
+
+      function renderKnowledge(activeKey = "circular") {
+        const tabs = document.getElementById("knowledgeTabs");
+        tabs.innerHTML = KNOWLEDGE.map(
+          (k) =>
+            `<button class="tab-btn ${k.key === activeKey ? "active" : ""}" data-k="${k.key}">${k.title.split(" (")[0]}</button>`,
+        ).join("");
+        tabs
+          .querySelectorAll(".tab-btn")
+          .forEach((b) =>
+            b.addEventListener("click", () => renderKnowledge(b.dataset.k)),
+          );
+
+        const item = KNOWLEDGE.find((k) => k.key === activeKey) || KNOWLEDGE[0];
+        document.getElementById("knowledgeBox").innerHTML = `
+        <h3>${item.title}</h3>
+        <p>${item.body}</p>
+        <ul>${item.points.map((pt) => `<li>${pt}</li>`).join("")}</ul>
+      `;
+      }
+
+      function calcProfit() {
+        const price = Number(document.getElementById("calcPrice").value) || 0;
+        const qty = Number(document.getElementById("calcQty").value) || 0;
+        const fixedCost =
+          Number(document.getElementById("calcFixed").value) || 0;
+        const varCost = Number(document.getElementById("calcVar").value) || 0;
+
+        const rev = price * qty;
+        const totalCost = fixedCost + varCost * qty;
+        const profit = rev - totalCost;
+        const margin = rev > 0 ? ((profit / rev) * 100).toFixed(1) : "0.0";
+        const unitContrib = price - varCost;
+        const breakEven =
+          unitContrib > 0 ? Math.ceil(fixedCost / unitContrib) : null;
+
+        const fmt = (n) => n.toLocaleString("vi-VN") + "đ";
+        document.getElementById("kpiRev").textContent = fmt(rev);
+        document.getElementById("kpiCost").textContent = fmt(totalCost);
+        document.getElementById("kpiProfit").textContent = fmt(profit);
+        document.getElementById("kpiMargin").textContent = margin + "%";
+        document.getElementById("kpiBreakEven").textContent = breakEven
+          ? `Điểm hòa vốn ước tính: ${breakEven} sản phẩm (với chi phí cố định ${fmt(fixedCost)}).`
+          : "Giá bán chưa vượt chi phí biến đổi/sản phẩm — cần tối ưu giá hoặc chi phí.";
+      }
+
+      // Event bindings
+      [
+        "filterMaterial",
+        "filterDifficulty",
+        "filterPurpose",
+        "searchIdea",
+      ].forEach((id) => {
+        document.getElementById(id).addEventListener("input", renderIdeas);
+        document.getElementById(id).addEventListener("change", renderIdeas);
+      });
+      ["filterOppScope", "filterOppStatus"].forEach((id) => {
+        document.getElementById(id).addEventListener("change", renderOpps);
+      });
+      ["calcPrice", "calcQty", "calcFixed", "calcVar"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", calcProfit);
+      });
+
+      document.getElementById("openSavedBtn").addEventListener("click", () => {
+        const list = Array.from(savedOpps);
+        document.getElementById("modalTitle").textContent = "Cuộc thi đã lưu";
+        document.getElementById("modalBody").innerHTML = list.length
+          ? `<ul style="margin-left:20px;">${list.map((n) => `<li>${n}</li>`).join("")}</ul>`
+          : `<p style="color:var(--cream-muted);">Bạn chưa lưu cuộc thi nào. Nhấn "Save Competition" ở mục Green Opportunities.</p>`;
+        document.getElementById("modalBackdrop").classList.add("open");
+      });
+
+      document.getElementById("closeModalBtn").addEventListener("click", () => {
+        document.getElementById("modalBackdrop").classList.remove("open");
+      });
+      document
+        .getElementById("modalBackdrop")
+        .addEventListener("click", (e) => {
+          if (e.target.id === "modalBackdrop")
+            e.currentTarget.classList.remove("open");
+        });
+
+      let bottles = 120,
+        paper = 48,
+        items = 34,
+        earned = 2400000;
+      document.getElementById("addImpactBtn").addEventListener("click", () => {
+        bottles += 5;
+        paper += 2;
+        items += 1;
+        earned += 150000;
+        document.getElementById("impBottles").textContent = bottles;
+        document.getElementById("impPaper").textContent = paper;
+        document.getElementById("impItems").textContent = items;
+        document.getElementById("impEarned").textContent =
+          (earned / 1000000).toFixed(1) + "M";
+      });
+
+      // Init
+      renderFinderChips();
+      renderIdeas();
+      renderOpps();
+      renderModels();
+      renderProjects();
+      renderKnowledge();
+      calcProfit();
+      updateSavedUI();
+    </script>
+  </body>
+</html>

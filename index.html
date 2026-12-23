@@ -1,629 +1,1068 @@
 <!doctype html>
-<html lang="vi">
+<html lang="vi" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Welcome to KaBoard</title>
+    <title>Welcome to KaJa — Digital Ecosystem</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Cormorant Garamond, Playfair Display, Lora -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
       rel="stylesheet"
     />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              parchment: "#f4e6cf",
+              sand: "#ebd8b9",
+              bronze: "#6e4313",
+              charcoal: "#4a3c2f",
+              terracotta: "#b5805d",
+              "terracotta-dark": "#9a6642",
+            },
+            fontFamily: {
+              serif: [
+                '"Playfair Display"',
+                '"Cormorant Garamond"',
+                "Georgia",
+                "serif",
+              ],
+              editorial: ['"Cormorant Garamond"', "Georgia", "serif"],
+              body: ['"Lora"', "Georgia", "serif"],
+            },
+          },
+        },
+      };
+    </script>
+
     <style>
-      :root {
-        --bg-cream: #fcf9f2;
-        --text-brown: #5e4b3e;
-        --text-muted: #7a685b;
-        --btn-brown: #9c7a56;
-        --btn-brown-hover: #876645;
-        --text-white: #fdfbf7;
-        --card-border: #d9cbb8;
-      }
-
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-
       body {
-        min-height: 100vh;
-        background-color: var(--bg-cream);
-        color: var(--text-brown);
-        font-family: "Playfair Display", "Cormorant Garamond", Georgia, serif;
-        position: relative;
+        background-color: #f4e6cf;
+        color: #4a3c2f;
+        font-family: "Lora", Georgia, serif;
         overflow-x: hidden;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        padding: 60px 24px;
+        background-image:
+          radial-gradient(
+            circle at 12% 18%,
+            rgba(235, 216, 185, 0.7) 0%,
+            transparent 45%
+          ),
+          radial-gradient(
+            circle at 88% 82%,
+            rgba(235, 216, 185, 0.65) 0%,
+            transparent 42%
+          );
       }
 
-      /* Lớp họa tiết màu nước ở viền */
-      .watercolor-bg {
-        position: fixed;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        pointer-events: none;
-        z-index: 0;
-        overflow: hidden;
+      .fine-border {
+        border-color: rgba(110, 67, 19, 0.22);
       }
 
-      .watercolor-bg svg {
-        width: 100%;
-        height: 100%;
-        display: block;
+      .dashed-border {
+        border: 1px dashed rgba(110, 67, 19, 0.34);
       }
 
-      /* Nút VI/EN góc trên bên phải */
-      .lang-btn {
-        position: fixed;
-        top: 32px;
-        right: 36px;
-        z-index: 10;
-        background-color: var(--btn-brown);
-        color: var(--text-white);
-        border: none;
-        border-radius: 0;
-        padding: 12px 34px;
-        font-family: inherit;
-        font-size: 16px;
-        font-weight: 500;
-        letter-spacing: 0.08em;
-        cursor: pointer;
-        transition:
-          background-color 0.25s ease,
-          transform 0.2s ease;
+      .live-card {
+        background-color: rgba(255, 250, 240, 0.48);
+        border: 1px solid rgba(110, 67, 19, 0.28);
+        transition: all 0.32s cubic-bezier(0.25, 0.46, 0.45, 0.94);
       }
 
-      .lang-btn:hover {
-        background-color: var(--btn-brown-hover);
-        transform: translateY(-1px);
+      .live-card:hover {
+        background-color: rgba(255, 252, 245, 0.82);
+        border-color: rgba(110, 67, 19, 0.62);
+        transform: translateY(-4px);
+        box-shadow: 0 14px 32px -12px rgba(110, 67, 19, 0.2);
       }
 
-      /* Khu vực nội dung chính giữa */
-      .hero {
-        position: relative;
-        z-index: 2;
-        text-align: center;
-        max-width: 780px;
-        width: 100%;
-        margin-top: 20px;
+      .coming-card {
+        background-color: rgba(235, 216, 185, 0.35);
+        border: 1px dashed rgba(110, 67, 19, 0.32);
+        transition: all 0.28s ease;
       }
 
-      h1 {
-        font-family: "Cormorant Garamond", Georgia, serif;
-        font-size: clamp(3.2rem, 7.5vw, 5.6rem);
-        font-weight: 400;
-        line-height: 0.96;
-        letter-spacing: -0.02em;
-        color: var(--text-brown);
-        text-transform: uppercase;
-        margin-bottom: 28px;
-      }
-
-      /* Nhóm 3 nút xếp dọc */
-      .btn-stack {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 14px;
-      }
-
-      .cta-btn {
-        display: inline-block;
-        text-decoration: none;
-        background-color: var(--btn-brown);
-        color: var(--text-white);
-        border: none;
-        border-radius: 0;
-        padding: 15px 30px;
-        width: min(360px, 100%);
-        font-family: inherit;
-        font-size: 18px;
-        font-weight: 400;
-        line-height: 1.38;
-        letter-spacing: 0.02em;
-        cursor: pointer;
-        transition:
-          background-color 0.25s ease,
-          transform 0.2s ease;
-      }
-
-      .cta-btn:hover {
-        background-color: var(--btn-brown-hover);
-        transform: translateY(-2px);
-      }
-
-      .cta-btn.outline {
-        background-color: rgba(252, 249, 242, 0.92);
-        color: var(--text-brown);
-        border: 1.5px solid var(--btn-brown);
-      }
-
-      .cta-btn.outline:hover {
-        background-color: var(--btn-brown);
-        color: var(--text-white);
-      }
-
-      /* Bảng mở rộng: Chuẩn bị & Chọn nơi du học */
-      .options-panel,
-      .prep-panel {
-        display: none;
-        margin-top: 28px;
-        animation: fadeUp 0.35s ease forwards;
-      }
-
-      .options-panel.open,
-      .prep-panel.open {
-        display: block;
-      }
-
-      @keyframes fadeUp {
-        from {
-          opacity: 0;
-          transform: translateY(12px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      .options-grid {
-        display: flex;
-        justify-content: center;
-        gap: 20px;
-        flex-wrap: wrap;
-      }
-
-      .option-card {
-        text-decoration: none;
-        background-color: rgba(252, 249, 242, 0.92);
-        border: 1.5px solid var(--btn-brown);
-        color: var(--text-brown);
-        width: 245px;
-        padding: 22px 20px;
-        text-align: center;
-        transition:
-          background-color 0.25s ease,
-          color 0.25s ease,
-          transform 0.2s ease;
-      }
-
-      .option-card:hover {
-        background-color: var(--btn-brown);
-        color: var(--text-white);
+      .coming-card:hover {
+        background-color: rgba(235, 216, 185, 0.68);
+        border-style: solid;
+        border-color: rgba(181, 128, 93, 0.7);
         transform: translateY(-3px);
       }
 
-      .option-title {
-        font-size: 21px;
-        font-weight: 500;
-        margin-bottom: 6px;
+      .btn-bronze {
+        background-color: #6e4313;
+        color: #f4e6cf;
+        transition: all 0.25s ease;
       }
 
-      .option-sub {
-        font-size: 14px;
-        opacity: 0.85;
-        line-height: 1.4;
+      .btn-bronze:hover {
+        background-color: #54320c;
+        transform: translateY(-1px);
+        box-shadow: 0 8px 20px -6px rgba(110, 67, 19, 0.35);
       }
 
-      /* Chi tiết những gì cần chuẩn bị */
-      .prep-card {
-        background-color: rgba(252, 249, 242, 0.95);
-        border: 1.5px solid var(--btn-brown);
-        padding: 28px 26px;
-        text-align: left;
+      .btn-outline-bronze {
+        background-color: transparent;
+        color: #6e4313;
+        border: 1px solid rgba(110, 67, 19, 0.48);
+        transition: all 0.25s ease;
       }
 
-      .prep-title {
-        font-family: "Cormorant Garamond", Georgia, serif;
-        font-size: 28px;
-        font-weight: 600;
-        text-align: center;
-        margin-bottom: 20px;
-        color: var(--text-brown);
+      .btn-outline-bronze:hover {
+        background-color: rgba(110, 67, 19, 0.08);
+        border-color: #6e4313;
       }
 
-      .prep-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 18px;
+      .hairline-divider {
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(110, 67, 19, 0.32),
+          transparent
+        );
       }
 
-      .prep-item {
-        border: 1px solid var(--card-border);
-        padding: 16px 18px;
-        background-color: #fffdf9;
-      }
-
-      .prep-item h3 {
-        font-size: 16.5px;
-        font-weight: 600;
-        color: var(--text-brown);
-        margin-bottom: 8px;
-      }
-
-      .prep-item ul {
-        padding-left: 18px;
-        font-size: 14px;
-        line-height: 1.6;
-        color: var(--text-muted);
-      }
-
-      .prep-item li {
-        margin-bottom: 4px;
-      }
-
-      .back-link {
-        margin-top: 18px;
-        background: transparent;
-        border: none;
-        color: var(--text-brown);
-        font-family: inherit;
-        font-size: 14px;
-        text-decoration: underline;
-        text-underline-offset: 4px;
-        cursor: pointer;
-        opacity: 0.8;
-      }
-
-      .back-link:hover {
-        opacity: 1;
-      }
-
-      @media (max-width: 640px) {
-        .lang-btn {
-          top: 18px;
-          right: 18px;
-          padding: 9px 22px;
-          font-size: 14px;
+      @keyframes modalFade {
+        from {
+          opacity: 0;
+          transform: translateY(10px) scale(0.98);
         }
-
-        .cta-btn {
-          font-size: 16px;
-          padding: 14px 22px;
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
         }
+      }
 
-        .prep-grid {
-          grid-template-columns: 1fr;
-        }
+      .modal-content {
+        animation: modalFade 0.25s ease-out forwards;
       }
     </style>
   </head>
-  <body>
-    <!-- Nền màu nước pastel SVG -->
-    <div class="watercolor-bg" aria-hidden="true">
-      <svg viewBox="0 0 1440 810" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <filter id="watercolor" x="-20%" y="-20%" width="140%" height="140%">
-            <feTurbulence
-              type="fractalNoise"
-              baseFrequency="0.015"
-              numOctaves="4"
-              seed="7"
-              result="noise"
-            />
-            <feDisplacementMap
-              in="SourceGraphic"
-              in2="noise"
-              scale="28"
-              xChannelSelector="R"
-              yChannelSelector="G"
-              result="displaced"
-            />
-            <feGaussianBlur in="displaced" stdDeviation="2.2" />
-          </filter>
-        </defs>
-
-        <g filter="url(#watercolor)" style="mix-blend-mode: multiply">
-          <path
-            d="M-60,-40 C160,-60 360,-20 345,55 C330,130 160,210 20,215 C-110,220 -90,50 -60,-40 Z"
-            fill="#ecc892"
-            opacity="0.82"
-          />
-          <path
-            d="M-40,100 C95,90 250,210 265,375 C280,530 175,605 20,600 C-95,595 -100,260 -40,100 Z"
-            fill="#f2c4d6"
-            opacity="0.85"
-          />
-          <path
-            d="M-70,55 C20,25 170,65 180,145 C190,225 60,260 -65,240 Z"
-            fill="#da9c7e"
-            opacity="0.72"
-          />
-          <path
-            d="M605,-30 C645,45 620,175 640,245 C695,235 775,90 795,-30 Z"
-            fill="#b8baa9"
-            opacity="0.8"
-          />
-          <path
-            d="M780,-50 C960,-60 1280,-60 1330,45 C1375,150 1200,255 1030,225 C860,195 755,95 780,-50 Z"
-            fill="#f1c5d7"
-            opacity="0.85"
-          />
-          <path
-            d="M1245,105 C1355,65 1480,115 1495,280 C1505,405 1410,435 1335,345 C1260,255 1200,145 1245,105 Z"
-            fill="#ecc892"
-            opacity="0.8"
-          />
-          <path
-            d="M1285,-35 C1400,-40 1490,20 1495,180 C1450,245 1315,240 1255,155 C1205,85 1220,-25 1285,-35 Z"
-            fill="#db9e82"
-            opacity="0.72"
-          />
-        </g>
-      </svg>
-    </div>
-
-    <!-- Nút chuyển ngôn ngữ -->
-    <button
-      type="button"
-      class="lang-btn"
-      id="langToggle"
-      aria-label="Switch language"
+  <body class="antialiased selection:bg-terracotta/30 selection:text-bronze">
+    <!-- ==================== 1. MINIMALIST TOP NAVIGATION ==================== -->
+    <header
+      class="sticky top-0 z-40 w-full bg-parchment/90 backdrop-blur-md border-b fine-border"
     >
-      VI/EN
-    </button>
-
-    <!-- Nội dung chính -->
-    <main class="hero">
-      <h1>
-        WELCOME TO<br />
-        KABOARD
-      </h1>
-
-      <div class="btn-stack">
-        <!-- Nút 1 (trên cùng): Cuộc thi kiếm certificate -->
-        <a href="competition.html" class="cta-btn outline" id="compBtn">
-          Một số cuộc thi kiếm certificate<br />
-          làm đẹp hồ sơ
+      <div
+        class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between"
+      >
+        <!-- Wordmark -->
+        <a href="#ecosystem" class="flex items-center gap-2.5 group">
+          <span
+            class="w-7 h-7 rounded-sm bg-terracotta text-parchment flex items-center justify-center font-serif text-sm font-semibold tracking-tight transition-transform duration-300 group-hover:rotate-3"
+          >
+            K
+          </span>
+          <span
+            class="font-serif text-2xl sm:text-3xl text-bronze tracking-wide font-medium"
+            >KaJa</span
+          >
         </a>
 
-        <!-- Nút 2 (giữa): Những gì cần chuẩn bị -->
-        <button
-          type="button"
-          class="cta-btn outline"
-          id="prepBtn"
-          aria-expanded="false"
+        <!-- Desktop Links -->
+        <nav
+          class="hidden md:flex items-center gap-8 text-[12px] uppercase tracking-[0.2em] text-charcoal/85"
         >
-          Những gì cần chuẩn bị<br />
-          trước khi đi du học
-        </button>
+          <a href="#ecosystem" class="hover:text-bronze transition-colors"
+            >Ecosystem</a
+          >
+          <a href="#live-now" class="hover:text-bronze transition-colors"
+            >Live Now</a
+          >
+          <a href="#coming-soon" class="hover:text-bronze transition-colors"
+            >Coming Soon</a
+          >
+          <a href="#about" class="hover:text-bronze transition-colors">About</a>
+        </nav>
 
-        <!-- Nút 3 (dưới cùng): Chọn nơi muốn du học tới -->
+        <!-- Mobile Menu Toggle -->
         <button
-          type="button"
-          class="cta-btn"
-          id="chooseBtn"
-          aria-expanded="false"
+          id="menuBtn"
+          onclick="toggleMobileMenu()"
+          class="md:hidden p-2 rounded border fine-border text-bronze hover:bg-sand/60"
+          aria-label="Toggle Menu"
         >
-          Chọn nơi bạn<br />
-          muốn du học tới
+          <svg
+            class="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
+            />
+          </svg>
         </button>
       </div>
 
-      <!-- Panel chi tiết: Những gì cần chuẩn bị -->
-      <div class="prep-panel" id="prepPanel">
-        <div class="prep-card">
-          <h2 class="prep-title" id="prepHeading">
-            Checklist chuẩn bị trước khi đi du học
+      <!-- Mobile Dropdown -->
+      <div
+        id="mobileMenu"
+        class="hidden md:hidden bg-parchment border-b fine-border px-6 py-4 space-y-3 text-xs uppercase tracking-[0.2em] text-charcoal"
+      >
+        <a
+          href="#ecosystem"
+          onclick="toggleMobileMenu()"
+          class="block py-1.5 hover:text-bronze"
+          >Ecosystem</a
+        >
+        <a
+          href="#live-now"
+          onclick="toggleMobileMenu()"
+          class="block py-1.5 hover:text-bronze"
+          >Live Now</a
+        >
+        <a
+          href="#coming-soon"
+          onclick="toggleMobileMenu()"
+          class="block py-1.5 hover:text-bronze"
+          >Coming Soon</a
+        >
+        <a
+          href="#about"
+          onclick="toggleMobileMenu()"
+          class="block py-1.5 hover:text-bronze"
+          >About</a
+        >
+      </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION (SPLIT LAYOUT) ==================== -->
+    <section
+      id="ecosystem"
+      class="relative py-14 sm:py-20 lg:py-24 overflow-hidden"
+    >
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div
+          class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center"
+        >
+          <!-- Left Side: Editorial Typography -->
+          <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+            <div
+              class="inline-flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-terracotta-dark font-medium"
+            >
+              <span
+                class="hidden sm:inline-block w-8 h-px bg-terracotta/60"
+              ></span>
+              Digital Ecosystem
+              <span class="sm:hidden w-8 h-px bg-terracotta/60"></span>
+            </div>
+
+            <h1
+              class="font-serif text-5xl sm:text-6xl lg:text-[4.25rem] font-medium text-bronze leading-[1.08] tracking-tight"
+            >
+              Welcome to KaJa
+            </h1>
+
+            <p
+              class="font-editorial text-2xl sm:text-3xl font-semibold text-bronze/90 leading-snug max-w-xl mx-auto lg:mx-0"
+            >
+              Hệ sinh thái số của những ý tưởng, tri thức và lối sống bền vững.
+            </p>
+
+            <p
+              class="text-[15px] sm:text-base text-charcoal leading-relaxed max-w-xl mx-auto lg:mx-0"
+            >
+              KaJa là không gian số kết nối
+              <strong class="font-medium text-bronze"
+                >7 nền tảng chuyên biệt</strong
+              >
+              — từ kinh tế tuần hoàn, cơ hội học thuật, kinh doanh, sức khỏe đến
+              du lịch, ẩm thực và động lực học tập — giúp bạn học hỏi, sáng tạo
+              và phát triển trọn vẹn mỗi ngày.
+            </p>
+
+            <!-- Buttons -->
+            <div
+              class="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4"
+            >
+              <a
+                href="#live-now"
+                class="btn-bronze w-full sm:w-auto px-7 py-3.5 rounded-sm text-xs uppercase tracking-[0.2em] font-medium text-center"
+              >
+                Khám phá nền tảng đang mở
+              </a>
+              <a
+                href="#coming-soon"
+                class="btn-outline-bronze w-full sm:w-auto px-7 py-3.5 rounded-sm text-xs uppercase tracking-[0.2em] font-medium text-center"
+              >
+                Xem lộ trình Coming Soon
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Side: Delicate Fine-Line Botanical Orchid Branch SVG -->
+          <div class="lg:col-span-5 flex items-center justify-center">
+            <svg
+              class="w-full max-w-[380px] sm:max-w-[430px] h-auto"
+              viewBox="0 0 420 500"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-label="Botanical Orchid Sketch"
+            >
+              <g
+                stroke="#b5805d"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <!-- Grounded Leaves -->
+                <path
+                  d="M210 435 C175 412, 120 400, 62 418 C110 426, 162 434, 210 435Z"
+                  fill="#f4e6cf"
+                  stroke-width="1.35"
+                />
+                <path
+                  d="M210 435 C168 395, 118 358, 72 342 C108 378, 156 410, 210 435Z"
+                  fill="#f4e6cf"
+                  stroke-width="1.35"
+                />
+                <path
+                  d="M210 435 C252 406, 308 398, 365 415 C315 426, 260 434, 210 435Z"
+                  fill="#f4e6cf"
+                  stroke-width="1.35"
+                />
+                <path
+                  d="M210 435 C248 396, 294 358, 342 332 C304 374, 258 408, 210 435Z"
+                  fill="#f4e6cf"
+                  stroke-width="1.35"
+                />
+                <!-- Leaf veins -->
+                <path
+                  d="M195 430 Q140 415 80 418"
+                  stroke="#9a6642"
+                  stroke-width="0.65"
+                  opacity="0.7"
+                />
+                <path
+                  d="M196 426 Q142 384 90 356"
+                  stroke="#9a6642"
+                  stroke-width="0.65"
+                  opacity="0.7"
+                />
+                <path
+                  d="M225 430 Q282 414 345 416"
+                  stroke="#9a6642"
+                  stroke-width="0.65"
+                  opacity="0.7"
+                />
+                <path
+                  d="M224 426 Q275 384 322 346"
+                  stroke="#9a6642"
+                  stroke-width="0.65"
+                  opacity="0.7"
+                />
+
+                <!-- Main graceful orchid stem -->
+                <path
+                  d="M210 435 C208 372, 224 308, 258 242 C282 195, 294 142, 274 88"
+                  stroke="#9a6642"
+                  stroke-width="1.8"
+                />
+                <path
+                  d="M254 248 C222 232, 192 222, 162 224"
+                  stroke="#9a6642"
+                  stroke-width="1.1"
+                />
+                <path
+                  d="M268 188 C295 178, 318 176, 336 184"
+                  stroke="#9a6642"
+                  stroke-width="1.1"
+                />
+                <path
+                  d="M242 292 C268 296, 294 304, 312 316"
+                  stroke="#9a6642"
+                  stroke-width="1.1"
+                />
+
+                <!-- Orchid Blossom 1 (Top Crown) -->
+                <g transform="translate(270, 88) scale(0.95)">
+                  <path
+                    d="M0 0 C-18 -26, -12 -52, 8 -54 C24 -52, 28 -24, 0 0Z"
+                    fill="#f4e6cf"
+                    stroke-width="1.3"
+                  />
+                  <path
+                    d="M0 0 C-26 -14, -52 -4, -50 18 C-48 34, -22 32, 0 0Z"
+                    fill="#f4e6cf"
+                    stroke-width="1.3"
+                  />
+                  <path
+                    d="M0 0 C26 -14, 52 -4, 50 18 C48 34, 22 32, 0 0Z"
+                    fill="#f4e6cf"
+                    stroke-width="1.3"
+                  />
+                  <path
+                    d="M0 0 C-24 12, -32 40, -14 48 C2 52, 14 28, 0 0Z"
+                    fill="#f4e6cf"
+                    stroke-width="1.3"
+                  />
+                  <path
+                    d="M0 0 C24 12, 32 40, 14 48 C-2 52, -14 28, 0 0Z"
+                    fill="#f4e6cf"
+                    stroke-width="1.3"
+                  />
+                  <!-- Delicate lip -->
+                  <path
+                    d="M0 2 C-10 10, -8 24, 0 28 C8 24, 10 10, 0 2Z"
+                    fill="#ebd8b9"
+                    stroke="#9a6642"
+                    stroke-width="1.1"
+                  />
+                  <circle cx="0" cy="4" r="3" fill="#b5805d" />
+                  <!-- Fine hatching -->
+                  <path
+                    d="M2 -12 L6 -36 M-12 4 L-32 10 M12 4 L32 10"
+                    stroke="#9a6642"
+                    stroke-width="0.6"
+                    opacity="0.65"
+                  />
+                </g>
+
+                <!-- Orchid Blossom 2 (Upper Left) -->
+                <g transform="translate(202, 152) rotate(-18) scale(0.92)">
+                  <path
+                    d="M0 0 C-18 -26, -12 -52, 8 -54 C24 -52, 28 -24, 0 0Z"
+                    fill="#f4e6cf"
+                    stroke-width="1.3"
+                  />
+                  <path
+                    d="M0 0 C-26 -14, -52 -4, -50 18 C-48 34, -22 32, 0 0Z"
+                    fill="#f4e6cf"
+                    stroke-width="1.3"
+                  />
+                  <path
+                    d="M0 0 C26 -14, 52 -4, 50 18 C48 34, 22 32, 0 0Z"
+                    fill="#f4e6cf"
+                    stroke-width="1.3"
+                  />
+                  <path
+                    d="M0 0 C-24 12, -32 40, -14 48 C2 52, 14 28, 0 0Z"
+                    fill="#f4e6cf"
+                    stroke-width="1.3"
+                  />
+                  <path
+                    d="M0 0 C24 12, 32 40, 14 48 C-2 52, -14 28, 0 0Z"
+                    fill="#f4e6cf"
+                    stroke-width="1.3"
+                  />
+                  <path
+                    d="M0 2 C-9 10, -7 22, 0 26 C7 22, 9 10, 0 2Z"
+                    fill="#ebd8b9"
+                    stroke="#9a6642"
+                    stroke-width="1.1"
+                  />
+                  <circle cx="0" cy="4" r="3" fill="#b5805d" />
+                  <path
+                    d="M-12 4 L-32 10 M12 4 L32 10 M0 -10 L4 -32"
+                    stroke="#9a6642"
+                    stroke-width="0.6"
+                    opacity="0.6"
+                  />
+                </g>
+
+                <!-- Orchid Blossom 3 (Mid Right) -->
+                <g transform="translate(328, 192) rotate(22) scale(0.82)">
+                  <path
+                    d="M0 0 C-18 -26, -12 -52, 8 -54 C24 -52, 28 -24, 0 0Z"
+                    fill="#f4e6cf"
+                    stroke-width="1.3"
+                  />
+                  <path
+                    d="M0 0 C-26 -14, -52 -4, -50 18 C-48 34, -22 32, 0 0Z"
+                    fill="#f4e6cf"
+                    stroke-width="1.3"
+                  />
+                  <path
+                    d="M0 0 C26 -14, 52 -4, 50 18 C48 34, 22 32, 0 0Z"
+                    fill="#f4e6cf"
+                    stroke-width="1.3"
+                  />
+                  <path
+                    d="M0 0 C-24 12, -32 40, -14 48 C2 52, 14 28, 0 0Z"
+                    fill="#f4e6cf"
+                    stroke-width="1.3"
+                  />
+                  <path
+                    d="M0 0 C24 12, 32 40, 14 48 C-2 52, -14 28, 0 0Z"
+                    fill="#f4e6cf"
+                    stroke-width="1.3"
+                  />
+                  <path
+                    d="M0 2 C-9 10, -7 22, 0 26 C7 22, 9 10, 0 2Z"
+                    fill="#ebd8b9"
+                    stroke="#9a6642"
+                    stroke-width="1.1"
+                  />
+                  <circle cx="0" cy="4" r="3" fill="#b5805d" />
+                </g>
+
+                <!-- Orchid Blossom 4 (Main Center Left) -->
+                <g transform="translate(152, 232) rotate(-12) scale(1.04)">
+                  <path
+                    d="M0 0 C-18 -26, -12 -52, 8 -54 C24 -52, 28 -24, 0 0Z"
+                    fill="#f4e6cf"
+                    stroke-width="1.3"
+                  />
+                  <path
+                    d="M0 0 C-26 -14, -52 -4, -50 18 C-48 34, -22 32, 0 0Z"
+                    fill="#f4e6cf"
+                    stroke-width="1.3"
+                  />
+                  <path
+                    d="M0 0 C26 -14, 52 -4, 50 18 C48 34, 22 32, 0 0Z"
+                    fill="#f4e6cf"
+                    stroke-width="1.3"
+                  />
+                  <path
+                    d="M0 0 C-24 12, -32 40, -14 48 C2 52, 14 28, 0 0Z"
+                    fill="#f4e6cf"
+                    stroke-width="1.3"
+                  />
+                  <path
+                    d="M0 0 C24 12, 32 40, 14 48 C-2 52, -14 28, 0 0Z"
+                    fill="#f4e6cf"
+                    stroke-width="1.3"
+                  />
+                  <path
+                    d="M0 2 C-10 10, -8 24, 0 28 C8 24, 10 10, 0 2Z"
+                    fill="#ebd8b9"
+                    stroke="#9a6642"
+                    stroke-width="1.1"
+                  />
+                  <circle cx="0" cy="4" r="3.2" fill="#b5805d" />
+                  <path
+                    d="M2 -12 L6 -36 M-12 4 L-34 10 M12 4 L34 10 M-8 16 L-12 36 M8 16 L12 36"
+                    stroke="#9a6642"
+                    stroke-width="0.6"
+                    opacity="0.65"
+                  />
+                </g>
+
+                <!-- Orchid Blossom 5 (Lower Right) -->
+                <g transform="translate(304, 304) rotate(14) scale(0.86)">
+                  <path
+                    d="M0 0 C-18 -26, -12 -52, 8 -54 C24 -52, 28 -24, 0 0Z"
+                    fill="#f4e6cf"
+                    stroke-width="1.3"
+                  />
+                  <path
+                    d="M0 0 C-26 -14, -52 -4, -50 18 C-48 34, -22 32, 0 0Z"
+                    fill="#f4e6cf"
+                    stroke-width="1.3"
+                  />
+                  <path
+                    d="M0 0 C26 -14, 52 -4, 50 18 C48 34, 22 32, 0 0Z"
+                    fill="#f4e6cf"
+                    stroke-width="1.3"
+                  />
+                  <path
+                    d="M0 0 C-24 12, -32 40, -14 48 C2 52, 14 28, 0 0Z"
+                    fill="#f4e6cf"
+                    stroke-width="1.3"
+                  />
+                  <path
+                    d="M0 0 C24 12, 32 40, 14 48 C-2 52, -14 28, 0 0Z"
+                    fill="#f4e6cf"
+                    stroke-width="1.3"
+                  />
+                  <path
+                    d="M0 2 C-9 10, -7 22, 0 26 C7 22, 9 10, 0 2Z"
+                    fill="#ebd8b9"
+                    stroke="#9a6642"
+                    stroke-width="1.1"
+                  />
+                  <circle cx="0" cy="4" r="3" fill="#b5805d" />
+                </g>
+
+                <!-- Tiny buds -->
+                <ellipse
+                  cx="268"
+                  cy="36"
+                  rx="6"
+                  ry="9"
+                  transform="rotate(-12 268 36)"
+                  fill="#ebd8b9"
+                  stroke="#9a6642"
+                  stroke-width="1"
+                />
+                <ellipse
+                  cx="348"
+                  cy="148"
+                  rx="5"
+                  ry="7.5"
+                  transform="rotate(28 348 148)"
+                  fill="#ebd8b9"
+                  stroke="#9a6642"
+                  stroke-width="1"
+                />
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="hairline-divider"></div>
+    </div>
+
+    <!-- ==================== 3. LIVE NOW SECTION ==================== -->
+    <section id="live-now" class="py-16 sm:py-22">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span
+            class="text-[11px] uppercase tracking-[0.28em] text-terracotta-dark font-medium"
+            >Available Platforms</span
+          >
+          <h2 class="font-serif text-4xl sm:text-5xl text-bronze mt-2">
+            Live Now
           </h2>
-          <div class="prep-grid" id="prepGrid"></div>
-          <div style="text-align: center">
-            <button type="button" class="back-link" id="closePrepBtn">
-              Đóng
-            </button>
+          <p class="text-sm text-charcoal/85 mt-3">
+            Hai nền tảng đầu tiên trong hệ sinh thái KaJa đã chính thức mở cửa.
+            Nhấn vào từng thẻ để truy cập ngay.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+          <!-- Card 1: KaReen -->
+          <a
+            href="Kareen.html"
+            class="live-card rounded-md p-8 sm:p-10 flex flex-col justify-between group"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-4 mb-5">
+                <span
+                  class="text-[11px] uppercase tracking-[0.2em] text-terracotta-dark"
+                  >Environmental &amp; Circular Economy</span
+                >
+                <span
+                  class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-bronze text-parchment text-[10px] font-semibold uppercase tracking-[0.18em]"
+                >
+                  <span
+                    class="w-1.5 h-1.5 rounded-full bg-parchment animate-pulse"
+                  ></span>
+                  LIVE
+                </span>
+              </div>
+
+              <h3
+                class="font-serif text-3xl sm:text-4xl text-bronze mb-3 group-hover:text-terracotta-dark transition-colors"
+              >
+                KaReen
+              </h3>
+
+              <p
+                class="text-sm sm:text-[15px] text-charcoal leading-relaxed mb-8"
+              >
+                Upcycling, cuộc thi môi trường, mô hình kiếm tiền từ rác thải
+                &amp; dự án xanh.
+              </p>
+            </div>
+
+            <div
+              class="pt-5 border-t fine-border flex items-center justify-between text-xs uppercase tracking-[0.2em] text-bronze font-medium"
+            >
+              <span>Mở KaReen</span>
+              <span
+                class="transition-transform duration-300 group-hover:translate-x-1.5"
+                >→</span
+              >
+            </div>
+          </a>
+
+          <!-- Card 2: KaBoard -->
+          <a
+            href="KaBoard.html"
+            class="live-card rounded-md p-8 sm:p-10 flex flex-col justify-between group"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-4 mb-5">
+                <span
+                  class="text-[11px] uppercase tracking-[0.2em] text-terracotta-dark"
+                  >Opportunities Hub</span
+                >
+                <span
+                  class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-bronze text-parchment text-[10px] font-semibold uppercase tracking-[0.18em]"
+                >
+                  <span
+                    class="w-1.5 h-1.5 rounded-full bg-parchment animate-pulse"
+                  ></span>
+                  LIVE
+                </span>
+              </div>
+
+              <h3
+                class="font-serif text-3xl sm:text-4xl text-bronze mb-3 group-hover:text-terracotta-dark transition-colors"
+              >
+                KaBoard
+              </h3>
+
+              <p
+                class="text-sm sm:text-[15px] text-charcoal leading-relaxed mb-8"
+              >
+                Tổng hợp học bổng, khóa học, cuộc thi và cơ hội phát triển bản
+                thân.
+              </p>
+            </div>
+
+            <div
+              class="pt-5 border-t fine-border flex items-center justify-between text-xs uppercase tracking-[0.2em] text-bronze font-medium"
+            >
+              <span>Mở KaBoard</span>
+              <span
+                class="transition-transform duration-300 group-hover:translate-x-1.5"
+                >→</span
+              >
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. COMING SOON SECTION ==================== -->
+    <section
+      id="coming-soon"
+      class="py-16 sm:py-22 bg-sand/30 border-y fine-border"
+    >
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span
+            class="text-[11px] uppercase tracking-[0.28em] text-terracotta-dark font-medium"
+            >Roadmap</span
+          >
+          <h2 class="font-serif text-4xl sm:text-5xl text-bronze mt-2">
+            Coming Soon
+          </h2>
+          <p class="text-sm text-charcoal/85 mt-3">
+            Những mảnh ghép tiếp theo đang được ấp ủ và hoàn thiện. Nhấn vào
+            từng ô để xem giới thiệu sơ bộ.
+          </p>
+        </div>
+
+        <!-- 5-Card Responsive Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- 1. KaNiXis -->
+          <button
+            onclick="
+              openPreview(
+                'KaNiXis',
+                'Business',
+                'Không gian kiến thức kinh doanh, khởi nghiệp trẻ, tư duy tài chính và chiến lược vận hành dự án thực tế cho học sinh & sinh viên.',
+              )
+            "
+            class="coming-card text-left rounded-md p-7 flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span
+                  class="text-[10px] uppercase tracking-[0.2em] text-charcoal/70"
+                  >Business</span
+                >
+                <span
+                  class="px-2.5 py-0.5 rounded-full border border-terracotta text-terracotta-dark text-[10px] uppercase tracking-[0.16em]"
+                  >Coming Soon</span
+                >
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl text-bronze mb-2">
+                KaNiXis
+              </h3>
+              <p class="text-xs sm:text-sm text-charcoal/85 leading-relaxed">
+                Khởi nghiệp, mô hình kinh doanh &amp; tư duy tài chính ứng dụng.
+              </p>
+            </div>
+            <span
+              class="mt-6 text-[11px] uppercase tracking-[0.18em] text-terracotta-dark"
+              >Xem giới thiệu →</span
+            >
+          </button>
+
+          <!-- 2. KaHeal -->
+          <button
+            onclick="
+              openPreview(
+                'KaHeal',
+                'Health',
+                'Góc chăm sóc sức khỏe thể chất và tinh thần: giấc ngủ, dinh dưỡng cân bằng, quản lý căng thẳng và thói quen sống lành mạnh.',
+              )
+            "
+            class="coming-card text-left rounded-md p-7 flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span
+                  class="text-[10px] uppercase tracking-[0.2em] text-charcoal/70"
+                  >Health</span
+                >
+                <span
+                  class="px-2.5 py-0.5 rounded-full border border-terracotta text-terracotta-dark text-[10px] uppercase tracking-[0.16em]"
+                  >Coming Soon</span
+                >
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl text-bronze mb-2">
+                KaHeal
+              </h3>
+              <p class="text-xs sm:text-sm text-charcoal/85 leading-relaxed">
+                Sức khỏe tinh thần, thói quen lành mạnh &amp; cân bằng cuộc
+                sống.
+              </p>
+            </div>
+            <span
+              class="mt-6 text-[11px] uppercase tracking-[0.18em] text-terracotta-dark"
+              >Xem giới thiệu →</span
+            >
+          </button>
+
+          <!-- 3. KaChaling -->
+          <button
+            onclick="
+              openPreview(
+                'KaChaling',
+                'Traveling',
+                'Cẩm nang xê dịch tiết kiệm, lịch trình khám phá văn hóa địa phương và trải nghiệm du lịch bền vững dành cho giới trẻ.',
+              )
+            "
+            class="coming-card text-left rounded-md p-7 flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span
+                  class="text-[10px] uppercase tracking-[0.2em] text-charcoal/70"
+                  >Traveling</span
+                >
+                <span
+                  class="px-2.5 py-0.5 rounded-full border border-terracotta text-terracotta-dark text-[10px] uppercase tracking-[0.16em]"
+                  >Coming Soon</span
+                >
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl text-bronze mb-2">
+                KaChaling
+              </h3>
+              <p class="text-xs sm:text-sm text-charcoal/85 leading-relaxed">
+                Cẩm nang du lịch, khám phá văn hóa &amp; trải nghiệm bền vững.
+              </p>
+            </div>
+            <span
+              class="mt-6 text-[11px] uppercase tracking-[0.18em] text-terracotta-dark"
+              >Xem giới thiệu →</span
+            >
+          </button>
+
+          <!-- 4. KaE-tie -->
+          <button
+            onclick="
+              openPreview(
+                'KaE-tie',
+                'Cooking / Baking',
+                'Bộ sưu tập công thức nấu ăn, làm bánh dễ làm tại nhà, tối ưu nguyên liệu và giảm lãng phí thực phẩm mỗi ngày.',
+              )
+            "
+            class="coming-card text-left rounded-md p-7 flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span
+                  class="text-[10px] uppercase tracking-[0.2em] text-charcoal/70"
+                  >Cooking / Baking</span
+                >
+                <span
+                  class="px-2.5 py-0.5 rounded-full border border-terracotta text-terracotta-dark text-[10px] uppercase tracking-[0.16em]"
+                  >Coming Soon</span
+                >
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl text-bronze mb-2">
+                KaE-tie
+              </h3>
+              <p class="text-xs sm:text-sm text-charcoal/85 leading-relaxed">
+                Công thức nấu ăn, làm bánh &amp; ẩm thực hạn chế lãng phí.
+              </p>
+            </div>
+            <span
+              class="mt-6 text-[11px] uppercase tracking-[0.18em] text-terracotta-dark"
+              >Xem giới thiệu →</span
+            >
+          </button>
+
+          <!-- 5. KaMoTiv -->
+          <button
+            onclick="
+              openPreview(
+                'KaMoTiv',
+                'Motivation & Studying Tips',
+                'Phương pháp học tập hiệu quả, quản lý thời gian, mẹo ôn thi và nguồn cảm hứng duy trì kỷ luật mỗi ngày.',
+              )
+            "
+            class="coming-card text-left rounded-md p-7 flex flex-col justify-between sm:col-span-2 lg:col-span-1"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span
+                  class="text-[10px] uppercase tracking-[0.2em] text-charcoal/70"
+                  >Motivation &amp; Studying Tips</span
+                >
+                <span
+                  class="px-2.5 py-0.5 rounded-full border border-terracotta text-terracotta-dark text-[10px] uppercase tracking-[0.16em]"
+                  >Coming Soon</span
+                >
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl text-bronze mb-2">
+                KaMoTiv
+              </h3>
+              <p class="text-xs sm:text-sm text-charcoal/85 leading-relaxed">
+                Động lực học tập, phương pháp ghi nhớ &amp; kỹ năng quản lý thời
+                gian.
+              </p>
+            </div>
+            <span
+              class="mt-6 text-[11px] uppercase tracking-[0.18em] text-terracotta-dark"
+              >Xem giới thiệu →</span
+            >
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. EDITORIAL FOOTER ==================== -->
+    <footer id="about" class="py-16 sm:py-20 bg-parchment">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div
+          class="flex flex-col md:flex-row items-center md:items-start justify-between gap-10"
+        >
+          <!-- Monogram Square inspired by reference card's terracotta block -->
+          <div
+            class="flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left"
+          >
+            <div
+              class="w-24 h-24 rounded-sm bg-terracotta flex items-center justify-center shadow-sm shrink-0"
+            >
+              <div
+                class="w-16 h-16 border border-parchment/60 flex items-center justify-center"
+              >
+                <span
+                  class="font-serif text-3xl text-parchment font-medium tracking-wider"
+                  >KJ</span
+                >
+              </div>
+            </div>
+
+            <div class="space-y-1.5 text-sm text-bronze/90">
+              <p class="font-editorial text-xl font-semibold text-bronze">
+                KaJa Digital Ecosystem
+              </p>
+              <p class="text-charcoal/85">
+                Kết nối 7 nền tảng tri thức, sáng tạo và lối sống bền vững.
+              </p>
+              <p class="pt-1 text-xs sm:text-sm text-terracotta-dark">
+                Email: hello@kaja-ecosystem.org
+              </p>
+            </div>
+          </div>
+
+          <!-- Quick Footer Links -->
+          <div
+            class="flex flex-col items-center md:items-end space-y-2 text-xs uppercase tracking-[0.2em] text-charcoal/80"
+          >
+            <a href="Kareen.html" class="hover:text-bronze transition-colors"
+              >KaReen</a
+            >
+            <a href="KaBoard.html" class="hover:text-bronze transition-colors"
+              >KaBoard</a
+            >
+            <a href="#coming-soon" class="hover:text-bronze transition-colors"
+              >Coming Soon Roadmap</a
+            >
           </div>
         </div>
+
+        <div class="hairline-divider my-10"></div>
+
+        <p class="text-center text-xs tracking-[0.14em] text-charcoal/75">
+          © 2026 KaJa Digital Ecosystem. All rights reserved.
+        </p>
       </div>
+    </footer>
 
-      <!-- Panel chọn ngắn hạn / dài hạn -->
-      <div class="options-panel" id="optionsPanel">
-        <div class="options-grid">
-          <a href="short.html" class="option-card">
-            <div class="option-title" id="shortTitle">Du học ngắn hạn</div>
-            <div class="option-sub" id="shortSub">
-              Trại hè, trao đổi, khóa ngắn hạn
-            </div>
-          </a>
+    <!-- ==================== PREVIEW MODAL FOR COMING SOON ==================== -->
+    <div
+      id="previewModal"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/45 backdrop-blur-sm p-4"
+    >
+      <div
+        class="modal-content bg-parchment border border-bronze/35 rounded-md max-w-md w-full p-8 relative shadow-2xl"
+      >
+        <button
+          onclick="closePreview()"
+          class="absolute top-4 right-4 w-8 h-8 rounded-full border fine-border text-bronze hover:bg-sand flex items-center justify-center text-sm"
+          aria-label="Đóng"
+        >
+          ✕
+        </button>
 
-          <a href="long.html" class="option-card">
-            <div class="option-title" id="longTitle">Du học dài hạn</div>
-            <div class="option-sub" id="longSub">
-              THPT, đại học, sau đại học
-            </div>
-          </a>
-        </div>
+        <span
+          id="modalCategory"
+          class="text-[10px] uppercase tracking-[0.24em] text-terracotta-dark font-medium"
+          >Category</span
+        >
+        <h3 id="modalTitle" class="font-serif text-4xl text-bronze mt-1 mb-3">
+          Title
+        </h3>
+        <span
+          class="inline-block px-3 py-1 rounded-full bg-sand border border-terracotta/50 text-terracotta-dark text-[10px] uppercase tracking-[0.18em] font-medium mb-4"
+        >
+          Đang phát triển • Coming Soon
+        </span>
 
-        <button type="button" class="back-link" id="backBtn">Đóng</button>
+        <p id="modalDesc" class="text-sm text-charcoal leading-relaxed mb-6">
+          Description
+        </p>
+
+        <button
+          onclick="closePreview()"
+          class="btn-bronze w-full py-3 rounded-sm text-xs uppercase tracking-[0.2em]"
+        >
+          Đóng
+        </button>
       </div>
-    </main>
+    </div>
 
+    <!-- ==================== JAVASCRIPT ==================== -->
     <script>
-      const translations = {
-        vi: {
-          htmlLang: "vi",
-          compBtn: "Một số cuộc thi kiếm certificate<br />làm đẹp hồ sơ",
-          prepBtn: "Những gì cần chuẩn bị<br />trước khi đi du học",
-          chooseBtn: "Chọn nơi bạn<br />muốn du học tới",
-          shortTitle: "Du học ngắn hạn",
-          shortSub: "Trại hè, trao đổi, khóa ngắn hạn",
-          longTitle: "Du học dài hạn",
-          longSub: "THPT, đại học, sau đại học",
-          backBtn: "Đóng",
-          prepHeading: "Checklist chuẩn bị trước khi đi du học",
-          prepItems: [
-            {
-              title: "1. Hồ sơ học thuật & Ngoại ngữ",
-              list: [
-                "Bảng điểm / học bạ 2–3 năm gần nhất (dịch thuật công chứng tiếng Anh nếu nộp nước ngoài).",
-                "Chứng chỉ ngoại ngữ: IELTS / TOEFL / Duolingo (hoặc JLPT, TOPIK tùy quốc gia).",
-                "Bằng cấp, giấy khen, chứng nhận cuộc thi (certificate) liên quan đến ngành học.",
-              ],
-            },
-            {
-              title: "2. Bài luận, CV & Thư giới thiệu",
-              list: [
-                "CV / Hồ sơ hoạt động ngoại khóa, dự án cá nhân và vị trí lãnh đạo.",
-                "Bài luận cá nhân (Personal Statement / Motivation Letter) rõ mục tiêu học tập.",
-                "1–2 thư giới thiệu từ giáo viên hoặc người hướng dẫn hiểu rõ năng lực của bạn.",
-              ],
-            },
-            {
-              title: "3. Giấy tờ pháp lý & Tài chính",
-              list: [
-                "Hộ chiếu còn hạn tối thiểu 6 tháng trở lên & giấy khai sinh.",
-                "Hồ sơ chứng minh tài chính gia đình (nếu xin học bổng need-based hoặc làm visa).",
-                "Thư mời nhập học / học bổng, đơn xin visa và bảo hiểm y tế quốc tế.",
-              ],
-            },
-            {
-              title: "4. Sức khỏe, Hành trang & Kỹ năng",
-              list: [
-                "Khám sức khỏe, sổ tiêm chủng và chuẩn bị thuốc cơ bản cá nhân.",
-                "Tìm hiểu văn hóa, luật pháp, ký túc xá / host family và phương tiện đi lại.",
-                "Rèn kỹ năng tự lập: quản lý tài chính cá nhân, nấu ăn cơ bản và làm việc nhóm.",
-              ],
-            },
-          ],
-        },
-        en: {
-          htmlLang: "en",
-          compBtn: "Competitions for Certificates<br />to Boost Your Profile",
-          prepBtn: "What to Prepare<br />Before Studying Abroad",
-          chooseBtn: "Choose where you<br />want to study abroad",
-          shortTitle: "Short-term",
-          shortSub: "Summer camps, exchange, short courses",
-          longTitle: "Long-term",
-          longSub: "High school, bachelor's, graduate",
-          backBtn: "Close",
-          prepHeading: "Pre-Departure Study Abroad Checklist",
-          prepItems: [
-            {
-              title: "1. Academics & Language",
-              list: [
-                "Official transcripts for the past 2–3 years (certified English translation if required).",
-                "Language tests: IELTS / TOEFL / Duolingo (or JLPT, TOPIK depending on destination).",
-                "Awards, honors, and certificates relevant to your intended major.",
-              ],
-            },
-            {
-              title: "2. Essays, CV & Recommendations",
-              list: [
-                "CV / resume highlighting extracurriculars, personal projects, and leadership.",
-                "Personal Statement / Motivation Letter with clear academic goals.",
-                "1–2 recommendation letters from teachers or mentors who know your work well.",
-              ],
-            },
-            {
-              title: "3. Legal Documents & Finances",
-              list: [
-                "Passport valid for at least 6 months & birth certificate.",
-                "Financial documentation (for need-based aid or student visa requirements).",
-                "Acceptance / scholarship letter, visa application, and international health insurance.",
-              ],
-            },
-            {
-              title: "4. Health, Packing & Life Skills",
-              list: [
-                "Health check-up, vaccination records, and essential personal medications.",
-                "Research local culture, rules, housing / host family, and public transit.",
-                "Build independence: budgeting, basic cooking, and cross-cultural teamwork.",
-              ],
-            },
-          ],
-        },
-      };
-
-      let currentLang = "vi";
-
-      const langToggle = document.getElementById("langToggle");
-      const compBtn = document.getElementById("compBtn");
-      const prepBtn = document.getElementById("prepBtn");
-      const chooseBtn = document.getElementById("chooseBtn");
-      const prepPanel = document.getElementById("prepPanel");
-      const prepHeading = document.getElementById("prepHeading");
-      const prepGrid = document.getElementById("prepGrid");
-      const closePrepBtn = document.getElementById("closePrepBtn");
-      const optionsPanel = document.getElementById("optionsPanel");
-      const shortTitle = document.getElementById("shortTitle");
-      const shortSub = document.getElementById("shortSub");
-      const longTitle = document.getElementById("longTitle");
-      const longSub = document.getElementById("longSub");
-      const backBtn = document.getElementById("backBtn");
-
-      function renderPrepItems(lang) {
-        const items = translations[lang].prepItems;
-        prepGrid.innerHTML = items
-          .map(
-            (item) => `
-          <div class="prep-item">
-            <h3>${item.title}</h3>
-            <ul>
-              ${item.list.map((li) => `<li>${li}</li>`).join("")}
-            </ul>
-          </div>
-        `,
-          )
-          .join("");
+      function toggleMobileMenu() {
+        const menu = document.getElementById("mobileMenu");
+        menu.classList.toggle("hidden");
       }
 
-      function setLanguage(lang) {
-        currentLang = lang;
-        const t = translations[lang];
-        document.documentElement.lang = t.htmlLang;
-        compBtn.innerHTML = t.compBtn;
-        prepBtn.innerHTML = t.prepBtn;
-        chooseBtn.innerHTML = t.chooseBtn;
-        shortTitle.textContent = t.shortTitle;
-        shortSub.textContent = t.shortSub;
-        longTitle.textContent = t.longTitle;
-        longSub.textContent = t.longSub;
-        backBtn.textContent = t.backBtn;
-        closePrepBtn.textContent = t.backBtn;
-        prepHeading.textContent = t.prepHeading;
-        renderPrepItems(lang);
+      function openPreview(title, category, description) {
+        document.getElementById("modalTitle").textContent = title;
+        document.getElementById("modalCategory").textContent = category;
+        document.getElementById("modalDesc").textContent = description;
+        const modal = document.getElementById("previewModal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
       }
 
-      langToggle.addEventListener("click", () => {
-        setLanguage(currentLang === "vi" ? "en" : "vi");
-      });
+      function closePreview() {
+        const modal = document.getElementById("previewModal");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
 
-      prepBtn.addEventListener("click", () => {
-        const isOpen = prepPanel.classList.toggle("open");
-        prepBtn.setAttribute("aria-expanded", String(isOpen));
-        if (isOpen) {
-          optionsPanel.classList.remove("open");
-          chooseBtn.setAttribute("aria-expanded", "false");
+      // Close modal when clicking outside the dialog
+      document.getElementById("previewModal").addEventListener("click", (e) => {
+        if (e.target.id === "previewModal") {
+          closePreview();
         }
       });
-
-      closePrepBtn.addEventListener("click", () => {
-        prepPanel.classList.remove("open");
-        prepBtn.setAttribute("aria-expanded", "false");
-      });
-
-      chooseBtn.addEventListener("click", () => {
-        const isOpen = optionsPanel.classList.toggle("open");
-        chooseBtn.setAttribute("aria-expanded", String(isOpen));
-        if (isOpen) {
-          prepPanel.classList.remove("open");
-          prepBtn.setAttribute("aria-expanded", "false");
-        }
-      });
-
-      backBtn.addEventListener("click", () => {
-        optionsPanel.classList.remove("open");
-        chooseBtn.setAttribute("aria-expanded", "false");
-      });
-
-      // Khởi tạo nội dung chuẩn bị
-      renderPrepItems(currentLang);
     </script>
   </body>
 </html>
