@@ -1,0 +1,2378 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KaMoTiv — Learn Together. Grow Together.</title>
+    <!-- Google Fonts: Fredoka (chunky rounded headings) & Nunito (friendly body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              blush: "#FADCD9",
+              blushDeep: "#F8D4D2",
+              mint: "#E2F0F1",
+              mintDark: "#C5E2E5",
+              butter: "#FFF4B8",
+              butterDark: "#F7E17F",
+              cream: "#FFFDF5",
+              roseSoft: "#F4B6C2",
+              roseDark: "#E68A9E",
+              cocoa: "#4A2C2A",
+              slateHeading: "#4E546E",
+              slateBody: "#3D3B40",
+            },
+            fontFamily: {
+              display: ['"Fredoka"', "sans-serif"],
+              body: ['"Nunito"', "sans-serif"],
+            },
+            boxShadow: {
+              kawaii:
+                "0 8px 24px -6px rgba(74, 44, 42, 0.08), 0 2px 6px -1px rgba(74, 44, 42, 0.04)",
+              kawaiiLg:
+                "0 14px 32px -8px rgba(74, 44, 42, 0.12), 0 4px 10px -2px rgba(74, 44, 42, 0.05)",
+              pill: "0 4px 0 0 rgba(74, 44, 42, 0.12)",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        font-family: "Nunito", sans-serif;
+        color: #3d3b40;
+        background-color: #fffdf5;
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      .font-display {
+        font-family: "Fredoka", sans-serif;
+        color: #4e546e;
+      }
+
+      /* Cozy Blush Sky with subtle polka-dot sparkles */
+      .sky-bg {
+        background-color: #fadcd9;
+        background-image:
+          radial-gradient(
+            circle at 12% 18%,
+            rgba(255, 255, 255, 0.85) 3px,
+            transparent 3.5px
+          ),
+          radial-gradient(
+            circle at 28% 42%,
+            rgba(255, 255, 255, 0.7) 2px,
+            transparent 2.5px
+          ),
+          radial-gradient(
+            circle at 46% 14%,
+            rgba(255, 255, 255, 0.9) 3.5px,
+            transparent 4px
+          ),
+          radial-gradient(
+            circle at 67% 32%,
+            rgba(255, 255, 255, 0.75) 2.5px,
+            transparent 3px
+          ),
+          radial-gradient(
+            circle at 84% 20%,
+            rgba(255, 255, 255, 0.85) 3px,
+            transparent 3.5px
+          ),
+          radial-gradient(
+            circle at 92% 48%,
+            rgba(255, 255, 255, 0.65) 2px,
+            transparent 2.5px
+          ),
+          radial-gradient(
+            circle at 18% 66%,
+            rgba(255, 255, 255, 0.8) 2.5px,
+            transparent 3px
+          ),
+          radial-gradient(
+            circle at 75% 60%,
+            rgba(255, 255, 255, 0.7) 3px,
+            transparent 3.5px
+          ),
+          linear-gradient(180deg, #f8d4d2 0%, #fadcd9 60%, #fce7e5 100%);
+      }
+
+      /* Gentle floating animation for mascots */
+      @keyframes floatSlow {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-6px);
+        }
+      }
+      .animate-float {
+        animation: floatSlow 4.5s ease-in-out infinite;
+      }
+      .animate-float-delayed {
+        animation: floatSlow 5.2s ease-in-out 1s infinite;
+      }
+
+      /* Cute stationery stamp style */
+      .letter-card {
+        background-color: #fffdf5;
+        background-image: repeating-linear-gradient(
+          transparent,
+          transparent 29px,
+          rgba(244, 182, 194, 0.28) 30px
+        );
+        border: 2px solid #f4b6c2;
+      }
+      .stamp {
+        border: 2px dashed #4a2c2a;
+        background: #fff4b8;
+        transform: rotate(6deg);
+      }
+
+      /* Custom subtle scrollbar */
+      ::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #fce7e5;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #f4b6c2;
+        border-radius: 9999px;
+        border: 2px solid #fce7e5;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #e68a9e;
+      }
+
+      /* Modal fade & pop */
+      .modal-backdrop {
+        backdrop-filter: blur(4px);
+      }
+      @keyframes popIn {
+        from {
+          opacity: 0;
+          transform: scale(0.94) translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+      .animate-pop {
+        animation: popIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+    </style>
+  </head>
+  <body
+    class="min-h-screen flex flex-col selection:bg-butter selection:text-cocoa"
+  >
+    <!-- ==================== STICKY NAVBAR ==================== -->
+    <header
+      class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b-2 border-blush shadow-sm"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-20">
+          <!-- Logo -->
+          <a href="#home" class="flex items-center gap-3 group">
+            <div
+              class="w-11 h-11 rounded-2xl bg-mint border-2 border-cocoa flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform"
+            >
+              <!-- Mini Bunny Cloud SVG Icon -->
+              <svg
+                viewBox="0 0 48 48"
+                class="w-8 h-8"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M16 22C14 14 15 9 18 9C21 9 22 14 22 20"
+                  fill="#FFFFFF"
+                  stroke="#4A2C2A"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M26 20C26 14 27 9 30 9C33 9 34 14 32 22"
+                  fill="#FFFFFF"
+                  stroke="#4A2C2A"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+                <ellipse
+                  cx="24"
+                  cy="28"
+                  rx="12"
+                  ry="9"
+                  fill="#FFFFFF"
+                  stroke="#4A2C2A"
+                  stroke-width="2.5"
+                />
+                <circle cx="19" cy="27" r="1.5" fill="#4A2C2A" />
+                <circle cx="29" cy="27" r="1.5" fill="#4A2C2A" />
+                <circle cx="16.5" cy="30" r="2" fill="#F4B6C2" />
+                <circle cx="31.5" cy="30" r="2" fill="#F4B6C2" />
+                <path
+                  d="M22 30.5C23 32 25 32 26 30.5"
+                  stroke="#4A2C2A"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <div class="leading-tight">
+              <span
+                class="font-display font-bold text-2xl text-slateHeading tracking-wide block"
+                >KaMoTiv</span
+              >
+              <span
+                class="text-[10px] sm:text-[11px] font-bold tracking-[0.16em] text-roseDark uppercase block"
+                >Learn together. Grow together.</span
+              >
+            </div>
+          </a>
+
+          <!-- Desktop Nav -->
+          <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+            <a
+              href="#home"
+              class="px-4 py-2 rounded-full text-sm font-bold text-slateHeading hover:bg-blush/60 transition-colors"
+              >Home</a
+            >
+            <a
+              href="#motivation"
+              class="px-4 py-2 rounded-full text-sm font-bold text-slateHeading hover:bg-blush/60 transition-colors"
+              >Study Motivation</a
+            >
+            <a
+              href="#letters"
+              class="px-4 py-2 rounded-full text-sm font-bold text-slateHeading hover:bg-blush/60 transition-colors"
+              >Letters</a
+            >
+            <a
+              href="#tips"
+              class="px-4 py-2 rounded-full text-sm font-bold text-slateHeading hover:bg-blush/60 transition-colors"
+              >Study Tips</a
+            >
+            <a
+              href="#skills"
+              class="px-4 py-2 rounded-full text-sm font-bold text-slateHeading hover:bg-blush/60 transition-colors"
+              >Study Skills</a
+            >
+            <button
+              onclick="openNoteModal()"
+              class="ml-2 px-5 py-2.5 rounded-full bg-butter hover:bg-butterDark text-cocoa font-display font-semibold text-sm border-2 border-cocoa shadow-pill active:translate-y-0.5 transition-all"
+            >
+              + Write Note
+            </button>
+          </nav>
+
+          <!-- Mobile Hamburger -->
+          <button
+            id="mobileMenuBtn"
+            aria-label="Toggle Menu"
+            class="md:hidden p-2.5 rounded-2xl bg-blush/60 border-2 border-cocoa/20 text-cocoa"
+          >
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M4 6h16M4 12h16M4 18h16"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Nav Drawer -->
+      <div
+        id="mobileMenu"
+        class="hidden md:hidden bg-cream border-t-2 border-blush px-4 pb-5 pt-2 space-y-2"
+      >
+        <a
+          href="#home"
+          class="block px-4 py-2.5 rounded-2xl font-bold text-slateHeading hover:bg-blush/50"
+          >Home</a
+        >
+        <a
+          href="#motivation"
+          class="block px-4 py-2.5 rounded-2xl font-bold text-slateHeading hover:bg-blush/50"
+          >Study Motivation</a
+        >
+        <a
+          href="#letters"
+          class="block px-4 py-2.5 rounded-2xl font-bold text-slateHeading hover:bg-blush/50"
+          >Letters to Students</a
+        >
+        <a
+          href="#tips"
+          class="block px-4 py-2.5 rounded-2xl font-bold text-slateHeading hover:bg-blush/50"
+          >Study Tips</a
+        >
+        <a
+          href="#skills"
+          class="block px-4 py-2.5 rounded-2xl font-bold text-slateHeading hover:bg-blush/50"
+          >Study Skills</a
+        >
+        <button
+          onclick="
+            openNoteModal();
+            toggleMobileMenu();
+          "
+          class="w-full mt-2 px-5 py-3 rounded-full bg-butter text-cocoa font-display font-semibold border-2 border-cocoa"
+        >
+          + Write your own note
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section
+      id="home"
+      class="sky-bg relative pt-12 pb-28 sm:pt-16 sm:pb-36 lg:pb-44 overflow-hidden"
+    >
+      <!-- Decorative wispy cloud strips -->
+      <div
+        class="hidden sm:block absolute top-14 left-[8%] w-48 h-8 bg-white/50 rounded-full blur-[1px]"
+      ></div>
+      <div
+        class="hidden sm:block absolute top-28 right-[12%] w-64 h-10 bg-white/45 rounded-full blur-[1px]"
+      ></div>
+      <div
+        class="hidden sm:block absolute top-52 left-[22%] w-40 h-7 bg-white/40 rounded-full blur-[1px]"
+      ></div>
+
+      <!-- Cute Ice Cream Cone Mascot (Top Right, matching reference) -->
+      <div
+        class="hidden md:block absolute top-10 right-8 lg:right-16 animate-float-delayed z-10 pointer-events-none select-none"
+      >
+        <svg
+          viewBox="0 0 110 150"
+          class="w-24 h-32 lg:w-28 lg:h-36 drop-shadow-sm"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <!-- Cone -->
+          <path
+            d="M32 82 L55 140 L78 82 Z"
+            fill="#D9B39C"
+            stroke="#4A2C2A"
+            stroke-width="3"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M39 98 L67 98 M44 112 L64 112 M49 125 L59 125"
+            stroke="#4A2C2A"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+          <!-- Chick Scoop (bottom scoop) -->
+          <circle
+            cx="55"
+            cy="70"
+            r="24"
+            fill="#FFF4B8"
+            stroke="#4A2C2A"
+            stroke-width="3"
+          />
+          <circle cx="46" cy="68" r="2" fill="#4A2C2A" />
+          <circle cx="64" cy="68" r="2" fill="#4A2C2A" />
+          <polygon
+            points="55,71 51,76 59,76"
+            fill="#F4A261"
+            stroke="#4A2C2A"
+            stroke-width="1.5"
+            stroke-linejoin="round"
+          />
+          <circle cx="40" cy="73" r="4" fill="#F4B6C2" opacity="0.7" />
+          <circle cx="70" cy="73" r="4" fill="#F4B6C2" opacity="0.7" />
+          <!-- Bunny Scoop (top scoop) -->
+          <path
+            d="M40 30 C35 12 42 5 47 16 L49 26"
+            fill="#FFFFFF"
+            stroke="#4A2C2A"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+          <path
+            d="M61 26 L63 16 C68 5 75 12 70 30"
+            fill="#FFFFFF"
+            stroke="#4A2C2A"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+          <circle
+            cx="55"
+            cy="40"
+            r="20"
+            fill="#FFFFFF"
+            stroke="#4A2C2A"
+            stroke-width="3"
+          />
+          <circle cx="47" cy="39" r="2" fill="#4A2C2A" />
+          <circle cx="63" cy="39" r="2" fill="#4A2C2A" />
+          <ellipse cx="55" cy="43" rx="3" ry="2" fill="#F4B6C2" />
+          <circle cx="41" cy="44" r="3.5" fill="#F4B6C2" opacity="0.7" />
+          <circle cx="69" cy="44" r="3.5" fill="#F4B6C2" opacity="0.7" />
+        </svg>
+      </div>
+
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center relative z-20">
+        <div
+          class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border-2 border-roseSoft text-cocoa text-xs sm:text-sm font-bold mb-6 shadow-sm"
+        >
+          <span>✨</span> A space made by students, for students
+        </div>
+
+        <h1
+          class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl text-slateHeading tracking-tight leading-tight drop-shadow-sm"
+        >
+          Your journey, your pace.
+        </h1>
+
+        <p
+          class="mt-5 text-base sm:text-xl text-slateBody font-semibold max-w-2xl mx-auto leading-relaxed"
+        >
+          A little progress every day adds up to big results. Find your
+          motivation, discover new ways to learn, and grow with other students.
+        </p>
+
+        <!-- Mission Box -->
+        <div
+          class="mt-8 max-w-3xl mx-auto bg-cream/90 backdrop-blur-sm rounded-3xl p-6 sm:p-8 border-2 border-white shadow-kawaii"
+        >
+          <p
+            class="text-xs font-extrabold uppercase tracking-[0.18em] text-roseDark mb-2"
+          >
+            Our Mission
+          </p>
+          <p
+            class="text-sm sm:text-base text-slateBody font-semibold leading-relaxed"
+          >
+            "A student-powered platform where learners inspire one another,
+            exchange effective study strategies, and discover useful educational
+            resources to achieve their academic goals."
+          </p>
+          <!-- Core Values Pills -->
+          <div class="mt-5 flex flex-wrap justify-center gap-2.5">
+            <span
+              class="px-4 py-1.5 rounded-full bg-mint border-2 border-mintDark text-slateHeading font-display font-semibold text-sm"
+              >🌸 Community</span
+            >
+            <span
+              class="px-4 py-1.5 rounded-full bg-butter border-2 border-butterDark text-slateHeading font-display font-semibold text-sm"
+              >🌱 Growth</span
+            >
+            <span
+              class="px-4 py-1.5 rounded-full bg-blush border-2 border-roseSoft text-slateHeading font-display font-semibold text-sm"
+              >💡 Inspiration</span
+            >
+            <span
+              class="px-4 py-1.5 rounded-full bg-white border-2 border-blush text-slateHeading font-display font-semibold text-sm"
+              >🌍 Accessibility</span
+            >
+          </div>
+        </div>
+
+        <!-- Two Prominent Action Cards -->
+        <div class="mt-10 grid sm:grid-cols-2 gap-5 max-w-3xl mx-auto">
+          <a
+            href="#motivation"
+            class="group bg-cream rounded-3xl p-6 border-2 border-cocoa/15 shadow-kawaii hover:shadow-kawaiiLg hover:-translate-y-1 transition-all text-left flex items-center gap-4"
+          >
+            <div
+              class="w-16 h-16 shrink-0 rounded-2xl bg-blush border-2 border-cocoa flex items-center justify-center text-3xl group-hover:scale-105 transition-transform"
+            >
+              💌
+            </div>
+            <div>
+              <h3
+                class="font-display font-bold text-xl text-slateHeading group-hover:text-roseDark transition-colors"
+              >
+                Study Motivation
+              </h3>
+              <p class="text-sm text-slateBody/90 font-semibold mt-0.5">
+                Share your thoughts. Inspire someone.
+              </p>
+              <span
+                class="inline-block mt-2 text-xs font-extrabold uppercase tracking-wider text-roseDark"
+                >Community Wall →</span
+              >
+            </div>
+          </a>
+
+          <a
+            href="#tips"
+            class="group bg-cream rounded-3xl p-6 border-2 border-cocoa/15 shadow-kawaii hover:shadow-kawaiiLg hover:-translate-y-1 transition-all text-left flex items-center gap-4"
+          >
+            <div
+              class="w-16 h-16 shrink-0 rounded-2xl bg-mint border-2 border-cocoa flex items-center justify-center text-3xl group-hover:scale-105 transition-transform"
+            >
+              📚
+            </div>
+            <div>
+              <h3
+                class="font-display font-bold text-xl text-slateHeading group-hover:text-teal-700 transition-colors"
+              >
+                Study Tips
+              </h3>
+              <p class="text-sm text-slateBody/90 font-semibold mt-0.5">
+                Explore strategies and resources.
+              </p>
+              <span
+                class="inline-block mt-2 text-xs font-extrabold uppercase tracking-wider text-teal-700"
+                >Knowledge Hub →</span
+              >
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Bottom Fluffy Cloud Waves -->
+      <div
+        class="absolute bottom-0 left-0 right-0 pointer-events-none select-none z-10"
+      >
+        <svg
+          viewBox="0 0 1440 160"
+          class="w-full h-24 sm:h-36 block"
+          preserveAspectRatio="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M0,96 C80,60 160,110 240,84 C320,58 400,40 490,78 C580,116 660,54 760,72 C860,90 950,36 1050,68 C1150,100 1260,52 1360,80 C1400,92 1420,98 1440,102 L1440,160 L0,160 Z"
+            fill="#FFFDF5"
+          />
+        </svg>
+      </div>
+
+      <!-- Bottom-Left Cute Bunny & Chick peeking over a mint-blue cloud (matching reference image!) -->
+      <div
+        class="hidden sm:block absolute bottom-0 left-2 md:left-6 lg:left-14 z-20 pointer-events-none select-none animate-float"
+      >
+        <svg
+          viewBox="0 0 300 200"
+          class="w-48 md:w-60 lg:w-72 h-auto"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <!-- Bunny ears -->
+          <path
+            d="M58 95 C42 40 52 16 68 20 C84 24 88 60 86 92"
+            fill="#FFFFFF"
+            stroke="#4A2C2A"
+            stroke-width="4.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M112 90 C118 42 132 16 146 22 C160 28 156 64 140 96"
+            fill="#FFFFFF"
+            stroke="#4A2C2A"
+            stroke-width="4.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <!-- Bunny head -->
+          <ellipse
+            cx="102"
+            cy="112"
+            rx="50"
+            ry="38"
+            fill="#FFFFFF"
+            stroke="#4A2C2A"
+            stroke-width="4.5"
+          />
+          <!-- Bunny rosy cheeks & nose -->
+          <circle cx="74" cy="118" r="9" fill="#FADCD9" />
+          <circle cx="130" cy="118" r="9" fill="#FADCD9" />
+          <ellipse
+            cx="102"
+            cy="116"
+            rx="10"
+            ry="7"
+            fill="#F8D4D2"
+            stroke="#4A2C2A"
+            stroke-width="3"
+          />
+          <circle cx="84" cy="104" r="3.5" fill="#4A2C2A" />
+          <circle cx="120" cy="104" r="3.5" fill="#4A2C2A" />
+          <!-- Bunny waving paw -->
+          <path
+            d="M148 118 C162 104 176 112 166 130"
+            fill="#FFFFFF"
+            stroke="#4A2C2A"
+            stroke-width="4.5"
+            stroke-linecap="round"
+          />
+
+          <!-- Yellow Chick peeking out on right -->
+          <path
+            d="M226 114 C224 102 232 98 236 108 C242 98 248 104 244 115"
+            fill="#FFF4B8"
+            stroke="#4A2C2A"
+            stroke-width="4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <circle
+            cx="228"
+            cy="144"
+            r="36"
+            fill="#FFF4B8"
+            stroke="#4A2C2A"
+            stroke-width="4.5"
+          />
+          <circle cx="212" cy="142" r="3.2" fill="#4A2C2A" />
+          <circle cx="242" cy="142" r="3.2" fill="#4A2C2A" />
+          <circle cx="204" cy="152" r="7" fill="#F4B6C2" opacity="0.7" />
+          <circle cx="250" cy="152" r="7" fill="#F4B6C2" opacity="0.7" />
+          <polygon
+            points="227,146 221,156 233,156"
+            fill="#F4B6C2"
+            stroke="#4A2C2A"
+            stroke-width="3"
+            stroke-linejoin="round"
+          />
+
+          <!-- Fluffy Mint-Blue Cloud in front -->
+          <path
+            d="M-10,200 L-10,152 C10,130 42,126 62,142 C82,118 128,118 150,140 C176,126 206,144 202,168 C218,170 226,184 222,200 Z"
+            fill="#E2F0F1"
+            stroke="#4A2C2A"
+            stroke-width="4.5"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+    </section>
+
+    <!-- ==================== STUDY MOTIVATION: COMMUNITY WALL ==================== -->
+    <section id="motivation" class="py-16 sm:py-24 bg-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div
+          class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10"
+        >
+          <div>
+            <span
+              class="inline-block px-3.5 py-1 rounded-full bg-blush text-cocoa text-xs font-extrabold uppercase tracking-wider mb-3"
+              >Study Motivation</span
+            >
+            <h2
+              class="font-display font-bold text-3xl sm:text-5xl text-slateHeading"
+            >
+              Community Wall
+            </h2>
+            <p
+              class="text-slateBody/90 font-semibold mt-2 text-base sm:text-lg"
+            >
+              A little reminder from one student to another. Read, empathize,
+              and share your own note.
+            </p>
+          </div>
+          <button
+            onclick="openNoteModal()"
+            class="self-start md:self-auto px-6 py-3.5 rounded-full bg-butter hover:bg-butterDark text-cocoa font-display font-bold text-base border-2 border-cocoa shadow-pill active:translate-y-0.5 transition-all flex items-center gap-2"
+          >
+            <span>✍️</span> Write your own note
+          </button>
+        </div>
+
+        <!-- Search + Category Filter Pills -->
+        <div
+          class="bg-white rounded-3xl p-4 sm:p-5 border-2 border-blush shadow-sm mb-8 space-y-4"
+        >
+          <div class="flex flex-col sm:flex-row gap-3">
+            <div class="relative flex-1">
+              <span
+                class="absolute left-4 top-1/2 -translate-y-1/2 text-slateHeading/60"
+                >🔍</span
+              >
+              <input
+                id="noteSearch"
+                type="text"
+                placeholder="Search notes by keyword or #hashtag..."
+                class="w-full pl-11 pr-4 py-2.5 rounded-full bg-cream border-2 border-blush focus:border-roseDark focus:outline-none text-sm font-semibold text-slateBody placeholder:text-slateBody/50"
+              />
+            </div>
+            <div
+              class="text-xs font-bold text-slateBody/70 flex items-center px-2"
+            >
+              <span
+                >ℹ️ Preview mode: new notes are saved locally in your
+                browser.</span
+              >
+            </div>
+          </div>
+          <div id="noteCategoryPills" class="flex flex-wrap gap-2">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Notes Grid -->
+        <div id="notesGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Rendered by JS -->
+        </div>
+        <div
+          id="noNotesMsg"
+          class="hidden text-center py-12 bg-blush/30 rounded-3xl border-2 border-dashed border-roseSoft"
+        >
+          <p class="font-display font-bold text-xl text-slateHeading">
+            No notes found yet 🐰
+          </p>
+          <p class="text-sm font-semibold text-slateBody/80 mt-1">
+            Try another keyword or be the first to post in this category!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LETTERS TO MY FELLOW STUDENTS ==================== -->
+    <section
+      id="letters"
+      class="py-16 sm:py-24 bg-blush/35 border-y-2 border-blush"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span
+            class="inline-block px-3.5 py-1 rounded-full bg-butter text-cocoa text-xs font-extrabold uppercase tracking-wider mb-3"
+            >Featured Section</span
+          >
+          <h2
+            class="font-display font-bold text-3xl sm:text-5xl text-slateHeading"
+          >
+            Letters to My Fellow Students
+          </h2>
+          <p class="text-slateBody/90 font-semibold mt-3 text-base sm:text-lg">
+            A cozy corner for longer, heartfelt letters about academic pressure,
+            failure, dreams, and things we wish someone had told us sooner.
+          </p>
+        </div>
+
+        <div id="lettersGrid" class="grid md:grid-cols-3 gap-7">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div class="text-center mt-10">
+          <button
+            onclick="openNoteModal('Letters to Students')"
+            class="px-7 py-3.5 rounded-full bg-cream hover:bg-butter text-cocoa font-display font-bold border-2 border-cocoa shadow-pill active:translate-y-0.5 transition-all"
+          >
+            📮 Write a Letter to Fellow Students
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STUDY TIPS: EXPLORE SUBJECTS ==================== -->
+    <section id="tips" class="py-16 sm:py-24 bg-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-10">
+          <span
+            class="inline-block px-3.5 py-1 rounded-full bg-mint text-teal-800 text-xs font-extrabold uppercase tracking-wider mb-3"
+            >Academic Resource Hub</span
+          >
+          <h2
+            class="font-display font-bold text-3xl sm:text-5xl text-slateHeading"
+          >
+            Explore Subjects
+          </h2>
+          <p class="text-slateBody/90 font-semibold mt-3 text-base sm:text-lg">
+            Discover new ways to learn, explore your interests, and find curated
+            free & popular resources across 9 subject groups.
+          </p>
+        </div>
+
+        <!-- Subject Search + Group Filters -->
+        <div
+          class="bg-white rounded-3xl p-4 sm:p-5 border-2 border-mintDark/70 shadow-sm mb-10 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4"
+        >
+          <div id="subjectFilterPills" class="flex flex-wrap gap-2">
+            <!-- Rendered by JS -->
+          </div>
+          <div class="relative md:w-72">
+            <span
+              class="absolute left-4 top-1/2 -translate-y-1/2 text-slateHeading/60"
+              >🔎</span
+            >
+            <input
+              id="subjectSearch"
+              type="text"
+              placeholder="Search subject or resource..."
+              class="w-full pl-11 pr-4 py-2.5 rounded-full bg-cream border-2 border-mintDark/80 focus:border-teal-500 focus:outline-none text-sm font-semibold text-slateBody"
+            />
+          </div>
+        </div>
+
+        <!-- 9 Subject Category Cards -->
+        <div id="subjectsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Rendered by JS -->
+        </div>
+        <p class="text-center text-xs font-bold text-slateBody/65 mt-8">
+          Note: External websites may offer both free and paid plans. Always
+          verify pricing, level suitability, and language support before
+          subscribing.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== GENERAL STUDY SKILLS & DIGITAL TOOLS ==================== -->
+    <section
+      id="skills"
+      class="py-16 sm:py-24 bg-mint/45 border-y-2 border-mintDark/50"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Study Skills -->
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span
+            class="inline-block px-3.5 py-1 rounded-full bg-white text-slateHeading text-xs font-extrabold uppercase tracking-wider mb-3 border border-mintDark"
+            >How to Learn Better</span
+          >
+          <h2
+            class="font-display font-bold text-3xl sm:text-5xl text-slateHeading"
+          >
+            General Study Skills
+          </h2>
+          <p class="text-slateBody/90 font-semibold mt-2 text-base">
+            Build sustainable habits that work for any subject.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-16">
+          <div
+            class="bg-cream rounded-3xl p-6 border-2 border-white shadow-kawaii hover:-translate-y-1 transition-transform"
+          >
+            <div class="text-3xl mb-3">⏰</div>
+            <h3 class="font-display font-bold text-xl text-slateHeading">
+              Time Management
+            </h3>
+            <p class="text-sm font-semibold text-slateBody/85 mt-1.5">
+              Pomodoro technique (25/5), time blocking, and Eisenhower matrix
+              prioritization.
+            </p>
+          </div>
+          <div
+            class="bg-cream rounded-3xl p-6 border-2 border-white shadow-kawaii hover:-translate-y-1 transition-transform"
+          >
+            <div class="text-3xl mb-3">📝</div>
+            <h3 class="font-display font-bold text-xl text-slateHeading">
+              Note-taking
+            </h3>
+            <p class="text-sm font-semibold text-slateBody/85 mt-1.5">
+              Cornell Notes, visual mind mapping, and structured outline method
+              for clearer review.
+            </p>
+          </div>
+          <div
+            class="bg-cream rounded-3xl p-6 border-2 border-white shadow-kawaii hover:-translate-y-1 transition-transform"
+          >
+            <div class="text-3xl mb-3">🧠</div>
+            <h3 class="font-display font-bold text-xl text-slateHeading">
+              Memory Techniques
+            </h3>
+            <p class="text-sm font-semibold text-slateBody/85 mt-1.5">
+              Active recall, spaced repetition, and the Feynman technique (teach
+              it simply).
+            </p>
+          </div>
+          <div
+            class="bg-cream rounded-3xl p-6 border-2 border-white shadow-kawaii hover:-translate-y-1 transition-transform"
+          >
+            <div class="text-3xl mb-3">🎯</div>
+            <h3 class="font-display font-bold text-xl text-slateHeading">
+              Productivity
+            </h3>
+            <p class="text-sm font-semibold text-slateBody/85 mt-1.5">
+              Deep work sessions, reducing phone distractions, and energy-based
+              focus management.
+            </p>
+          </div>
+          <div
+            class="bg-cream rounded-3xl p-6 border-2 border-white shadow-kawaii hover:-translate-y-1 transition-transform"
+          >
+            <div class="text-3xl mb-3">📊</div>
+            <h3 class="font-display font-bold text-xl text-slateHeading">
+              Exam Preparation
+            </h3>
+            <p class="text-sm font-semibold text-slateBody/85 mt-1.5">
+              Backward revision schedules, timed mock tests, and keeping a calm
+              error log.
+            </p>
+          </div>
+          <div
+            class="bg-cream rounded-3xl p-6 border-2 border-white shadow-kawaii hover:-translate-y-1 transition-transform"
+          >
+            <div class="text-3xl mb-3">🌟</div>
+            <h3 class="font-display font-bold text-xl text-slateHeading">
+              Goal Setting
+            </h3>
+            <p class="text-sm font-semibold text-slateBody/85 mt-1.5">
+              SMART goals, monthly planning checklists, and celebrating small
+              daily wins.
+            </p>
+          </div>
+        </div>
+
+        <!-- Digital Tools Showcase -->
+        <div
+          class="bg-cream rounded-[2rem] p-6 sm:p-10 border-2 border-white shadow-kawaii"
+        >
+          <div
+            class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-8"
+          >
+            <div>
+              <h3
+                class="font-display font-bold text-2xl sm:text-3xl text-slateHeading"
+              >
+                Recommended Digital Tools
+              </h3>
+              <p class="text-sm font-semibold text-slateBody/80">
+                Student favorites for planning, flashcards, and focus.
+              </p>
+            </div>
+            <span
+              class="px-3.5 py-1 rounded-full bg-butter text-cocoa text-xs font-extrabold self-start sm:self-auto"
+              >Free & Freemium</span
+            >
+          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <a
+              href="https://www.notion.so"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group rounded-3xl p-5 bg-white border-2 border-blush hover:border-cocoa/40 transition-all hover:-translate-y-1"
+            >
+              <div
+                class="w-12 h-12 rounded-2xl bg-blush/50 flex items-center justify-center text-2xl mb-3"
+              >
+                📓
+              </div>
+              <h4
+                class="font-display font-bold text-lg text-slateHeading group-hover:text-roseDark"
+              >
+                Notion
+              </h4>
+              <p class="text-xs font-semibold text-slateBody/80 mt-1">
+                Planning, wikis, and all-in-one note-taking.
+              </p>
+              <span
+                class="inline-block mt-3 text-xs font-extrabold text-roseDark"
+                >Visit website →</span
+              >
+            </a>
+            <a
+              href="https://apps.ankiweb.net"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group rounded-3xl p-5 bg-white border-2 border-mintDark hover:border-cocoa/40 transition-all hover:-translate-y-1"
+            >
+              <div
+                class="w-12 h-12 rounded-2xl bg-mint flex items-center justify-center text-2xl mb-3"
+              >
+                🗂️
+              </div>
+              <h4
+                class="font-display font-bold text-lg text-slateHeading group-hover:text-teal-700"
+              >
+                Anki
+              </h4>
+              <p class="text-xs font-semibold text-slateBody/80 mt-1">
+                Powerful spaced repetition flashcards.
+              </p>
+              <span
+                class="inline-block mt-3 text-xs font-extrabold text-teal-700"
+                >Visit website →</span
+              >
+            </a>
+            <a
+              href="https://quizlet.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group rounded-3xl p-5 bg-white border-2 border-butterDark hover:border-cocoa/40 transition-all hover:-translate-y-1"
+            >
+              <div
+                class="w-12 h-12 rounded-2xl bg-butter/70 flex items-center justify-center text-2xl mb-3"
+              >
+                ⚡
+              </div>
+              <h4
+                class="font-display font-bold text-lg text-slateHeading group-hover:text-amber-700"
+              >
+                Quizlet
+              </h4>
+              <p class="text-xs font-semibold text-slateBody/80 mt-1">
+                Interactive flashcards, games, and quizzes.
+              </p>
+              <span
+                class="inline-block mt-3 text-xs font-extrabold text-amber-700"
+                >Visit website →</span
+              >
+            </a>
+            <a
+              href="https://www.forestapp.cc"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group rounded-3xl p-5 bg-white border-2 border-emerald-200 hover:border-cocoa/40 transition-all hover:-translate-y-1"
+            >
+              <div
+                class="w-12 h-12 rounded-2xl bg-emerald-100 flex items-center justify-center text-2xl mb-3"
+              >
+                🌲
+              </div>
+              <h4
+                class="font-display font-bold text-lg text-slateHeading group-hover:text-emerald-700"
+              >
+                Forest
+              </h4>
+              <p class="text-xs font-semibold text-slateBody/80 mt-1">
+                Stay focused by growing virtual trees.
+              </p>
+              <span
+                class="inline-block mt-3 text-xs font-extrabold text-emerald-700"
+                >Visit website →</span
+              >
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STUDENT-CONTRIBUTED TIPS ==================== -->
+    <section id="student-tips" class="py-16 sm:py-24 bg-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span
+            class="inline-block px-3.5 py-1 rounded-full bg-blush text-cocoa text-xs font-extrabold uppercase tracking-wider mb-3"
+            >Peer Wisdom</span
+          >
+          <h2
+            class="font-display font-bold text-3xl sm:text-5xl text-slateHeading"
+          >
+            Student-Contributed Tips
+          </h2>
+          <p class="text-slateBody/90 font-semibold mt-2 text-base sm:text-lg">
+            Real strategies tested and shared by students who were once in your
+            shoes.
+          </p>
+        </div>
+
+        <div
+          id="studentTipsGrid"
+          class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="sky-bg pt-14 pb-10 border-t-2 border-blushDeep mt-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          class="bg-cream/90 backdrop-blur-sm rounded-3xl p-8 sm:p-10 border-2 border-white shadow-kawaii grid md:grid-cols-3 gap-8"
+        >
+          <div>
+            <h3 class="font-display font-bold text-2xl text-slateHeading">
+              KaMoTiv
+            </h3>
+            <p
+              class="text-xs font-extrabold uppercase tracking-[0.16em] text-roseDark mt-1"
+            >
+              Learn together. Grow together.
+            </p>
+            <p
+              class="text-sm font-semibold text-slateBody/85 mt-3 leading-relaxed"
+            >
+              A student-powered space where learners inspire one another,
+              exchange study strategies, and grow at their own pace.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="font-display font-bold text-base text-slateHeading mb-3">
+              Sitemap
+            </h4>
+            <ul class="space-y-2 text-sm font-semibold text-slateBody/85">
+              <li>
+                <a href="#home" class="hover:text-roseDark transition-colors"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#motivation"
+                  class="hover:text-roseDark transition-colors"
+                  >Study Motivation — Community Wall</a
+                >
+              </li>
+              <li>
+                <a href="#letters" class="hover:text-roseDark transition-colors"
+                  >Letters to My Fellow Students</a
+                >
+              </li>
+              <li>
+                <a href="#tips" class="hover:text-roseDark transition-colors"
+                  >Explore Subjects (9 Categories)</a
+                >
+              </li>
+              <li>
+                <a href="#skills" class="hover:text-roseDark transition-colors"
+                  >Study Skills & Digital Tools</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="font-display font-bold text-base text-slateHeading mb-3">
+              Prototype Note
+            </h4>
+            <p class="text-xs font-semibold text-slateBody/80 leading-relaxed">
+              This is an interactive frontend prototype for KaMoTiv. Notes you
+              write are stored locally in your browser via
+              <code class="bg-blush/60 px-1.5 py-0.5 rounded">localStorage</code
+              >. For public multi-user posting, connect it to a database &
+              moderation backend like <strong>Supabase</strong> (Auth, Database,
+              Storage).
+            </p>
+          </div>
+        </div>
+
+        <div class="text-center mt-8 text-xs font-bold text-cocoa/70">
+          Made with warmth & pastel clouds for students everywhere · © 2026
+          KaMoTiv
+        </div>
+      </div>
+    </footer>
+
+    <!-- ==================== MODAL: WRITE A NOTE ==================== -->
+    <div
+      id="noteModal"
+      class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-cocoa/35 modal-backdrop"
+    >
+      <div
+        class="bg-cream rounded-3xl w-full max-w-lg border-2 border-cocoa shadow-kawaiiLg p-6 sm:p-8 animate-pop relative max-h-[90vh] overflow-y-auto"
+      >
+        <button
+          onclick="closeModal('noteModal')"
+          class="absolute top-4 right-4 w-9 h-9 rounded-full bg-blush hover:bg-roseSoft text-cocoa font-bold flex items-center justify-center"
+        >
+          ✕
+        </button>
+        <h3 class="font-display font-bold text-2xl text-slateHeading">
+          Write your own note 💌
+        </h3>
+        <p class="text-sm font-semibold text-slateBody/80 mt-1">
+          Preview mode: stored locally in your browser.
+        </p>
+
+        <form id="noteForm" class="mt-5 space-y-4">
+          <div>
+            <label
+              class="block text-xs font-extrabold uppercase tracking-wider text-slateHeading mb-1.5"
+              >Category</label
+            >
+            <select
+              id="noteCategoryInput"
+              class="w-full px-4 py-2.5 rounded-2xl bg-white border-2 border-blush focus:border-roseDark focus:outline-none text-sm font-semibold"
+            >
+              <option value="Daily Reminders">Daily Reminders</option>
+              <option value="Personal Experiences">Personal Experiences</option>
+              <option value="Academic Pressure">Academic Pressure</option>
+              <option value="Failure & Growth">Failure & Growth</option>
+              <option value="Study Habits">Study Habits</option>
+              <option value="Dreams & Goals">Dreams & Goals</option>
+              <option value="Letters to Students">Letters to Students</option>
+            </select>
+          </div>
+
+          <div>
+            <label
+              class="block text-xs font-extrabold uppercase tracking-wider text-slateHeading mb-1.5"
+              >Your Message</label
+            >
+            <textarea
+              id="noteContentInput"
+              rows="4"
+              required
+              placeholder="Write something encouraging, honest, or helpful for another student..."
+              class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-blush focus:border-roseDark focus:outline-none text-sm font-semibold resize-none"
+            ></textarea>
+          </div>
+
+          <div>
+            <label
+              class="block text-xs font-extrabold uppercase tracking-wider text-slateHeading mb-1.5"
+              >Hashtags (optional)</label
+            >
+            <input
+              id="noteTagsInput"
+              type="text"
+              placeholder="#keepgoing #studybalance"
+              class="w-full px-4 py-2.5 rounded-2xl bg-white border-2 border-blush focus:border-roseDark focus:outline-none text-sm font-semibold"
+            />
+          </div>
+
+          <div class="flex items-center justify-between gap-4 pt-1">
+            <label
+              class="inline-flex items-center gap-2 cursor-pointer select-none"
+            >
+              <input
+                id="noteAnonToggle"
+                type="checkbox"
+                checked
+                class="w-4 h-4 accent-roseDark rounded"
+              />
+              <span class="text-sm font-bold text-slateHeading"
+                >Post anonymously</span
+              >
+            </label>
+            <input
+              id="noteAuthorInput"
+              type="text"
+              placeholder="Your nickname"
+              class="hidden flex-1 px-3 py-1.5 rounded-full bg-white border-2 border-blush text-sm font-semibold focus:outline-none focus:border-roseDark"
+            />
+          </div>
+
+          <div class="flex justify-end gap-3 pt-3">
+            <button
+              type="button"
+              onclick="closeModal('noteModal')"
+              class="px-5 py-2.5 rounded-full bg-white border-2 border-blush font-bold text-sm text-slateHeading"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              class="px-6 py-2.5 rounded-full bg-butter hover:bg-butterDark border-2 border-cocoa font-display font-bold text-sm text-cocoa shadow-pill active:translate-y-0.5"
+            >
+              Publish Note
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: SUBJECT DIRECTORY DETAIL ==================== -->
+    <div
+      id="subjectModal"
+      class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-cocoa/35 modal-backdrop"
+    >
+      <div
+        class="bg-cream rounded-3xl w-full max-w-4xl border-2 border-cocoa shadow-kawaiiLg p-6 sm:p-8 animate-pop relative max-h-[88vh] flex flex-col"
+      >
+        <button
+          onclick="closeModal('subjectModal')"
+          class="absolute top-4 right-4 w-9 h-9 rounded-full bg-blush hover:bg-roseSoft text-cocoa font-bold flex items-center justify-center"
+        >
+          ✕
+        </button>
+        <div id="subjectModalHeader" class="pr-10 mb-4"></div>
+        <div class="overflow-y-auto flex-1 pr-1">
+          <div
+            class="overflow-x-auto rounded-2xl border-2 border-blush bg-white"
+          >
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr
+                  class="bg-mint/70 text-slateHeading text-xs uppercase tracking-wider font-extrabold border-b-2 border-blush"
+                >
+                  <th class="py-3 px-4">Subject / Topic</th>
+                  <th class="py-3 px-4">Study Tips</th>
+                  <th class="py-3 px-4">Useful Resources</th>
+                </tr>
+              </thead>
+              <tbody
+                id="subjectModalBody"
+                class="divide-y divide-blush/60 text-sm font-semibold text-slateBody"
+              ></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: LETTER / TIP READER ==================== -->
+    <div
+      id="readerModal"
+      class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-cocoa/35 modal-backdrop"
+    >
+      <div
+        class="bg-cream rounded-3xl w-full max-w-2xl border-2 border-cocoa shadow-kawaiiLg p-6 sm:p-8 animate-pop relative max-h-[88vh] overflow-y-auto"
+      >
+        <button
+          onclick="closeModal('readerModal')"
+          class="absolute top-4 right-4 w-9 h-9 rounded-full bg-blush hover:bg-roseSoft text-cocoa font-bold flex items-center justify-center"
+        >
+          ✕
+        </button>
+        <div id="readerModalContent"></div>
+      </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div
+      id="toast"
+      class="hidden fixed bottom-6 right-6 z-50 px-5 py-3 rounded-full bg-slateHeading text-white font-bold text-sm shadow-kawaiiLg flex items-center gap-2 animate-pop"
+    >
+      <span id="toastIcon">✨</span>
+      <span id="toastText">Action completed!</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+      // ---------- UTILITIES ----------
+      function showToast(message, icon = "✨") {
+        const toast = document.getElementById("toast");
+        document.getElementById("toastIcon").textContent = icon;
+        document.getElementById("toastText").textContent = message;
+        toast.classList.remove("hidden");
+        clearTimeout(window._toastTimer);
+        window._toastTimer = setTimeout(
+          () => toast.classList.add("hidden"),
+          3000,
+        );
+      }
+
+      function openModal(id) {
+        document.getElementById(id).classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal(id) {
+        document.getElementById(id).classList.add("hidden");
+        document.body.style.overflow = "";
+      }
+
+      function openNoteModal(defaultCategory = "Daily Reminders") {
+        document.getElementById("noteCategoryInput").value = defaultCategory;
+        openModal("noteModal");
+      }
+
+      // Close modal on backdrop click
+      document.querySelectorAll(".modal-backdrop").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          if (e.target === el) closeModal(el.id);
+        });
+      });
+
+      // Mobile menu toggle
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+      function toggleMobileMenu() {
+        mobileMenu.classList.toggle("hidden");
+      }
+      mobileMenuBtn.addEventListener("click", toggleMobileMenu);
+
+      // Anonymous toggle in Write Note modal
+      const anonToggle = document.getElementById("noteAnonToggle");
+      const authorInput = document.getElementById("noteAuthorInput");
+      anonToggle.addEventListener("change", () => {
+        authorInput.classList.toggle("hidden", anonToggle.checked);
+      });
+
+      // ---------- DATA: COMMUNITY WALL NOTES ----------
+      const NOTE_CATEGORIES = [
+        "All",
+        "Daily Reminders",
+        "Personal Experiences",
+        "Academic Pressure",
+        "Failure & Growth",
+        "Study Habits",
+        "Dreams & Goals",
+        "Letters to Students",
+      ];
+
+      const CATEGORY_COLORS = {
+        "Daily Reminders": "bg-butter/80 text-cocoa border-butterDark",
+        "Personal Experiences": "bg-mint text-teal-800 border-mintDark",
+        "Academic Pressure": "bg-blush text-roseDark border-roseSoft",
+        "Failure & Growth": "bg-purple-100 text-purple-800 border-purple-200",
+        "Study Habits": "bg-emerald-100 text-emerald-800 border-emerald-200",
+        "Dreams & Goals": "bg-amber-100 text-amber-800 border-amber-200",
+        "Letters to Students": "bg-roseSoft/50 text-cocoa border-roseSoft",
+      };
+
+      const DEFAULT_NOTES = [
+        {
+          id: "n1",
+          author: "Anonymous student",
+          category: "Daily Reminders",
+          content:
+            "You don't have to be the best student in the room. You just have to be better than the person you were yesterday. Don't let someone else's progress make you feel like yours is insignificant.",
+          tags: "#selfgrowth #keepgoing",
+          likes: 24,
+          liked: false,
+          date: "Today",
+        },
+        {
+          id: "n2",
+          author: "Anonymous student",
+          category: "Personal Experiences",
+          content:
+            "Some days you study for 5 hours, some days you can barely focus for 30 minutes. Both days count. Be patient with yourself.",
+          tags: "#studybalance #selflove",
+          likes: 31,
+          liked: false,
+          date: "Yesterday",
+        },
+        {
+          id: "n3",
+          author: "Anonymous student",
+          category: "Academic Pressure",
+          content:
+            "Your grades are a snapshot of one moment, not a measure of your entire worth or future. Take a deep breath, drink some water, and start with just one small page.",
+          tags: "#mentalhealth #breathe",
+          likes: 19,
+          liked: false,
+          date: "2 days ago",
+        },
+        {
+          id: "n4",
+          author: "Mina (Grade 11)",
+          category: "Failure & Growth",
+          content:
+            "I bombed my first mock SAT with a 1180 and almost gave up. Writing an error log for every single mistake helped me understand how I think—not just what I got wrong.",
+          tags: "#errorlog #growthmindset",
+          likes: 27,
+          liked: false,
+          date: "3 days ago",
+        },
+        {
+          id: "n5",
+          author: "Anonymous student",
+          category: "Study Habits",
+          content:
+            "Putting my phone in another room during a 25-minute Pomodoro timer doubled what I finished before dinner. Out of sight really is out of mind!",
+          tags: "#pomodoro #deepwork",
+          likes: 16,
+          liked: false,
+          date: "4 days ago",
+        },
+        {
+          id: "n6",
+          author: "Kaito",
+          category: "Dreams & Goals",
+          content:
+            "Every Kanji card I review today is a tiny bridge to my dream of studying in Japan. Small, consistent steps really do add up.",
+          tags: "#japan #dreams",
+          likes: 22,
+          liked: false,
+          date: "5 days ago",
+        },
+      ];
+
+      let notes = [];
+      try {
+        const saved = localStorage.getItem("kamotiv_notes");
+        notes = saved ? JSON.parse(saved) : [...DEFAULT_NOTES];
+      } catch {
+        notes = [...DEFAULT_NOTES];
+      }
+
+      let activeNoteCategory = "All";
+
+      function saveNotes() {
+        try {
+          localStorage.setItem("kamotiv_notes", JSON.stringify(notes));
+        } catch {}
+      }
+
+      function renderNoteCategories() {
+        const container = document.getElementById("noteCategoryPills");
+        container.innerHTML = NOTE_CATEGORIES.map((cat) => {
+          const active = cat === activeNoteCategory;
+          return `<button onclick="setNoteCategory('${cat}')" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold border-2 transition-all ${
+            active
+              ? "bg-slateHeading text-white border-slateHeading shadow-sm"
+              : "bg-cream text-slateHeading border-blush hover:border-roseDark"
+          }">${cat}</button>`;
+        }).join("");
+      }
+
+      function setNoteCategory(cat) {
+        activeNoteCategory = cat;
+        renderNoteCategories();
+        renderNotes();
+      }
+
+      function toggleLike(id) {
+        const note = notes.find((n) => n.id === id);
+        if (!note) return;
+        note.liked = !note.liked;
+        note.likes += note.liked ? 1 : -1;
+        saveNotes();
+        renderNotes();
+      }
+
+      function reportNote() {
+        showToast(
+          "Thank you for helping keep KaMoTiv safe. Post flagged for review.",
+          "🛡️",
+        );
+      }
+
+      function renderNotes() {
+        const query = document
+          .getElementById("noteSearch")
+          .value.trim()
+          .toLowerCase();
+        const grid = document.getElementById("notesGrid");
+        const noMsg = document.getElementById("noNotesMsg");
+
+        const filtered = notes.filter((n) => {
+          const catMatch =
+            activeNoteCategory === "All" || n.category === activeNoteCategory;
+          const textMatch =
+            !query ||
+            n.content.toLowerCase().includes(query) ||
+            n.tags.toLowerCase().includes(query) ||
+            n.author.toLowerCase().includes(query);
+          return catMatch && textMatch;
+        });
+
+        if (filtered.length === 0) {
+          grid.innerHTML = "";
+          noMsg.classList.remove("hidden");
+          return;
+        }
+        noMsg.classList.add("hidden");
+
+        grid.innerHTML = filtered
+          .map((n) => {
+            const badgeStyle =
+              CATEGORY_COLORS[n.category] ||
+              "bg-blush text-cocoa border-roseSoft";
+            return `
+          <article class="bg-white rounded-3xl p-6 border-2 border-blush shadow-kawaii hover:-translate-y-1 transition-transform flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-full text-xs font-extrabold border ${badgeStyle}">${n.category}</span>
+                <span class="text-xs font-bold text-slateBody/50">${n.date || "Just now"}</span>
+              </div>
+              <p class="text-sm sm:text-base text-slateBody font-semibold leading-relaxed">"${escapeHtml(n.content)}"</p>
+              ${n.tags ? `<p class="text-xs font-extrabold text-roseDark mt-3">${escapeHtml(n.tags)}</p>` : ""}
+            </div>
+            <div class="mt-5 pt-4 border-t border-blush/60 flex items-center justify-between">
+              <span class="text-xs font-bold text-slateHeading/80">By ${escapeHtml(n.author)}</span>
+              <div class="flex items-center gap-2">
+                <button onclick="toggleLike('${n.id}')" class="px-3 py-1 rounded-full text-xs font-extrabold border-2 transition-all flex items-center gap-1 ${
+                  n.liked
+                    ? "bg-blush border-roseDark text-roseDark"
+                    : "bg-cream border-blush text-slateHeading hover:border-roseSoft"
+                }">
+                  <span>${n.liked ? "❤️" : "🤍"}</span> ${n.likes}
+                </button>
+                <button onclick="reportNote()" title="Report post" class="p-1.5 rounded-full text-xs text-slateBody/45 hover:text-roseDark hover:bg-blush/40 transition-colors">
+                  🚩
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+          })
+          .join("");
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(
+          /[&<>"']/g,
+          (m) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[m],
+        );
+      }
+
+      document
+        .getElementById("noteSearch")
+        .addEventListener("input", renderNotes);
+
+      document.getElementById("noteForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const content = document
+          .getElementById("noteContentInput")
+          .value.trim();
+        if (!content) return;
+        const category = document.getElementById("noteCategoryInput").value;
+        const tags = document.getElementById("noteTagsInput").value.trim();
+        const isAnon = document.getElementById("noteAnonToggle").checked;
+        const author = isAnon
+          ? "Anonymous student"
+          : document.getElementById("noteAuthorInput").value.trim() ||
+            "A fellow student";
+
+        notes.unshift({
+          id: "n_" + Date.now(),
+          author,
+          category,
+          content,
+          tags,
+          likes: 0,
+          liked: false,
+          date: "Just now",
+        });
+        saveNotes();
+        activeNoteCategory = "All";
+        renderNoteCategories();
+        renderNotes();
+        e.target.reset();
+        anonToggle.checked = true;
+        authorInput.classList.add("hidden");
+        closeModal("noteModal");
+        showToast("Your note is now on the Community Wall!", "💌");
+      });
+
+      // ---------- DATA: LETTERS TO MY FELLOW STUDENTS ----------
+      const LETTERS = [
+        {
+          id: "l1",
+          title: "To anyone feeling behind right now",
+          from: "A senior who used to panic at 2 AM",
+          tag: "Academic Pressure",
+          preview:
+            "I spent half of high school thinking everyone else had a secret manual for life except me...",
+          body: `Dear friend,\n\nI spent half of high school thinking everyone else had a secret manual for life except me. Every time someone posted a 98% exam score or a scholarship acceptance, I felt smaller.\n\nWhat I wish someone had told me is simple: you are not late. Different flowers bloom in different seasons. A slow, honest pace that protects your sleep and curiosity will carry you much farther than burning out before the finish line.\n\nTake tonight to rest. Tomorrow is still yours.\n\nWith warmth,\nA fellow student`,
+        },
+        {
+          id: "l2",
+          title: "The test score that changed how I learn",
+          from: "Anonymous student",
+          tag: "Failure & Growth",
+          preview:
+            "When I got my lowest grade ever in Chemistry, I hid the paper at the bottom of my backpack...",
+          body: `Dear reader,\n\nWhen I got my lowest grade ever in Chemistry, I hid the paper at the bottom of my backpack for a week. I felt ashamed to even ask my teacher a question.\n\nEventually, I sat down and reviewed why I missed each problem. It turned out I wasn't "bad at science"—I was memorizing formulas without understanding the concepts behind them. Switching to simple diagrams and teaching concepts out loud completely changed everything.\n\nFailure isn't a dead end. It's just a noisy signpost pointing at a better method.\n\nKeep going,\nAnonymous`,
+        },
+        {
+          id: "l3",
+          title: "Hold onto your weird, big dreams",
+          from: "Hana (Class of 2027)",
+          tag: "Dreams & Goals",
+          preview:
+            "Even if your dream feels too big for your current desk, please keep building toward it quietly...",
+          body: `Hey there,\n\nEven if your dream feels too big for your current desk—whether it's studying abroad, building an app, writing a book, or mastering a new language—please keep building toward it quietly.\n\nYou don't need loud applause every day. You just need one small promise to yourself that you keep, even on tired days. Future you is going to be so grateful you didn't shrink your goals.\n\nCheering for you,\nHana`,
+        },
+      ];
+
+      function renderLetters() {
+        document.getElementById("lettersGrid").innerHTML = LETTERS.map(
+          (l) => `
+        <article class="letter-card rounded-3xl p-6 shadow-kawaii relative flex flex-col justify-between hover:-translate-y-1 transition-transform">
+          <div class="stamp absolute top-4 right-4 w-11 h-12 rounded-md flex items-center justify-center text-lg shadow-sm" title="KaMoTiv Stamp">
+            ✉️
+          </div>
+          <div class="pr-12">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-roseDark">${l.tag}</span>
+            <h3 class="font-display font-bold text-xl text-slateHeading mt-1">${l.title}</h3>
+            <p class="text-xs font-bold text-slateBody/65 mt-1">From: ${l.from}</p>
+            <p class="text-sm font-semibold text-slateBody mt-4 leading-relaxed italic">"${l.preview}"</p>
+          </div>
+          <button onclick="openLetter('${l.id}')" class="mt-6 self-start px-4 py-2 rounded-full bg-butter hover:bg-butterDark text-cocoa font-display font-bold text-xs border-2 border-cocoa transition-colors">
+            Read full letter →
+          </button>
+        </article>
+      `,
+        ).join("");
+      }
+
+      function openLetter(id) {
+        const l = LETTERS.find((x) => x.id === id);
+        if (!l) return;
+        document.getElementById("readerModalContent").innerHTML = `
+        <span class="inline-block px-3 py-1 rounded-full bg-butter text-cocoa text-xs font-extrabold uppercase tracking-wider mb-3">${l.tag}</span>
+        <h3 class="font-display font-bold text-2xl sm:text-3xl text-slateHeading">${l.title}</h3>
+        <p class="text-xs font-bold text-slateBody/65 mt-1 mb-5">From: ${l.from}</p>
+        <div class="bg-white rounded-2xl p-6 border-2 border-blush text-sm sm:text-base font-semibold text-slateBody leading-relaxed whitespace-pre-line">${escapeHtml(l.body)}</div>
+      `;
+        openModal("readerModal");
+      }
+
+      // ---------- DATA: 9-CATEGORY SUBJECT DIRECTORY ----------
+      const SUBJECT_GROUPS = [
+        "All",
+        "Languages",
+        "STEM",
+        "Humanities",
+        "Business & Tech",
+        "Arts & Skills",
+      ];
+
+      const SUBJECT_CATEGORIES = [
+        {
+          id: "languages",
+          group: "Languages",
+          icon: "🌏",
+          color: "bg-blush/60 border-roseSoft",
+          title: "Languages & Communication",
+          preview:
+            "English, IELTS, TOEFL, SAT English, Japanese, Chinese, Korean, French...",
+          rows: [
+            [
+              "English",
+              "Vocabulary, grammar, speaking, writing",
+              "BBC Learning English, Cambridge Dictionary",
+            ],
+            [
+              "IELTS",
+              "4 skills, active listening, mock tests, band improvement",
+              "IELTS.org, AI4IELTS, YouPass, IELTS Online Tests",
+            ],
+            ["TOEFL", "Academic English, integrated tasks", "ETS TOEFL"],
+            [
+              "SAT English",
+              "Reading, Writing, rhetorical synthesis, vocabulary in context",
+              "OpenSAT.vn, College Board, Khan Academy, Bluebook",
+            ],
+            [
+              "Japanese",
+              "Hiragana, Katakana, Kanji (radicals), JLPT, shadowing",
+              "Busuu, WaniKani, Tofugu, Erin's Challenge",
+            ],
+            [
+              "Chinese",
+              "HSK, characters, tones, listening",
+              "HelloChinese, Chinese Grammar Wiki",
+            ],
+            [
+              "Korean",
+              "Hangul, TOPIK, vocabulary",
+              "How to Study Korean, TTMIK",
+            ],
+            [
+              "French",
+              "DELF, grammar, pronunciation",
+              "TV5MONDE, Lawless French",
+            ],
+            ["German", "Goethe exams, grammar, vocabulary", "DW Learn German"],
+            ["Spanish", "Vocabulary, conjugation, conversation", "SpanishDict"],
+            [
+              "Other Languages",
+              "Self-study and language acquisition",
+              "Duolingo",
+            ],
+          ],
+        },
+        {
+          id: "math",
+          group: "STEM",
+          icon: "📐",
+          color: "bg-mint border-mintDark",
+          title: "Mathematics & Statistics",
+          preview:
+            "Algebra, Geometry, Calculus, Trigonometry, Probability, Statistics...",
+          rows: [
+            ["Algebra", "Equations, inequalities, functions", "Khan Academy"],
+            ["Geometry", "Visual reasoning, proofs, diagrams", "GeoGebra"],
+            [
+              "Calculus",
+              "Limits, derivatives, integrals",
+              "Paul's Online Math Notes",
+            ],
+            ["Trigonometry", "Identities, graphs, applications", "Desmos"],
+            [
+              "Probability",
+              "Counting, conditional probability",
+              "Khan Academy",
+            ],
+            ["Statistics", "Data interpretation, distributions", "OpenIntro"],
+            [
+              "Number Theory",
+              "Prime numbers, divisibility, modular arithmetic",
+              "Art of Problem Solving",
+            ],
+            [
+              "Olympiad Math",
+              "Advanced problem-solving, proofs",
+              "AoPS, Brilliant, Wolfram Alpha",
+            ],
+          ],
+        },
+        {
+          id: "science",
+          group: "STEM",
+          icon: "🔬",
+          color: "bg-emerald-100/80 border-emerald-200",
+          title: "Natural Sciences",
+          preview:
+            "Physics, Chemistry, Biology, Environmental Science, Astronomy...",
+          rows: [
+            [
+              "Physics",
+              "Formulas, conceptual understanding, experiments",
+              "The Physics Classroom, PhET Simulations",
+            ],
+            [
+              "Chemistry",
+              "Chemical equations, reactions, periodic table",
+              "Chemistry LibreTexts, Khan Academy",
+            ],
+            [
+              "Biology",
+              "Diagrams, processes, terminology",
+              "HHMI BioInteractive, CK-12",
+            ],
+            [
+              "Environmental Science",
+              "Ecosystems, climate change, sustainability",
+              "National Geographic Education",
+            ],
+            [
+              "Astronomy",
+              "Space science, planets, astrophysics",
+              "NASA Science",
+            ],
+            ["Earth Science", "Geology, weather, natural systems", "USGS"],
+            [
+              "Marine Science",
+              "Ocean ecosystems, marine biodiversity",
+              "NOAA Ocean Service",
+            ],
+          ],
+        },
+        {
+          id: "social",
+          group: "Humanities",
+          icon: "🏛️",
+          color: "bg-butter/80 border-butterDark",
+          title: "Social Sciences & Humanities",
+          preview:
+            "History, Geography, Economics, Psychology, Sociology, Law...",
+          rows: [
+            [
+              "History",
+              "Timelines, historical context, cause-effect analysis",
+              "World History Encyclopedia",
+            ],
+            [
+              "Geography",
+              "Maps, case studies, spatial analysis",
+              "National Geographic Education",
+            ],
+            [
+              "Economics",
+              "Economic models, real-world applications, graphs",
+              "CORE Econ",
+            ],
+            [
+              "Psychology",
+              "Theories, experiments, human behavior",
+              "Simply Psychology",
+            ],
+            [
+              "Sociology",
+              "Social structures, institutions, research",
+              "Sociology Guide",
+            ],
+            [
+              "Political Science",
+              "Political systems, ideologies, international relations",
+              "International IDEA",
+            ],
+            [
+              "Philosophy",
+              "Critical thinking, logic, philosophical arguments",
+              "Stanford Encyclopedia of Philosophy",
+            ],
+            ["Anthropology", "Culture, human evolution, societies", "SAPIENS"],
+            [
+              "Law",
+              "Legal systems, legal reasoning, case studies",
+              "Cornell Legal Information Institute",
+            ],
+            [
+              "International Relations",
+              "Diplomacy, global affairs, geopolitics",
+              "Council on Foreign Relations",
+            ],
+          ],
+        },
+        {
+          id: "business",
+          group: "Business & Tech",
+          icon: "💼",
+          color: "bg-amber-100/80 border-amber-200",
+          title: "Business, Finance & Entrepreneurship",
+          preview:
+            "Management, Marketing, Finance, Accounting, Entrepreneurship...",
+          rows: [
+            [
+              "Economics",
+              "Microeconomics, macroeconomics, economic analysis",
+              "CORE Econ",
+            ],
+            [
+              "Business Management",
+              "Strategy, leadership, operations",
+              "Coursera",
+            ],
+            [
+              "Marketing",
+              "Branding, consumer behavior, digital marketing",
+              "HubSpot Academy",
+            ],
+            [
+              "Finance",
+              "Budgeting, financial literacy, investing fundamentals",
+              "Investor.gov",
+            ],
+            [
+              "Accounting",
+              "Financial statements, bookkeeping",
+              "AccountingCoach",
+            ],
+            [
+              "Entrepreneurship",
+              "Business models, startup development",
+              "Y Combinator Startup School",
+            ],
+            [
+              "Statistics for Business",
+              "Data analysis, forecasting",
+              "Kaggle Learn",
+            ],
+            [
+              "International Business",
+              "Global trade, cross-cultural management",
+              "WTO",
+            ],
+          ],
+        },
+        {
+          id: "cs",
+          group: "Business & Tech",
+          icon: "💻",
+          color: "bg-sky-100/80 border-sky-200",
+          title: "Computer Science & Technology",
+          preview:
+            "Programming, Python, Web Development, AI, Data Science, Cybersecurity...",
+          rows: [
+            [
+              "Programming",
+              "Logic, algorithms, coding practice",
+              "freeCodeCamp",
+            ],
+            ["Python", "Syntax, projects, problem-solving", "LearnPython"],
+            ["Web Development", "HTML, CSS, JavaScript", "MDN Web Docs"],
+            [
+              "Computer Science",
+              "Algorithms, data structures, computational thinking",
+              "Harvard CS50",
+            ],
+            [
+              "Artificial Intelligence",
+              "Machine learning, AI fundamentals",
+              "Kaggle Learn",
+            ],
+            [
+              "Data Science",
+              "Data visualization, statistics, Python",
+              "Kaggle",
+            ],
+            ["Cybersecurity", "Network security, digital safety", "Cybrary"],
+            [
+              "Robotics",
+              "Electronics, automation, engineering",
+              "REC Foundation",
+            ],
+          ],
+        },
+        {
+          id: "arts",
+          group: "Arts & Skills",
+          icon: "🎨",
+          color: "bg-purple-100/80 border-purple-200",
+          title: "Literature, Arts & Creative Studies",
+          preview:
+            "Literature, Creative Writing, Drawing, Graphic Design, Music, Film...",
+          rows: [
+            [
+              "Literature",
+              "Literary analysis, close reading, essay writing",
+              "LitCharts",
+            ],
+            [
+              "Creative Writing",
+              "Storytelling, poetry, narrative techniques",
+              "UNC Writing Center",
+            ],
+            [
+              "Art & Drawing",
+              "Sketching, composition, color theory",
+              "Drawabox",
+            ],
+            [
+              "Graphic Design",
+              "Typography, layout, visual communication",
+              "Canva Design School",
+            ],
+            [
+              "Photography",
+              "Lighting, composition, editing",
+              "Adobe Photography",
+            ],
+            [
+              "Music Theory",
+              "Notes, harmony, rhythm, composition",
+              "MusicTheory.net",
+            ],
+            [
+              "Film Studies",
+              "Cinematography, storytelling, film analysis",
+              "The Criterion Collection",
+            ],
+          ],
+        },
+        {
+          id: "academic",
+          group: "Arts & Skills",
+          icon: "🏆",
+          color: "bg-orange-100/80 border-orange-200",
+          title: "Academic & Competitive Skills",
+          preview:
+            "Debate, MUN, Public Speaking, Academic Writing, Research, Olympiads...",
+          rows: [
+            ["Debate", "Argumentation, rebuttal, public speaking", "iDebate"],
+            [
+              "Model United Nations",
+              "Research, diplomacy, resolution writing",
+              "Best Delegate",
+            ],
+            [
+              "Public Speaking",
+              "Confidence, speech structure, delivery",
+              "Toastmasters",
+            ],
+            [
+              "Academic Writing",
+              "Research papers, citations, academic style",
+              "Purdue OWL",
+            ],
+            [
+              "Research Skills",
+              "Literature review, research methodology",
+              "Zotero",
+            ],
+            [
+              "Scholarship Applications",
+              "Personal statements, CVs, applications",
+              "Common App",
+            ],
+            ["Olympiads", "Subject-specific competition preparation", "AoPS"],
+            [
+              "Critical Thinking",
+              "Logical reasoning, evaluating evidence",
+              "Kialo Edu",
+            ],
+          ],
+        },
+        {
+          id: "life",
+          group: "Arts & Skills",
+          icon: "🌱",
+          color: "bg-rose-100/80 border-rose-200",
+          title: "Life Skills & Personal Development",
+          preview:
+            "Time Management, Financial Literacy, Leadership, Emotional Intelligence...",
+          rows: [
+            [
+              "Time Management",
+              "Managing schedules and priorities",
+              "Google Calendar, Notion",
+            ],
+            [
+              "Financial Literacy",
+              "Saving, budgeting, understanding money",
+              "Investor.gov",
+            ],
+            [
+              "Communication",
+              "Effective communication & interpersonal skills",
+              "Coursera / Practice",
+            ],
+            [
+              "Leadership",
+              "Teamwork, decision-making, responsibility",
+              "School clubs & projects",
+            ],
+            [
+              "Critical Thinking",
+              "Problem-solving and analytical thinking",
+              "Kialo Edu",
+            ],
+            [
+              "Emotional Intelligence",
+              "Self-awareness and emotional regulation",
+              "Mindfulness journaling",
+            ],
+            [
+              "Career Exploration",
+              "Discovering careers and professional pathways",
+              "Mentor talks & internships",
+            ],
+            [
+              "Digital Literacy",
+              "Online safety, information verification",
+              "Common Sense Education",
+            ],
+            [
+              "Goal Setting",
+              "Building realistic short- & long-term goals",
+              "SMART Goals framework",
+            ],
+            [
+              "Productivity",
+              "Building sustainable habits and routines",
+              "Forest, Pomodoro",
+            ],
+          ],
+        },
+      ];
+
+      let activeSubjectGroup = "All";
+
+      function renderSubjectFilters() {
+        document.getElementById("subjectFilterPills").innerHTML =
+          SUBJECT_GROUPS.map((g) => {
+            const active = g === activeSubjectGroup;
+            return `<button onclick="setSubjectGroup('${g}')" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold border-2 transition-all ${
+              active
+                ? "bg-slateHeading text-white border-slateHeading"
+                : "bg-cream text-slateHeading border-mintDark hover:border-teal-500"
+            }">${g}</button>`;
+          }).join("");
+      }
+
+      function setSubjectGroup(g) {
+        activeSubjectGroup = g;
+        renderSubjectFilters();
+        renderSubjects();
+      }
+
+      function renderSubjects() {
+        const q = document
+          .getElementById("subjectSearch")
+          .value.trim()
+          .toLowerCase();
+        const filtered = SUBJECT_CATEGORIES.filter((cat) => {
+          const gMatch =
+            activeSubjectGroup === "All" || cat.group === activeSubjectGroup;
+          const textMatch =
+            !q ||
+            cat.title.toLowerCase().includes(q) ||
+            cat.preview.toLowerCase().includes(q) ||
+            cat.rows.some((r) => r.join(" ").toLowerCase().includes(q));
+          return gMatch && textMatch;
+        });
+
+        document.getElementById("subjectsGrid").innerHTML = filtered
+          .map(
+            (cat) => `
+        <div class="bg-white rounded-3xl p-6 border-2 border-blush shadow-kawaii hover:shadow-kawaiiLg hover:-translate-y-1 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-14 h-14 rounded-2xl ${cat.color} border-2 flex items-center justify-center text-3xl">
+                ${cat.icon}
+              </div>
+              <span class="px-3 py-1 rounded-full bg-cream border border-blush text-[11px] font-extrabold text-slateHeading">${cat.rows.length} topics</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-slateHeading">${cat.title}</h3>
+            <p class="text-sm font-semibold text-slateBody/80 mt-2 leading-relaxed">${cat.preview}</p>
+          </div>
+          <button onclick="openSubjectModal('${cat.id}')" class="mt-6 w-full py-2.5 rounded-full bg-mint hover:bg-mintDark text-slateHeading font-display font-bold text-sm border-2 border-cocoa/15 transition-colors">
+            Explore Resources →
+          </button>
+        </div>
+      `,
+          )
+          .join("");
+      }
+
+      function openSubjectModal(id) {
+        const cat = SUBJECT_CATEGORIES.find((c) => c.id === id);
+        if (!cat) return;
+        document.getElementById("subjectModalHeader").innerHTML = `
+        <div class="flex items-center gap-3">
+          <span class="text-3xl">${cat.icon}</span>
+          <div>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-slateHeading">${cat.title}</h3>
+            <p class="text-xs font-extrabold uppercase tracking-wider text-roseDark">${cat.group} · ${cat.rows.length} subjects curated</p>
+          </div>
+        </div>
+      `;
+        document.getElementById("subjectModalBody").innerHTML = cat.rows
+          .map(
+            (r) => `
+        <tr class="hover:bg-blush/20 transition-colors">
+          <td class="py-3 px-4 font-bold text-slateHeading whitespace-nowrap">${r[0]}</td>
+          <td class="py-3 px-4">${r[1]}</td>
+          <td class="py-3 px-4 text-teal-700 font-bold">${r[2]}</td>
+        </tr>
+      `,
+          )
+          .join("");
+        openModal("subjectModal");
+      }
+
+      document
+        .getElementById("subjectSearch")
+        .addEventListener("input", renderSubjects);
+
+      // ---------- DATA: STUDENT-CONTRIBUTED TIPS ----------
+      const STUDENT_TIPS = [
+        {
+          id: "t1",
+          title: "How I improved my IELTS Listening from 6.0 to 8.0",
+          subject: "IELTS",
+          level: "Intermediate",
+          time: "45 mins/day",
+          author: "Anonymous student",
+          steps: [
+            "Do 1 section per day using active listening—write down key nouns and numbers instead of waiting for exact words.",
+            "Review the transcript immediately after and highlight every synonym or paraphrase you missed.",
+            "Practice 10 minutes of shadowing with British or Australian podcasts to tune your ear to natural connected speech.",
+            "Track spelling mistakes in a tiny notebook and review them every Sunday.",
+          ],
+        },
+        {
+          id: "t2",
+          title: "My SAT preparation journey: 1200 to 1500+",
+          subject: "SAT",
+          level: "Intermediate",
+          time: "1 hr/day",
+          author: "Minh (Grade 12)",
+          steps: [
+            "Take a baseline practice test on Bluebook to pinpoint your weakest 3 question types.",
+            "Master grammar rules first on Khan Academy—they are the fastest points to lock in.",
+            "Keep a dedicated error log for Math and Reading: write why the wrong answer tricked you.",
+            "Run timed mini-drills twice a week so pacing feels natural on test day.",
+          ],
+        },
+        {
+          id: "t3",
+          title: "How I memorize 50 Japanese vocabulary words every day",
+          subject: "Japanese",
+          level: "Beginner",
+          time: "30 mins/day",
+          author: "Sora",
+          steps: [
+            "Split your 50 words into 2 short sessions: 25 in the morning, 25 before bed.",
+            "Learn Kanji through simple radicals and visual stories (WaniKani style) instead of brute-force writing.",
+            "Always attach a short example sentence so you remember how the word actually sounds in context.",
+            "Use Anki spaced repetition every day without breaking your streak.",
+          ],
+        },
+        {
+          id: "t4",
+          title: "My personal revision method before final exams",
+          subject: "General",
+          level: "All levels",
+          time: "2 hrs/day",
+          author: "Anonymous student",
+          steps: [
+            "Start 2 weeks early with a backward calendar listing every chapter.",
+            "Use a traffic light system: Red (don't know), Yellow (shaky), Green (confident).",
+            "Focus 80% of your energy on Red and Yellow topics using blank-page active recall.",
+            "Get 7–8 hours of sleep the night before—memory consolidates while you rest!",
+          ],
+        },
+        {
+          id: "t5",
+          title: "How I balance extracurricular activities and schoolwork",
+          subject: "Life Skills",
+          level: "All levels",
+          time: "15 min weekly plan",
+          author: "Linh",
+          steps: [
+            "Every Sunday evening, map out deadlines, club meetings, and rest blocks in Google Calendar or Notion.",
+            "Use short 20-minute gaps between classes to finish flashcards or small readings.",
+            "Pick 2–3 extracurriculars you truly care about instead of saying yes to everything.",
+            "Schedule at least one guilt-free hobby or friend hangout every weekend.",
+          ],
+        },
+      ];
+
+      function renderStudentTips() {
+        document.getElementById("studentTipsGrid").innerHTML = STUDENT_TIPS.map(
+          (t) => `
+        <article class="bg-white rounded-3xl p-6 border-2 border-blush shadow-kawaii hover:-translate-y-1 transition-transform flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap gap-2 mb-3">
+              <span class="px-3 py-1 rounded-full bg-blush/70 text-cocoa text-xs font-extrabold">${t.subject}</span>
+              <span class="px-3 py-1 rounded-full bg-mint text-teal-800 text-xs font-bold">${t.level}</span>
+              <span class="px-3 py-1 rounded-full bg-butter/80 text-cocoa text-xs font-bold">⏱ ${t.time}</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-slateHeading leading-snug">${t.title}</h3>
+            <p class="text-xs font-bold text-slateBody/65 mt-2">Shared by ${t.author}</p>
+          </div>
+          <button onclick="openTipModal('${t.id}')" class="mt-5 self-start px-4 py-2 rounded-full bg-cream hover:bg-butter text-cocoa font-display font-bold text-xs border-2 border-cocoa/20 transition-colors">
+            View step-by-step guide →
+          </button>
+        </article>
+      `,
+        ).join("");
+      }
+
+      function openTipModal(id) {
+        const t = STUDENT_TIPS.find((x) => x.id === id);
+        if (!t) return;
+        document.getElementById("readerModalContent").innerHTML = `
+        <div class="flex flex-wrap gap-2 mb-3">
+          <span class="px-3 py-1 rounded-full bg-blush text-cocoa text-xs font-extrabold">${t.subject}</span>
+          <span class="px-3 py-1 rounded-full bg-mint text-teal-800 text-xs font-bold">${t.level}</span>
+          <span class="px-3 py-1 rounded-full bg-butter text-cocoa text-xs font-bold">⏱ ${t.time}</span>
+        </div>
+        <h3 class="font-display font-bold text-2xl text-slateHeading">${t.title}</h3>
+        <p class="text-xs font-bold text-slateBody/65 mt-1 mb-5">Shared by ${t.author}</p>
+        <ol class="space-y-3 bg-white rounded-2xl p-6 border-2 border-blush">
+          ${t.steps
+            .map(
+              (s, idx) => `
+            <li class="flex gap-3 text-sm sm:text-base font-semibold text-slateBody">
+              <span class="shrink-0 w-7 h-7 rounded-full bg-butter border-2 border-cocoa font-display font-bold text-xs flex items-center justify-center text-cocoa">${idx + 1}</span>
+              <span>${escapeHtml(s)}</span>
+            </li>
+          `,
+            )
+            .join("")}
+        </ol>
+      `;
+        openModal("readerModal");
+      }
+
+      // ---------- INIT ----------
+      window.addEventListener("DOMContentLoaded", () => {
+        renderNoteCategories();
+        renderNotes();
+        renderLetters();
+        renderSubjectFilters();
+        renderSubjects();
+        renderStudentTips();
+      });
+    </script>
+  </body>
+</html>
