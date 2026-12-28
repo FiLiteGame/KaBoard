@@ -629,25 +629,25 @@
             Live Now
           </h2>
           <p class="text-sm text-charcoal/85 mt-3">
-            Hai nền tảng đầu tiên trong hệ sinh thái KaJa đã chính thức mở cửa.
+            Ba nền tảng đầu tiên trong hệ sinh thái KaJa đã chính thức mở cửa.
             Nhấn vào từng thẻ để truy cập ngay.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
           <!-- Card 1: KaReen -->
           <a
             href="KaReen.html"
-            class="live-card rounded-md p-8 sm:p-10 flex flex-col justify-between group"
+            class="live-card rounded-md p-8 sm:p-9 flex flex-col justify-between group"
           >
             <div>
-              <div class="flex items-center justify-between gap-4 mb-5">
+              <div class="flex items-center justify-between gap-3 mb-5">
                 <span
-                  class="text-[11px] uppercase tracking-[0.2em] text-terracotta-dark"
+                  class="text-[11px] uppercase tracking-[0.18em] text-terracotta-dark"
                   >Environmental &amp; Circular Economy</span
                 >
                 <span
-                  class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-bronze text-parchment text-[10px] font-semibold uppercase tracking-[0.18em]"
+                  class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-bronze text-parchment text-[10px] font-semibold uppercase tracking-[0.18em] shrink-0"
                 >
                   <span
                     class="w-1.5 h-1.5 rounded-full bg-parchment animate-pulse"
@@ -684,16 +684,16 @@
           <!-- Card 2: KaBoard -->
           <a
             href="KaBoard.html"
-            class="live-card rounded-md p-8 sm:p-10 flex flex-col justify-between group"
+            class="live-card rounded-md p-8 sm:p-9 flex flex-col justify-between group"
           >
             <div>
-              <div class="flex items-center justify-between gap-4 mb-5">
+              <div class="flex items-center justify-between gap-3 mb-5">
                 <span
-                  class="text-[11px] uppercase tracking-[0.2em] text-terracotta-dark"
+                  class="text-[11px] uppercase tracking-[0.18em] text-terracotta-dark"
                   >Opportunities Hub</span
                 >
                 <span
-                  class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-bronze text-parchment text-[10px] font-semibold uppercase tracking-[0.18em]"
+                  class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-bronze text-parchment text-[10px] font-semibold uppercase tracking-[0.18em] shrink-0"
                 >
                   <span
                     class="w-1.5 h-1.5 rounded-full bg-parchment animate-pulse"
@@ -726,6 +726,52 @@
               >
             </div>
           </a>
+
+          <!-- Card 3: KaMoTiv -->
+          <a
+            href="KaMoTiv.html"
+            class="live-card rounded-md p-8 sm:p-9 flex flex-col justify-between group md:col-span-2 lg:col-span-1"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-5">
+                <span
+                  class="text-[11px] uppercase tracking-[0.18em] text-terracotta-dark"
+                  >Motivation &amp; Studying Tips</span
+                >
+                <span
+                  class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-bronze text-parchment text-[10px] font-semibold uppercase tracking-[0.18em] shrink-0"
+                >
+                  <span
+                    class="w-1.5 h-1.5 rounded-full bg-parchment animate-pulse"
+                  ></span>
+                  LIVE
+                </span>
+              </div>
+
+              <h3
+                class="font-serif text-3xl sm:text-4xl text-bronze mb-3 group-hover:text-terracotta-dark transition-colors"
+              >
+                KaMoTiv
+              </h3>
+
+              <p
+                class="text-sm sm:text-[15px] text-charcoal leading-relaxed mb-8"
+              >
+                Động lực học tập, phương pháp ghi nhớ, kỹ năng quản lý thời gian
+                &amp; cộng đồng học sinh.
+              </p>
+            </div>
+
+            <div
+              class="pt-5 border-t fine-border flex items-center justify-between text-xs uppercase tracking-[0.2em] text-bronze font-medium"
+            >
+              <span>Mở KaMoTiv</span>
+              <span
+                class="transition-transform duration-300 group-hover:translate-x-1.5"
+                >→</span
+              >
+            </div>
+          </a>
         </div>
       </div>
     </section>
@@ -750,8 +796,8 @@
           </p>
         </div>
 
-        <!-- 5-Card Responsive Grid -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- 4-Card Responsive Grid (2x2 Balanced) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <!-- 1. KaNiXis -->
           <button
             onclick="
@@ -892,42 +938,6 @@
               >Xem giới thiệu →</span
             >
           </button>
-
-          <!-- 5. KaMoTiv -->
-          <button
-            onclick="
-              openPreview(
-                'KaMoTiv',
-                'Motivation & Studying Tips',
-                'Phương pháp học tập hiệu quả, quản lý thời gian, mẹo ôn thi và nguồn cảm hứng duy trì kỷ luật mỗi ngày.',
-              )
-            "
-            class="coming-card text-left rounded-md p-7 flex flex-col justify-between sm:col-span-2 lg:col-span-1"
-          >
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-4">
-                <span
-                  class="text-[10px] uppercase tracking-[0.2em] text-charcoal/70"
-                  >Motivation &amp; Studying Tips</span
-                >
-                <span
-                  class="px-2.5 py-0.5 rounded-full border border-terracotta text-terracotta-dark text-[10px] uppercase tracking-[0.16em]"
-                  >Coming Soon</span
-                >
-              </div>
-              <h3 class="font-serif text-2xl sm:text-3xl text-bronze mb-2">
-                KaMoTiv
-              </h3>
-              <p class="text-xs sm:text-sm text-charcoal/85 leading-relaxed">
-                Động lực học tập, phương pháp ghi nhớ &amp; kỹ năng quản lý thời
-                gian.
-              </p>
-            </div>
-            <span
-              class="mt-6 text-[11px] uppercase tracking-[0.18em] text-terracotta-dark"
-              >Xem giới thiệu →</span
-            >
-          </button>
         </div>
       </div>
     </section>
@@ -938,7 +948,7 @@
         <div
           class="flex flex-col md:flex-row items-center md:items-start justify-between gap-10"
         >
-          <!-- Monogram Square inspired by reference card's terracotta block -->
+          <!-- Monogram Square -->
           <div
             class="flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left"
           >
@@ -972,11 +982,14 @@
           <div
             class="flex flex-col items-center md:items-end space-y-2 text-xs uppercase tracking-[0.2em] text-charcoal/80"
           >
-            <a href="Kareen.html" class="hover:text-bronze transition-colors"
+            <a href="KaReen.html" class="hover:text-bronze transition-colors"
               >KaReen</a
             >
             <a href="KaBoard.html" class="hover:text-bronze transition-colors"
               >KaBoard</a
+            >
+            <a href="KaMoTiv.html" class="hover:text-bronze transition-colors"
+              >KaMoTiv</a
             >
             <a href="#coming-soon" class="hover:text-bronze transition-colors"
               >Coming Soon Roadmap</a
