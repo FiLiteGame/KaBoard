@@ -300,6 +300,107 @@
         color: var(--cream-muted);
       }
 
+      /* KaReen Flagship Showcase (Ngay sau Welcome) */
+      .donation-box {
+        border: 1px solid var(--line-strong);
+        background: linear-gradient(
+          135deg,
+          rgba(234, 219, 194, 0.12),
+          rgba(44, 61, 43, 0.78)
+        );
+        padding: 26px 28px;
+        margin-bottom: 24px;
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 24px;
+        align-items: center;
+      }
+
+      .donation-amount {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(42px, 5vw, 60px);
+        line-height: 1;
+        color: var(--cream-bright);
+        margin: 8px 0;
+      }
+
+      .progress-track {
+        width: 100%;
+        height: 10px;
+        background: rgba(34, 48, 33, 0.8);
+        border: 1px solid var(--line-strong);
+        overflow: hidden;
+        margin-top: 12px;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: var(--cream);
+        transition: width 0.3s ease;
+      }
+
+      .showcase-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        margin-bottom: 22px;
+      }
+
+      .timeline-list {
+        list-style: none;
+        display: grid;
+        gap: 8px;
+        margin-top: 12px;
+        font-size: 13px;
+      }
+
+      .timeline-list li {
+        padding: 8px 12px;
+        border-left: 2px solid var(--line-strong);
+        background: rgba(34, 48, 33, 0.45);
+      }
+
+      .product-tags {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .product-pill {
+        border: 1px solid var(--line);
+        background: rgba(34, 48, 33, 0.55);
+        padding: 12px;
+      }
+
+      .product-pill strong {
+        display: block;
+        font-family: "Cormorant Garamond", serif;
+        font-size: 20px;
+        color: var(--cream-bright);
+      }
+
+      .product-pill span {
+        font-size: 11px;
+        color: var(--cream-muted);
+      }
+
+      .impact-calc-bar {
+        border: 1px solid var(--line-strong);
+        background: rgba(44, 61, 43, 0.65);
+        padding: 22px 24px;
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 22px;
+        align-items: center;
+      }
+
+      .bagasse-kpis {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+
       /* Section Headers */
       section.module {
         padding: 68px 0;
@@ -758,7 +859,10 @@
       @media (max-width: 980px) {
         .hero-grid,
         .split-2,
-        .cards-grid {
+        .cards-grid,
+        .donation-box,
+        .showcase-grid,
+        .impact-calc-bar {
           grid-template-columns: 1fr;
         }
         .pillars-grid {
@@ -766,6 +870,10 @@
         }
         .impact-grid {
           grid-template-columns: repeat(2, 1fr);
+        }
+        .product-tags,
+        .bagasse-kpis {
+          grid-template-columns: 1fr;
         }
       }
     </style>
@@ -778,6 +886,7 @@
           <span class="brand-tag">Circular Platform</span>
         </a>
         <nav>
+          <a href="#kareen-showcase">Bagasse Hub</a>
           <a href="#recreate">Re:Create</a>
           <a href="#opportunities">Opportunities</a>
           <a href="#wealth">Waste to Wealth</a>
@@ -814,20 +923,22 @@
             biến rác thải thành mô hình kinh doanh tuần hoàn.
           </p>
           <div class="hero-cta-row">
-            <a href="#recreate" class="btn btn-primary">Khám phá Re:Create</a>
+            <a href="#kareen-showcase" class="btn btn-primary"
+              >Dự án Bã Mía &amp; Quỹ</a
+            >
+            <a href="#recreate" class="btn btn-ghost">Khám phá Re:Create</a>
             <a href="#opportunities" class="btn btn-ghost"
               >Săn cuộc thi 2026–2027</a
             >
-            <a href="#wealth" class="btn btn-ghost">Tính lợi nhuận</a>
           </div>
           <div class="hero-meta">
             <div class="hero-meta-item">
               <div class="hero-meta-label">Focus</div>
-              <div class="hero-meta-val">Upcycling First</div>
+              <div class="hero-meta-val">Bã Mía &amp; Upcycle</div>
             </div>
             <div class="hero-meta-item">
-              <div class="hero-meta-label">Modules</div>
-              <div class="hero-meta-val">5 Chuyên mục</div>
+              <div class="hero-meta-label">Charity Share</div>
+              <div class="hero-meta-val">15% Lợi nhuận</div>
             </div>
             <div class="hero-meta-item">
               <div class="hero-meta-label">Compliance</div>
@@ -914,6 +1025,193 @@
           </svg>
           <div class="botanical-caption">
             “Turn everyday waste into craft, impact &amp; enterprise.”
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW SECTION NGAY SAU WELCOME: KAREEN BAGASSE PROJECT, DONATION BOX, WORKSHOP & IMPACT -->
+    <section class="module" id="kareen-showcase">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">Flagship Mission · Bã Mía Tái Chế</div>
+            <h2 class="sec-title">
+              Dự án <em>KaReen</em> &amp; Quỹ Trẻ Em Vùng Cao
+            </h2>
+          </div>
+          <p class="sec-desc">
+            Biến bã mía — phế phẩm nông nghiệp — thành sản phẩm thủ công xanh,
+            trích <strong>15% lợi nhuận</strong> cho quỹ từ thiện và mở rộng
+            workshop + phổ cập financial literacy.
+          </p>
+        </div>
+
+        <!-- Hộp tổng tiền đã quyên góp (sửa nhanh ở KAREEN_CONFIG trong <script>) -->
+        <div class="donation-box">
+          <div>
+            <div class="sec-kicker">Charity Fund Box · 15% Profit Share</div>
+            <div style="font-size: 13px; color: var(--cream-bright)">
+              Tổng tiền đã quyên góp cho trẻ em vùng cao
+            </div>
+            <div class="donation-amount" id="donationTotalDisplay">50.000đ</div>
+            <div style="font-size: 12px; color: var(--cream-muted)">
+              Mục tiêu giai đoạn đầu:
+              <strong id="donationGoalDisplay">5.000.000đ</strong> · Cập nhật
+              lần cuối: <span id="donationUpdatedDisplay">Khởi tạo</span>
+            </div>
+            <div class="progress-track" aria-label="Tiến độ quỹ quyên góp">
+              <div
+                class="progress-fill"
+                id="donationProgressFill"
+                style="width: 1%"
+              ></div>
+            </div>
+          </div>
+          <div
+            class="panel"
+            style="margin: 0; background: rgba(34, 48, 33, 0.65)"
+          >
+            <h3 style="font-size: 22px; margin-bottom: 8px">
+              Tầm nhìn mở rộng
+            </h3>
+            <ul class="meta-list">
+              <li>
+                <strong>Nguồn nguyên liệu:</strong> Tái chế bã mía giúp giảm đốt
+                bỏ &amp; rác thải nông nghiệp.
+              </li>
+              <li>
+                <strong>Financial Literacy:</strong> Tìm tài trợ để thăm trực
+                tiếp trẻ em/người khó khăn, chia sẻ cách biến đồ thường thành
+                business.
+              </li>
+              <li>
+                <strong>Đồng hành cộng đồng:</strong> Hợp tác
+                <strong>Mít Bếp</strong>
+                tặng bánh cho các em nhỏ trong các chuyến thăm thực tế.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Giới thiệu dự án + Workshop & Timeline -->
+        <div class="showcase-grid">
+          <div class="panel">
+            <h3>Giới thiệu dự án chính &amp; Sản phẩm tiềm năng</h3>
+            <p style="font-size: 13px; color: var(--cream-muted)">
+              KaReen tập trung vào dòng sản phẩm từ bã mía có tính ứng dụng cao,
+              dễ cá nhân hóa và phù hợp làm quà tặng hoặc bán kèm workshop:
+            </p>
+            <div class="product-tags">
+              <div class="product-pill">
+                <strong>Lót ly</strong>
+                <span>Cup coaster · Best-seller</span>
+              </div>
+              <div class="product-pill">
+                <strong>Móc khóa</strong>
+                <span>Quà tặng &amp; phụ kiện</span>
+              </div>
+              <div class="product-pill">
+                <strong>Nến thơm</strong>
+                <span>Decor &amp; thư giãn</span>
+              </div>
+              <div class="product-pill">
+                <strong>Ống đựng bút</strong>
+                <span>Bàn học &amp; văn phòng</span>
+              </div>
+              <div class="product-pill">
+                <strong>Hộp đựng cọ</strong>
+                <span>Makeup organizer</span>
+              </div>
+              <div class="product-pill">
+                <strong>Hộp trang sức</strong>
+                <span>Jewelry box · Cao cấp</span>
+              </div>
+            </div>
+            <p
+              style="
+                font-size: 12px;
+                color: var(--cream-muted);
+                margin-top: 12px;
+              "
+            >
+              <strong>Lưu ý kỹ thuật:</strong> Quá trình đợi bã mía khô khá lâu
+              nên tại workshop, người tham gia chọn phôi/mẫu có sẵn để trang trí
+              &amp; customize — hoặc mua <strong>DIY Kit</strong> tự làm tại
+              nhà.
+            </p>
+          </div>
+
+          <div class="panel">
+            <h3>Thông tin Workshop &amp; Lịch trình 2h30p</h3>
+            <ul class="meta-list" style="margin-bottom: 10px">
+              <li>
+                <strong>Ngày mở dự kiến:</strong>
+                <span id="workshopDateDisplay">Chưa công bố </span>
+              </li>
+              <li>
+                <strong>Tần suất &amp; thời lượng:</strong> 2–6 buổi/tháng · ~2
+                giờ 30 phút/buổi
+              </li>
+              <li>
+                <strong>Giá vé:</strong> Miễn phí 1 buổi/tháng · Các buổi khác
+                25.000đ + bán đồ làm sẵn
+              </li>
+            </ul>
+            <ul class="timeline-list">
+              <li><strong>15 phút:</strong> Giới thiệu về KaReen và bã mía.</li>
+              <li>
+                <strong>15 phút:</strong> Giới thiệu sản phẩm và hướng dẫn.
+              </li>
+              <li><strong>90 phút:</strong> Trang trí, customize sản phẩm.</li>
+              <li>
+                <strong>20 phút:</strong> Chia sẻ, chụp ảnh và giới thiệu sản
+                phẩm.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Ước lượng tác động giảm bã mía -->
+        <div class="impact-calc-bar">
+          <div>
+            <div class="sec-kicker">Bagasse Impact Estimator</div>
+            <h3
+              style="
+                font-family: &quot;Cormorant Garamond&quot;, serif;
+                font-size: 28px;
+                color: var(--cream-bright);
+                margin-bottom: 8px;
+              "
+            >
+              Nếu góp phần giảm bã mía, tác động ra sao?
+            </h3>
+            <label for="bagasseUnitsInput"
+              >Số sản phẩm / bộ kit bã mía dự kiến (1 SP ≈ 120g bã mía
+              khô)</label
+            >
+            <input
+              type="number"
+              id="bagasseUnitsInput"
+              value="100"
+              min="1"
+              step="10"
+            />
+          </div>
+
+          <div class="bagasse-kpis">
+            <div class="kpi">
+              <div class="kpi-label">Bã mía thu gom</div>
+              <div class="kpi-val" id="bagasseKgOut">12.0 kg</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">CO₂e tránh phát thải</div>
+              <div class="kpi-val" id="bagasseCo2Out">~21.6 kg</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Lò đốt/chôn lấp giảm</div>
+              <div class="kpi-val" id="bagasseShareOut">100 SP</div>
+            </div>
           </div>
         </div>
       </div>
@@ -1244,6 +1542,16 @@
     </div>
 
     <script>
+      // DỄ SỬA: Cập nhật tổng tiền đã quyên góp, mục tiêu và ngày mở workshop tại đây
+      const KAREEN_CONFIG = {
+        donatedAmountVnd: 50000, // Mức tiền ban đầu: 50k
+        donationGoalVnd: 5000000,
+        lastUpdatedLabel: "Khởi tạo (50k)",
+        workshopPlannedDate: "", // Để trống — bạn tự điền khi chốt lịch (vd: "15/03/2027")
+        bagasseKgPerUnit: 0.12, // ~120g bã mía khô / sản phẩm (ước lượng)
+        co2KgPerBagasseKg: 1.8, // Hệ số ước lượng tham khảo tránh đốt/chôn lấp
+      };
+
       const IDEAS = [
         {
           id: "hanging-planter",
@@ -1507,6 +1815,40 @@
       const savedOpps = new Set();
       const selectedChips = new Set();
 
+      function renderKaReenConfig() {
+        const fmt = (n) => Number(n || 0).toLocaleString("vi-VN") + "đ";
+        const donated = Number(KAREEN_CONFIG.donatedAmountVnd) || 0;
+        const goal = Math.max(Number(KAREEN_CONFIG.donationGoalVnd) || 1, 1);
+        const pct = Math.min(100, Math.max(1, (donated / goal) * 100));
+
+        document.getElementById("donationTotalDisplay").textContent =
+          fmt(donated);
+        document.getElementById("donationGoalDisplay").textContent = fmt(goal);
+        document.getElementById("donationUpdatedDisplay").textContent =
+          KAREEN_CONFIG.lastUpdatedLabel || "Đã cập nhật";
+        document.getElementById("donationProgressFill").style.width = pct + "%";
+
+        const dateEl = document.getElementById("workshopDateDisplay");
+        dateEl.textContent = KAREEN_CONFIG.workshopPlannedDate
+          ? KAREEN_CONFIG.workshopPlannedDate
+          : "Chưa công bố (để trống — sửa trong KAREEN_CONFIG)";
+      }
+
+      function calcBagasseImpact() {
+        const units = Math.max(
+          0,
+          Number(document.getElementById("bagasseUnitsInput").value) || 0,
+        );
+        const kg = units * KAREEN_CONFIG.bagasseKgPerUnit;
+        const co2 = kg * KAREEN_CONFIG.co2KgPerBagasseKg;
+
+        document.getElementById("bagasseKgOut").textContent =
+          kg.toFixed(1) + " kg";
+        document.getElementById("bagasseCo2Out").textContent =
+          "~" + co2.toFixed(1) + " kg";
+        document.getElementById("bagasseShareOut").textContent = units + " SP";
+      }
+
       function updateSavedUI() {
         document.getElementById("savedCount").textContent = savedOpps.size;
       }
@@ -1727,6 +2069,9 @@
       }
 
       // Event bindings
+      document
+        .getElementById("bagasseUnitsInput")
+        .addEventListener("input", calcBagasseImpact);
       [
         "filterMaterial",
         "filterDifficulty",
@@ -1779,6 +2124,8 @@
       });
 
       // Init
+      renderKaReenConfig();
+      calcBagasseImpact();
       renderFinderChips();
       renderIdeas();
       renderOpps();
